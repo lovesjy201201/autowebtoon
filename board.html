@@ -182,6 +182,8 @@
   $('foot').textContent = T.foot; $('priv').textContent = T.priv;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const link = (params) => { const u = new URLSearchParams({ lang: L, ...params }); return 'board.html?' + u; };
+  // 운영자 공지 본문의 https 주소만 눌리게(11-29 테스터 모집 공지). 손님 글은 그대로 글자로만 — 광고 링크 막기
+  const linked = (cls, text) => { const d = el('div', cls); String(text).split(/(https:\/\/[^\s<>"]+)/).forEach((s, i) => { if (i % 2) { const a = el('a', null, s); a.href = s; a.target = '_blank'; a.rel = 'noopener'; d.append(a); } else d.append(s); }); return d; };
   const day = (t) => { const d = new Date(t), now = new Date(); return d.toDateString() === now.toDateString()
       ? d.toLocaleTimeString(en ? 'en-US' : 'ko-KR', { hour: '2-digit', minute: '2-digit' })
       : d.toLocaleDateString(en ? 'en-US' : 'ko-KR', { year: 'numeric', month: 'numeric', day: 'numeric' }); };
@@ -328,7 +330,7 @@
     const right = el('span', '', T.views + ' ' + p.views + ' · ' + T.comments + ' ' + d.comments.length);
     if (p.mine) { const del = el('button', 'btn bad', T.del); del.onclick = async () => { if (!confirm(T.delAsk)) return; const r = await send('/board/delete', { id }); if (r.ok) { markDel(id); location.href = link({}); } else alert(T[r.reason] || T.fail); }; right.append(' ', del); }
     meta.append(right);
-    art.append(h2, meta, el('div', 'body', p.text));
+    art.append(h2, meta, p.notice ? linked('body', p.text) : el('div', 'body', p.text));
     // 댓글
     const cs = el('div', 'cmts'); cs.append(el('h3', '', T.comments + ' ' + d.comments.length));
     for (const c of d.comments) {
