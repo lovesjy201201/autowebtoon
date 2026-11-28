@@ -228,8 +228,10 @@
       }
       if (c.clientId) {
         const draw = () => {
-          google.accounts.id.initialize({ client_id: c.clientId, callback: (res) => signin('/board/google', { credential: res.credential }, box), ux_mode: 'popup' });
+          google.accounts.id.initialize({ client_id: c.clientId, callback: (res) => signin('/board/google', { credential: res.credential }, box), ux_mode: 'popup', auto_select: true });
           google.accounts.id.renderButton(box.querySelector('.gbtn'), { theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', locale: L, width: 300 });
+          // 브라우저에 구글 계정이 로그인돼 있으면 단추 없이 그 계정으로 저절로(사장님 2026-11-29 "로그인돼 있는 사람은 또 묻지 마"). 한 화면에 한 번만.
+          if (!window.awPrompted) { window.awPrompted = true; google.accounts.id.prompt(); }
         };
         if (window.google && google.accounts) draw();
         else { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = draw; document.head.appendChild(sc); }
