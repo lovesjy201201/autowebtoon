@@ -84,6 +84,10 @@
       const k = b.dataset.plan, now = pr.usd && pr.usd[k], reg = pr.regularUsd && pr.regularUsd[k];
       if (now) b.querySelector('b').innerHTML = pr.saleUsd && reg ? '<s style="opacity:.5;font-weight:400">$' + reg + '</s> $' + now : '$' + now;
     });
+    if (pr.saleUsd) {   // no Phone + PC bundle during the sale (same as the Korean page)
+      const ab = document.querySelector('.plan[data-plan="a"]'); if (ab) ab.style.display = 'none';
+      if (plan === 'a') pick('p');
+    }
     if (pr.saleUsd) { $('sale').hidden = false; $('sale').textContent = 'Launch sale' + (pr.end ? ' until ' + new Date(pr.end).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : ''); }
   }).catch(() => {});
 
