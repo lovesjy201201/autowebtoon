@@ -94,6 +94,10 @@
       const k = b.dataset.plan, reg = pr.regularKrw && pr.regularKrw[k];
       b.querySelector('b').innerHTML = pr.sale && reg ? '<s style="opacity:.5;font-weight:400">' + won(reg) + '</s> ' + won(PLANS[k].amount) : won(PLANS[k].amount);
     });
+    if (pr.saleKrw ?? pr.sale) {   // 할인 중엔 폰+PC 묶음을 뺌(사장님 11-29)
+      const ab = document.querySelector('.plan[data-plan="a"]'); if (ab) ab.style.display = 'none';
+      if (plan === 'a') pick('p');
+    }
     if (widgets) widgets.setAmount({ currency: 'KRW', value: PLANS[plan].amount });   // 3초 넘게 늦게 와도 결제창 금액을 맞춘다
     if (pr.sale) { const d = pr.end ? new Date(pr.end) : null; $('sale').hidden = false; $('sale').textContent = '출시 기념 할인 중' + (d ? ' (' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일까지)' : ''); }
   }).catch(() => {});
