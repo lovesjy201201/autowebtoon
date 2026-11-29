@@ -49,6 +49,7 @@
     <button class="plan" data-plan="a" aria-pressed="true"><span>Phone + PC</span><b>$2.99</b><span>Firefox + Chrome on PC</span></button>
   </div>
 
+  <p class="lead" id="sale" hidden></p>
   <div class="widget"><div id="paypal"></div></div>
   <p class="msg" id="msg" role="status"></p>
 
@@ -76,6 +77,15 @@
   const OPEN = PHONE_READY ? ['m', 'p', 'a'] : ['p'];
   if (!PHONE_READY) document.querySelectorAll('.plan').forEach((b) => { if (!OPEN.includes(b.dataset.plan)) { b.disabled = true; b.style.opacity = '.45'; b.style.cursor = 'default'; b.lastElementChild.textContent = 'Coming soon'; } });
   let plan = OPEN.includes(q.get('plan')) ? q.get('plan') : (PHONE_READY ? 'a' : 'p');
+
+  // Launch sale: the key server's /price says the current price ($1.00 during the sale). Regular price if it can't be read
+  fetch(KEY_SERVER + '/price', { cache: 'no-store' }).then((r) => r.json()).then((pr) => {
+    document.querySelectorAll('.plan').forEach((b) => {
+      const k = b.dataset.plan, now = pr.usd && pr.usd[k], reg = pr.regularUsd && pr.regularUsd[k];
+      if (now) b.querySelector('b').innerHTML = pr.sale && reg ? '<s style="opacity:.5;font-weight:400">$' + reg + '</s> $' + now : '$' + now;
+    });
+    if (pr.sale) { $('sale').hidden = false; $('sale').textContent = 'Launch sale' + (pr.end ? ' until ' + new Date(pr.end).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : ''); }
+  }).catch(() => {});
 
   function pick(p) {
     plan = p;

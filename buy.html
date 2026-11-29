@@ -45,6 +45,7 @@
   <a class="logo" href="./"><img src="icon-128.png" alt="">오토웹툰</a>
   <h1>이용권 결제</h1>
   <p class="lead">한 번만 결제하면 계속 써요. 결제가 끝나면 바로 키가 나와요.</p>
+  <p class="lead" id="sale" hidden></p>
 
   <div class="plans" role="group" aria-label="이용권 고르기">
     <button class="plan" data-plan="m" aria-pressed="false"><span>폰</span><b>2,900원</b><span>안드로이드 파이어폭스</span></button>
@@ -85,6 +86,16 @@
   let plan = OPEN.includes(q.get('plan')) ? q.get('plan') : (PHONE_READY ? 'a' : 'p');
   if (q.get('code')) $('msg').textContent = '결제가 끝나지 않았어요: ' + (q.get('message') || q.get('code'));
 
+  // 출시 기념 할인: 키 서버 /price가 지금 값을 알려 준다(할인 중이면 1,300원). 못 읽으면 정가 그대로
+  const won = (n) => n.toLocaleString('ko-KR') + '원';
+  const priceReady = fetch(KEY_SERVER + '/price', { cache: 'no-store' }).then((r) => r.json()).then((pr) => {
+    for (const k of ['m', 'p', 'a']) if (pr.krw && pr.krw[k]) PLANS[k].amount = pr.krw[k];
+    document.querySelectorAll('.plan').forEach((b) => {
+      const k = b.dataset.plan, reg = pr.regularKrw && pr.regularKrw[k];
+      b.querySelector('b').innerHTML = pr.sale && reg ? '<s style="opacity:.5;font-weight:400">' + won(reg) + '</s> ' + won(PLANS[k].amount) : won(PLANS[k].amount);
+    });
+    if (pr.sale) { const d = pr.end ? new Date(pr.end) : null; $('sale').hidden = false; $('sale').textContent = '출시 기념 할인 중' + (d ? ' (' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일까지)' : ''); }
+  }).catch(() => {});
   let widgets;
   function pick(p) {
     plan = p;
@@ -96,6 +107,7 @@
 
   (async () => {
     try {
+      await Promise.race([priceReady, new Promise((r) => setTimeout(r, 3000))]);
       const tp = TossPayments(CLIENT_KEY);
       widgets = tp.widgets({ customerKey: TossPayments.ANONYMOUS });
       await widgets.setAmount({ currency: 'KRW', value: PLANS[plan].amount });
