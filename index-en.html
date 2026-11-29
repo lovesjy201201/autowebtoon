@@ -510,7 +510,7 @@
     </div>
   </section>
 <script>/* Launch sale: when the key server's /price says a sale is on, show sale prices (regular price struck through). */
-fetch('https://autowebtoon-key.lovesjy201.workers.dev/price',{cache:'no-store'}).then(function(r){return r.json()}).then(function(pr){if(!pr.sale)return;var sec=document.getElementById('price');
+fetch('https://autowebtoon-key.lovesjy201.workers.dev/price',{cache:'no-store'}).then(function(r){return r.json()}).then(function(pr){if(!pr.saleUsd)return;var sec=document.getElementById('price');
 sec.querySelectorAll('.plan').forEach(function(pl){var b=pl.querySelector('.pprice'),a=pl.querySelector('a[href*="apps.apple.com"]');b.innerHTML='<s style="opacity:.5;font-weight:400;font-size:.6em">'+b.textContent+'</s> '+'$'+pr.usd.m});
 var n=document.createElement('p');n.className='sub';n.style.fontWeight='700';n.textContent='Launch sale: every license $1'+(pr.end?', until '+new Date(pr.end).toLocaleDateString('en-US',{month:'long',day:'numeric'}):'');sec.querySelector('.plans').before(n)}).catch(function(){});</script>
 </main>

@@ -82,9 +82,9 @@
   fetch(KEY_SERVER + '/price', { cache: 'no-store' }).then((r) => r.json()).then((pr) => {
     document.querySelectorAll('.plan').forEach((b) => {
       const k = b.dataset.plan, now = pr.usd && pr.usd[k], reg = pr.regularUsd && pr.regularUsd[k];
-      if (now) b.querySelector('b').innerHTML = pr.sale && reg ? '<s style="opacity:.5;font-weight:400">$' + reg + '</s> $' + now : '$' + now;
+      if (now) b.querySelector('b').innerHTML = pr.saleUsd && reg ? '<s style="opacity:.5;font-weight:400">$' + reg + '</s> $' + now : '$' + now;
     });
-    if (pr.sale) { $('sale').hidden = false; $('sale').textContent = 'Launch sale' + (pr.end ? ' until ' + new Date(pr.end).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : ''); }
+    if (pr.saleUsd) { $('sale').hidden = false; $('sale').textContent = 'Launch sale' + (pr.end ? ' until ' + new Date(pr.end).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : ''); }
   }).catch(() => {});
 
   function pick(p) {
