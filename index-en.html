@@ -230,7 +230,7 @@
     header .lang b, header .lang > span { display:none; }
     header .lang { margin-left:0; margin-right:10px; font-size:12px; gap:4px; }
     header .lang + .pill { margin-left:0; }
-    .hero { margin:0 12px; border-radius:22px; height:auto; min-height:auto; aspect-ratio:3/4.4; display:flex; flex-direction:column; justify-content:flex-end; }
+    .hero { margin:0 12px; border-radius:22px; height:auto; min-height:calc((100vw - 24px) * 4.4 / 3); display:flex; flex-direction:column; justify-content:flex-end; }
     .hero .inner { position:relative; padding-top:48px !important; }   /* 작은 폰: 글이 넘치면 잘리지 않고 첫 화면이 길어진다 */
     .hero img.photo { object-position:68% 50%; }
     .hero::after { background:linear-gradient(0deg, rgba(5,5,8,.85) 0%, rgba(5,5,8,.4) 55%, rgba(5,5,8,0) 80%); }
