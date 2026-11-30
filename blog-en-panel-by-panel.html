@@ -24,6 +24,7 @@
   body { margin:0; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
     font:400 18px/1.75 "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
   a { color:var(--accent); }
+  ol li { margin:0 0 8px; }
   img { display:block; max-width:100%; height:auto; border-radius:14px; border:1px solid var(--line); margin:8px auto 32px; }
   header { border-bottom:1px solid var(--line); }
   header .in { max-width:760px; margin:0 auto; padding:14px 16px; display:flex; align-items:center; gap:10px; }
@@ -66,51 +67,77 @@
   <p class="date">December 1, 2026 · AutoWebtoon Blog</p>
   <h1>I got tired of scrolling webtoons, so I built a scroller that stops on every panel</h1>
   <p class="lead">Putting down my fork to scroll every few seconds while eating. Holding my phone over my face in bed until my arm went numb. I figured I couldn't be the only one.</p>
+  <p>So I built a way to read webtoons without touching the screen. It's called AutoWebtoon.</p>
 
   <img src="pc_real_en.webp" alt="AutoWebtoon stopped on a panel on webtoons.com">
 
-  <h2>Why normal auto scroll doesn't work</h2>
-  <p>I tried the usual auto scroll tools first. They all do the same thing: move down the page at one fixed speed.</p>
-  <p>That's fine for an article. For a webtoon it's bad. A panel ends up cut in half at the top of the screen. A quiet panel with only art takes forever to pass, and a panel full of dialogue slides away before I finish reading. So I kept grabbing the screen anyway, which defeats the point.</p>
-
-  <h2>What AutoWebtoon does instead</h2>
-  <p>It looks at the page, finds where each panel starts and ends, and moves one panel at a time.</p>
+  <h2>How is it different from a normal auto scroll?</h2>
+  <p>A normal auto scroll moves at one speed. Panels get cut in half, and a panel full of dialogue slides away before you finish reading it. AutoWebtoon moves one panel at a time.</p>
   <ul>
     <li>It stops with the panel centered, so nothing is cut off.</li>
     <li>A panel taller than your screen is shown in parts.</li>
-    <li>It counts the text in the speech bubbles. More words, longer wait. Art only, it moves on quickly.</li>
-    <li>At the end of an episode it goes to the next one. You can turn that off.</li>
+    <li>More words, longer wait. Art only, it moves on quickly.</li>
+    <li>At the end of an episode it goes to the next one (you can turn this off).</li>
     <li>Tap the screen to pause. Tap again to keep going.</li>
   </ul>
-  <p>Left is a normal auto scroll, right is AutoWebtoon:</p>
-  <video src="cmp_demo_en.mp4" poster="cmp_demo_en.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="960"></video>
-  <p>If it reads too fast or too slow for you, change the wait time for art and for text in the settings.</p>
+  <video src="cmp_demo_en.mp4" poster="cmp_demo_en.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="960" aria-label="A regular auto scroll and AutoWebtoon side by side"></video>
 
-  <h2>Where it works</h2>
-  <p>WEBTOON (webtoons.com), Naver Webtoon and Kakao Webtoon.</p>
+  <h2>Where does it work?</h2>
   <ul>
-    <li><b>PC:</b> Chrome</li>
-    <li><b>Android:</b> Firefox (Chrome on Android doesn't run extensions)</li>
-    <li><b>iPhone:</b> Safari, with the App Store app</li>
+    <li>WEBTOON (webtoons.com), Naver Webtoon, Kakao Webtoon</li>
+    <li>Chrome on a PC, Firefox on Android, Safari on iPhone</li>
   </ul>
-  <h3>Install on Android in 3 steps</h3>
-  <iframe class="yt" src="https://www.youtube-nocookie.com/embed/DfNNZ8Es8ak" title="How to install AutoWebtoon on Android" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-  <h3>Your first episode on Android</h3>
+
+  <h2>How to install</h2>
+  <p>Everything starts on the home page: <a href="index-en.html?ref=blog">autowebtoon.com</a></p>
+
+  <h3>PC (Chrome)</h3>
+  <ol>
+    <li>On autowebtoon.com, click <b>Add to Chrome</b>.</li>
+    <li>In the Chrome Web Store, click <b>Add to Chrome</b>, then <b>Add extension</b>.</li>
+    <li>Open any episode on webtoons.com and click the comic once. Sign in the first time only, and it starts.</li>
+  </ol>
+  <img src="blog/en_pc_1-3.jpg" alt="Installing AutoWebtoon on a PC in 3 steps" loading="lazy" width="700" height="1280">
+
+  <h3>Android (Firefox)</h3>
+  <p>On Android it runs in the Firefox browser. A box on the screen tells you each step.</p>
+  <p><b>1–3.</b> On autowebtoon.com tap <b>Add to Firefox</b> → <b>I've read the step above</b> → <b>Install</b> in the Play Store</p>
+  <img src="blog/en_android_1-3.jpg" alt="Android steps 1 to 3" loading="lazy" width="900" height="658">
+  <p><b>4–6.</b> Tap Back twice → <b>I've read the step above</b> → pick <b>Firefox</b></p>
+  <img src="blog/en_android_4-6.jpg" alt="Android steps 4 to 6" loading="lazy" width="900" height="658">
+  <p><b>7–9.</b> First time in Firefox only: <b>Continue</b> → <b>Cancel</b> → <b>Not now</b></p>
+  <img src="blog/en_android_7-9.jpg" alt="Android steps 7 to 9" loading="lazy" width="900" height="658">
+  <p><b>10–12.</b> <b>I've read the step above</b> → <b>Add to Firefox</b> → <b>Add</b></p>
+  <img src="blog/en_android_10-12.jpg" alt="Android steps 10 to 12" loading="lazy" width="900" height="658">
+  <p><b>13–15.</b> <b>OK</b> and it's installed → open an episode and tap the screen → sign in the first time only</p>
+  <img src="blog/en_android_13-15.jpg" alt="Android steps 13 to 15" loading="lazy" width="900" height="658">
+  <p>Same steps as a video:</p>
+  <iframe class="yt" src="https://www.youtube-nocookie.com/embed/DfNNZ8Es8ak" title="How to install AutoWebtoon on Android (3 steps)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <p>Your first episode after installing:</p>
   <iframe class="yt" src="https://www.youtube-nocookie.com/embed/VKQ4L8LPPTY" title="Getting started with AutoWebtoon on Android" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
-  <h2>Does it send what I read anywhere?</h2>
-  <p>No. Finding the panels and counting the words all happens on your own device. It doesn't save the art and it doesn't keep a list of what you read.</p>
+  <h3>iPhone (Safari)</h3>
+  <ol>
+    <li>Get <b>AutoWebtoon</b> from the App Store.</li>
+    <li>Open an episode on webtoons.com in Safari and tap <b>≡</b> on the left of the address bar.</li>
+    <li>Tap <b>Manage Extensions</b>.</li>
+    <li>Turn on <b>AutoWebtoon</b> and tap <b>✓</b> at the top right.</li>
+    <li>When the control bar shows up on the comic, you're done.</li>
+  </ol>
+  <img src="blog/en_iphone_1-5.jpg" alt="Turning on AutoWebtoon on iPhone in 5 steps" loading="lazy" width="900" height="1277">
 
-  <h2>Is this made by WEBTOON?</h2>
+  <h2>Questions</h2>
+  <h3>Does it send what I read anywhere?</h3>
+  <p>No. Finding the panels and counting the words all happens on your own device. It doesn't save the art and it doesn't keep a list of what you read.</p>
+  <h3>Is this made by WEBTOON?</h3>
   <p>No. I'm one independent developer in Seoul. AutoWebtoon isn't affiliated with WEBTOON, Naver or Kakao.</p>
 
-  <h2>Tell me where it stops in a weird spot</h2>
-  <p>Every series lays out its panels a little differently, so on some series a panel might stop somewhere odd. If you find one, post the series name and episode on the <a href="board.html?lang=en">board</a> and I'll fix it.</p>
+  <h2>One last thing</h2>
+  <p>If a panel stops in an odd spot on some series, post the series name on the <a href="board.html?lang=en">board</a> and I'll fix it.</p>
 
   <div class="cta">
     <p><b>Try it on the next episode you read.</b></p>
-    <a class="go" href="index-en.html#install">Install AutoWebtoon</a>
-    <p class="note">Install steps for each device: <a href="install-en.html">how to install</a>.</p>
+    <a class="go" href="index-en.html?ref=blog#install">Install AutoWebtoon</a>
   </div>
 </main>
 <footer><div class="in">AutoWebtoon · <a href="blog-en.html">Blog</a> · <a href="terms-en.html">Terms</a> · <a href="privacy.html#en">Privacy</a> · <a href="board.html?lang=en">Board</a></div></footer>
