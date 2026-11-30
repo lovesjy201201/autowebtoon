@@ -504,17 +504,17 @@
         </div>
         <div class="plan">
           <span class="pname">아이폰 + PC</span>
-          <b class="pprice">3,900원</b>
+          <b class="pprice">2,000원</b>
           <p>아이폰 사파리와 PC 크롬 모두에서 써요. 앱 안에서 '크롬 + 아이폰'으로 사요.</p>
           <a class="btn" href="https://apps.apple.com/app/id6838214464">App Store에서 받기</a>
         </div>
       </div>
     </div>
   </section>
-<script>/* 출시 기념 할인: 키 서버 /price가 할인 중이라고 하면 가격 칸 값을 할인 값으로(정가는 줄 그어 둠), 폰+PC 묶음 두 칸은 뺌(사장님 11-29). 아니면 그대로 */
+<script>/* 출시 기념 할인: 키 서버 /price가 할인 중이라고 하면 가격 칸 값을 할인 값으로(정가는 줄 그어 둠), 안드로이드 폰+PC 칸은 뺌(사장님 11-29), 아이폰+PC는 2,000원 그대로(사장님 12-01). 아니면 그대로 */
 fetch('https://autowebtoon-key.lovesjy201.workers.dev/price',{cache:'no-store'}).then(function(r){return r.json()}).then(function(pr){if(!pr.sale)return;var sec=document.getElementById('price');
-sec.querySelectorAll('.plan').forEach(function(pl){if(pl.querySelector('.pname').textContent.indexOf('+')>=0){pl.remove();return}var b=pl.querySelector('.pprice');b.innerHTML='<s style="opacity:.5;font-weight:400;font-size:.6em">'+b.textContent+'</s> '+pr.krw.m.toLocaleString('ko-KR')+'원'});
-var d=pr.end?new Date(pr.end):null,n=document.createElement('p');n.className='sub';n.style.fontWeight='700';n.textContent='출시 기념 할인 중: 모든 이용권 '+pr.krw.m.toLocaleString('ko-KR')+'원'+(d?' ('+(d.getMonth()+1)+'월 '+d.getDate()+'일까지)':'');sec.querySelector('.plans').before(n)}).catch(function(){});</script>
+sec.querySelectorAll('.plan').forEach(function(pl){var nm=pl.querySelector('.pname').textContent;if(nm.indexOf('아이폰 +')>=0)return;if(nm.indexOf('+')>=0){pl.remove();return}var b=pl.querySelector('.pprice');b.innerHTML='<s style="opacity:.5;font-weight:400;font-size:.6em">'+b.textContent+'</s> '+pr.krw.m.toLocaleString('ko-KR')+'원'});
+var d=pr.end?new Date(pr.end):null,n=document.createElement('p');n.className='sub';n.style.fontWeight='700';n.textContent='출시 기념 할인 중: 한 기기 이용권 '+pr.krw.m.toLocaleString('ko-KR')+'원'+(d?' ('+(d.getMonth()+1)+'월 '+d.getDate()+'일까지)':'');sec.querySelector('.plans').before(n)}).catch(function(){});</script>
 </main>
 
 <footer>
