@@ -273,6 +273,10 @@
     .logo { font-size:17px; gap:6px; }
     header .pill { padding:0 12px; }
   }
+  @media (max-width: 360px) {   /* 아주 작은 폰: 위 메뉴줄이 넘치지 않게 로고는 그림만 */
+    header.top .logo { font-size:0; gap:0; }
+    header.top .wrap { padding:0 12px; }
+  }
   @media (prefers-reduced-motion: reduce) { .strip { transition:none; } html { scroll-behavior:auto; } }
   .price .plans { grid-template-columns:minmax(0,420px) !important; justify-content:center; }   /* 이용권 하나(사장님 12-01) */
 </style>
