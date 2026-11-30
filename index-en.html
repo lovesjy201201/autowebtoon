@@ -261,6 +261,7 @@
     header .pill { padding:0 12px; }
   }
   @media (prefers-reduced-motion: reduce) { .strip { transition:none; } html { scroll-behavior:auto; } }
+  .price .plans { grid-template-columns:minmax(0,420px) !important; justify-content:center; }   /* 이용권 하나(사장님 12-01) */
 </style>
 </head>
 <body>
@@ -473,45 +474,17 @@
     <div class="wrap">
       <p class="eyebrow">Pricing</p>
       <h2>10 episodes free,<br>then pay just once</h2>
-      <p class="sub">On PC and Android there is no subscription. Buy it once with PayPal and keep using it. You get a key right after payment; paste it into the AutoWebtoon prompt to unlock.</p>
+      <p class="sub">No subscription. Buy it once and keep using it. You get a key right after payment; paste it into the AutoWebtoon prompt to unlock.</p>
       <div class="plans">
-        <div class="plan">
-          <span class="pname">PC</span>
-          <b class="pprice">$1.99</b>
-          <p>For Chrome on a PC.</p>
-          <a class="btn" href="buy-en.html?plan=p">Buy for PC</a>
-        </div>
-        <div class="plan">
-          <span class="pname">Android phone</span>
-          <b class="pprice">$1.99</b>
-          <p>For Firefox on an Android phone.</p>
-          <a class="btn" href="buy-en.html?plan=m">Buy for Android</a>
-        </div>
         <div class="plan best">
-          <span class="pname">Android + PC</span>
-          <b class="pprice">$2.99</b>
-          <p>For both Firefox on your phone and Chrome on your PC.</p>
-          <a class="btn" href="buy-en.html?plan=a">Buy Android + PC</a>
-        </div>
-        <div class="plan">
-          <span class="pname">iPhone</span>
-          <b class="pprice"><s style="opacity:.5;font-weight:400;font-size:.6em">$1.99</s> $1.00</b>
-          <p>For Safari on iPhone. Buy inside the app with Apple.</p>
-          <a class="btn" href="https://apps.apple.com/app/id6838214464">Get it on the App Store</a>
-        </div>
-        <div class="plan">
-          <span class="pname">iPhone + PC</span>
+          <span class="pname">Phone + PC · one key</span>
           <b class="pprice">$1.49</b>
-          <p>For Safari on iPhone and Chrome on your PC. Buy "Chrome + iPhone" inside the app.</p>
-          <a class="btn" href="https://apps.apple.com/app/id6838214464">Get it on the App Store</a>
+          <p>One key works on 1 phone (iPhone or Android, not both) and 1 PC.</p>
+          <a class="btn" href="buy-en.html">Get a license</a>
         </div>
       </div>
     </div>
   </section>
-<script>/* Launch sale: when the key server's /price says a sale is on, show sale prices (regular price struck through). */
-fetch('https://autowebtoon-key.lovesjy201.workers.dev/price',{cache:'no-store'}).then(function(r){return r.json()}).then(function(pr){if(!pr.saleUsd)return;var sec=document.getElementById('price');
-sec.querySelectorAll('.plan').forEach(function(pl){var nm=pl.querySelector('.pname').textContent;if(nm.indexOf('iPhone +')>=0)return;if(nm.indexOf('+')>=0){pl.remove();return}if(nm==='iPhone')return;var b=pl.querySelector('.pprice'),a=pl.querySelector('a[href*="apps.apple.com"]');b.innerHTML='<s style="opacity:.5;font-weight:400;font-size:.6em">'+b.textContent+'</s> '+'$'+pr.usd.m});
-var n=document.createElement('p');n.className='sub';n.style.fontWeight='700';n.textContent='Launch sale: single-device license $1'+(pr.end?', until '+new Date(pr.end).toLocaleDateString('en-US',{month:'long',day:'numeric'}):'');sec.querySelector('.plans').before(n)}).catch(function(){});</script>
 </main>
 
 <footer>
