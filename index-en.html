@@ -60,6 +60,8 @@
   .hero .inner { position:absolute; z-index:1; left:0; right:0; bottom:0; padding:0 64px 72px; color:#fff; }
   .hero h1 { font-size:64px; line-height:1.14; font-weight:700; letter-spacing:-.035em; margin:0 0 20px; }
   .hero p { font-size:19px; color:rgba(255,255,255,.82); margin:0 0 36px; max-width:24rem; }
+  .hero p.where { max-width:none; margin:18px 0 0; font-size:15px; color:rgba(255,255,255,.75); }
+  .hero p.where a { color:#fff; text-underline-offset:3px; }
   .stores { display:flex; gap:12px; flex-wrap:wrap; }
   .store { display:inline-flex; align-items:center; gap:12px; height:60px; padding:0 22px 0 16px; border-radius:14px; background:#fff; color:#191f28; text-decoration:none;
     transition:transform .12s var(--ease), background-color .15s var(--ease); }
@@ -297,6 +299,7 @@
           <span><small>iPhone · App Store</small><b>Get it on the App Store</b></span>
         </a>
       </div>
+      <p class="where">▶ <a href="blog-en-panel-by-panel.html" data-howto target="_blank" rel="noopener">How-to video</a> · <a href="blog-en-panel-by-panel.html">Step-by-step guide</a></p>
     </div>
   </section>
 
@@ -349,7 +352,7 @@
         <p class="eyebrow">Reading time</p>
         <h2>More text, longer stop.<br>Art only, shorter.</h2>
         <p class="desc">It counts the characters in the speech bubbles to decide how long to stay on a panel. You can change the timing whenever you like to match your reading speed.</p>
-        <div class="formula"><span class="k">Art 1.2s</span>+<span class="k">1.2s per 10 characters</span><span>default</span></div>
+        <div class="formula"><span class="k">Art 1.5s</span>+<span class="k">1.2s per 10 characters</span><span>default</span></div>
       </div>
       <div class="shot">
         <div class="phone"><div class="screen">
@@ -397,7 +400,7 @@
       <p class="eyebrow">Install</p>
       <h2>Install it for your device</h2>
       <p class="sub" style="margin-bottom:0">Install it, open an episode on WEBTOON (webtoons.com), and it starts working right away.</p>
-      <p class="sub" style="margin:12px auto 0;font-size:17px"><a href="install-en.html" style="color:var(--accent);text-decoration:underline">Step-by-step install guide ›</a></p>
+      <p class="sub" style="margin:12px auto 0;font-size:17px"><a href="blog-en-panel-by-panel.html" style="color:var(--accent);text-decoration:underline">Step-by-step install guide with photos and videos ›</a></p>
 
       <div class="plats" id="pc" hidden>
         <div class="plat">
@@ -415,7 +418,7 @@
         <div class="plat">
           <div class="tag">iPhone</div>
           <h3>Safari</h3>
-          <p>Get AutoWebtoon on the App Store, then turn it on in Settings → Apps → Safari → Extensions.</p>
+          <p>Get AutoWebtoon on the App Store, then in Safari tap ≡ on the left of the address bar → Manage Extensions and turn it on.</p>
           <div class="go"><a class="store store-ios" href="https://apps.apple.com/app/id6838214464"><span><small>App Store</small><b>Get it on the App Store</b></span></a></div>
         </div>
       </div>
@@ -447,7 +450,7 @@
         </div>
         <div class="mstep">
           <div class="head"><span class="num">2</span><span>Turn it on in Safari</span></div>
-          <p>Settings → Apps → Safari → Extensions → AutoWebtoon: turn it on and set the webtoon sites to "Allow".</p>
+          <p>In Safari, tap ≡ on the left of the address bar → Manage Extensions → turn on AutoWebtoon and tap ✓ at the top right.</p>
         </div>
         <div class="mstep">
           <div class="head"><span class="num">3</span><span>Read</span></div>
@@ -466,7 +469,7 @@
       <details><summary>How do I pause or change the speed?</summary><p>Tap the comic once to pause; a control bar appears. Adjust the art time and the text time, then tap again to continue. On a PC the space bar works too.</p></details>
       <details><summary>Does it work in the WEBTOON app?</summary><p>No. Apps don't let other programs read their screen. On a phone, open the webtoon site in Firefox instead.</p></details>
       <details><summary>Do you collect my data or what I read?</summary><p>No. The only thing saved is your own timing settings, and they are not sent anywhere. See the <a href="privacy.html#en">privacy policy</a> for details.</p></details>
-      <details><summary>Does it work on iPhone?</summary><p>Yes. Get <a href="https://apps.apple.com/app/id6838214464">AutoWebtoon on the App Store</a>, turn it on in Settings → Apps → Safari → Extensions, then read webtoons in Safari.</p></details>
+      <details><summary>Does it work on iPhone?</summary><p>Yes. Get <a href="https://apps.apple.com/app/id6838214464">AutoWebtoon on the App Store</a>, then in Safari tap ≡ on the left of the address bar → Manage Extensions and turn it on. Then read webtoons in Safari.</p></details>
       <details><summary>What if I lose my key?</summary><p><a href="privacy.html#en">Contact us</a> with your order ID. If you lost your key, enter your order ID under <a href="buy-en.html#again">Get my key again</a> and it is shown again right away.</p></details>
     </div>
   </section>
@@ -513,6 +516,8 @@
   const ua = navigator.userAgent;
   const isAndroid = /Android/i.test(ua);
   const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // How-to video (2026-12-01): Android → Android install video, iPhone → iPhone install video, PC → the install post (photos + videos)
+  document.querySelectorAll('a[data-howto]').forEach(a => { a.href = isAndroid ? 'https://www.youtube.com/shorts/DfNNZ8Es8ak' : isIOS ? 'https://www.youtube.com/shorts/nghIPZJJfeY' : a.href; });
   const isFirefox = /Firefox\//.test(ua) && !/Seamonkey/i.test(ua);
   const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua);
   const $ = (id) => document.getElementById(id);
@@ -564,7 +569,7 @@
     function run() {
       const p = panels[k], H = strip.parentElement.clientHeight;
       strip.style.transform = `translateY(${Math.round(H / 2 - lift - (p.offsetTop + p.offsetHeight / 2))}px)`;
-      const secs = Math.round((1.2 + CHARS[k] / 10 * 1.2) * 10) / 10;
+      const secs = Math.round((1.5 + CHARS[k] / 10 * 1.2) * 10) / 10;
       hud.textContent = CHARS[k] ? `${CHARS[k]} chars · ${secs.toFixed(1)}s` : `Art only · ${secs.toFixed(1)}s`;
       if (still) { fill.style.transform = 'scaleX(1)'; return; }
       fill.style.transition = 'none'; fill.style.transform = 'scaleX(0)';
@@ -613,7 +618,7 @@
       <ol><li>[Get it on the App Store] &gt; [Get] &gt; back to Safari</li></ol>
       <a class="abtn" id="iGet" href="https://apps.apple.com/app/id6838214464">Get it on the App Store</a><button type="button" class="alink" data-to="2">I already have the app</button></section>
     <section data-f="i" data-s="2"><h3>2. Turn it on in Safari</h3><p>Turn it on once after you get the app.</p>
-      <ol><li>[Settings] &gt; [Apps] &gt; [Safari] &gt; [Extensions] &gt; [AutoWebtoon] on</li><li>Website permissions [Allow] &gt; back to Safari</li></ol>
+      <ol><li>[≡] on the left of the address bar &gt; [Manage Extensions]</li><li>Turn on [AutoWebtoon] &gt; [✓] at the top right</li></ol>
       <a class="abtn" href="https://www.webtoons.com/en/originals">Done</a></section>
     <button type="button" class="alink" id="aClose">Close</button>
   </div>
