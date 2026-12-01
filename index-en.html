@@ -380,7 +380,7 @@
     <div class="wrap">
       <p class="eyebrow">Private by design</p>
       <h2>Nobody knows what you read</h2>
-      <p class="sub">Finding panels and counting characters all happens on your own device. No images are saved, and no email or name is kept. Your Google account is used only to count your free episodes.</p>
+      <p class="sub">The images and the text you read never leave your device. No images are saved, and no email or name is kept. Your Google or Naver account is used only to count your free episodes.</p>
       <div class="zeros">
         <div class="zero"><b>0</b><span>images saved</span></div>
         <div class="zero"><b>0</b><span>emails or names kept</span></div>
@@ -472,10 +472,10 @@
       <details><summary>Which sites does it work on?</summary><p>It turns on automatically on episode pages of WEBTOON (webtoons.com). Naver Webtoon and Kakao Webtoon, the Korean sites, are supported too. AutoWebtoon is not an official product of any of these companies, and it does not unlock paid episodes.</p></details>
       <details><summary>Does it work in other browsers like Brave?</summary><p>On a PC, please use Chrome. In Brave, full screen doesn't turn on and panels don't line up. Other browsers haven't been checked yet.</p></details>
       <details><summary>How do I pause or change the speed?</summary><p>Tap the comic once to pause; a control bar appears. Adjust the art time and the text time, then tap again to continue. On a PC the space bar works too.</p></details>
-      <details><summary>Does it work in the WEBTOON app?</summary><p>No. Apps don't let other programs read their screen. On a phone, open the webtoon site in Firefox instead.</p></details>
-      <details><summary>Do you collect my data or what I read?</summary><p>No. The only thing saved is your own timing settings, and they are not sent anywhere. See the <a href="privacy.html#en">privacy policy</a> for details.</p></details>
+      <details><summary>Does it work in the WEBTOON app?</summary><p>No. Apps don't let other programs read their screen. On Android, open the webtoon site in Firefox. On iPhone, open it in Safari.</p></details>
+      <details><summary>Do you collect my data or what I read?</summary><p>No. The images and text are never sent anywhere. Only numbers such as panel positions and character counts are used to pick where to stop, and they are not stored. See the <a href="privacy.html#en">privacy policy</a> for details.</p></details>
       <details><summary>Does it work on iPhone?</summary><p>Yes. Get <a href="https://apps.apple.com/app/id6838214464">AutoWebtoon on the App Store</a>, then in Safari tap ≡ on the left of the address bar → Manage Extensions and turn it on. Then read webtoons in Safari.</p></details>
-      <details><summary>What if I lose my key?</summary><p><a href="privacy.html#en">Contact us</a> with your order ID. If you lost your key, enter your order ID under <a href="buy-en.html#again">Get my key again</a> and it is shown again right away.</p></details>
+      <details><summary>What if I lose my key?</summary><p>Enter your order ID under <a href="buy-en.html#again">Get my key again</a> and it is shown again right away. If you lost the order ID too, <a href="privacy.html#en">email us</a>.</p></details>
     </div>
   </section>
 
@@ -622,7 +622,7 @@
     <section data-f="i" data-s="1"><h3>1. Get the AutoWebtoon app</h3><p>On iPhone, get the app and turn it on in Safari.</p>
       <ol><li>[Get it on the App Store] &gt; [Get] &gt; back to Safari</li></ol>
       <a class="abtn" id="iGet" href="https://apps.apple.com/app/id6838214464">Get it on the App Store</a><button type="button" class="alink" data-to="2">I already have the app</button></section>
-    <section data-f="i" data-s="2"><h3>2. Turn it on in Safari</h3><p>Turn it on once after you get the app.</p>
+    <section data-f="i" data-s="2" data-noack><h3>2. Turn it on in Safari</h3><p>Turn it on once after you get the app.</p>
       <ol><li>[≡] on the left of the address bar &gt; [Manage Extensions]</li><li>Turn on [AutoWebtoon] &gt; [✓] at the top right</li></ol>
       <a class="abtn" href="https://www.webtoons.com/en/originals">Done</a></section>
     <button type="button" class="alink" id="aClose">Close</button>
@@ -643,7 +643,7 @@
     fl.querySelectorAll('.adots i').forEach(function(d,i){d.classList.toggle('on',i<n)});
   }
   function done(){ls('aw_astep','done');location.href='https://www.webtoons.com/en/originals'}
-  fl.querySelectorAll('section .abtn').forEach(function(a){
+  fl.querySelectorAll('section:not([data-noack]) .abtn').forEach(function(a){
     var ok=document.createElement('button'),n=a.closest('section').querySelectorAll('ol li').length;
     ok.type='button';ok.className='aok';ok.textContent=n>1?"I've read the steps above":"I've read the step above";
     ok.addEventListener('click',function(){ok.hidden=true;a.hidden=false;a.click()});
@@ -653,7 +653,7 @@
   $('aClose').addEventListener('click',function(){fl.hidden=true});
   var startUrl=page+'?start=1';
   $('kOpen').href='kakaotalk://web/openExternal?url='+encodeURIComponent(startUrl);
-  $('nCopy').addEventListener('click',function(e){try{navigator.clipboard.writeText(startUrl).then(function(){e.target.textContent='Copied. Paste it into Chrome'})}catch(_){e.target.textContent=startUrl}});
+  $('nCopy').addEventListener('click',function(e){try{navigator.clipboard.writeText(startUrl).then(function(){e.target.textContent='Copied. Paste it into Chrome'}).catch(function(){e.target.textContent=startUrl})}catch(_){e.target.textContent=startUrl}});
   if(isIOS){var leftApp=false;$('iGet').addEventListener('click',function(){leftApp=true});document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&leftApp){leftApp=false;show(2)}});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.store-ios');if(!a||a.closest('.aflow')||document.getElementById('maint'))return;e.preventDefault();e.stopImmediatePropagation();show(1)},true);$('aClose').addEventListener('click',function(){fl.hidden=true});return;}
   $('aFxGet').href=FXP;
   var left=false; $('aFxGet').addEventListener('click',function(){left=true});

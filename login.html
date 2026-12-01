@@ -52,12 +52,12 @@
     h: 'Start for free', lead: 'Sign in with Google or Naver to use AutoWebtoon free for 10 episodes. Reinstalling keeps your count on the same account.',
     fine: 'We only store a scrambled form of your Google or Naver account number and of the free episode addresses. No email or name. ',
     pp: 'Privacy policy', hInst: 'Sign in and install', leadInst: 'Sign in with Google or Naver and we will take you straight to the install page. After installing, your first 10 episodes are free.', toInst: 'Signed in! Taking you to the install page…', wait: 'Checking…', noext: 'Signed in, but the AutoWebtoon extension was not found in this browser. Install it, then open this page again.',
-    done: (n) => `Done! ${n} free episodes left. Go back to your comic tab and tap the page to start.`,
+    done: (n, g) => n > 0 ? `Done! ${n} ${g ? 'bonus' : 'free'} episodes left. Go back to your comic tab and tap the page to start.` : 'Signed in. This account has already used its free episodes. Go back to your comic tab to continue.',
     naver: 'Continue with Naver', fail: 'Could not sign in. Please try again.', net: 'Check your internet connection and try again.', notready: 'Sign-in is not ready yet. Please try again later.',
   } : {
     hInst: '로그인하고 설치하기', leadInst: '구글이나 네이버 계정으로 로그인하면 바로 설치 화면으로 넘어가요. 설치하면 10회차까지 무료예요.', toInst: '로그인됐어요! 설치 화면으로 넘어갑니다…',
     wait: '확인하는 중…', noext: '로그인은 됐지만 이 브라우저에서 오토웹툰 확장 프로그램을 찾지 못했어요. 설치한 뒤 이 페이지를 다시 열어 주세요.',
-    done: (n) => `됐어요! 무료 ${n}회차가 남았어요. 만화 탭으로 돌아가 화면을 누르면 시작해요.`,
+    done: (n, g) => n > 0 ? `됐어요! ${g ? '선물' : '무료'} ${n}회차가 남았어요. 만화 탭으로 돌아가 화면을 누르면 시작해요.` : '로그인됐어요. 이 계정은 무료 회차를 다 봤어요. 만화 탭으로 돌아가 이어서 해 주세요.',
     naver: '네이버로 시작하기', fail: '로그인하지 못했어요. 다시 해 주세요.', net: '인터넷 연결을 확인하고 다시 해 주세요.', notready: '로그인 준비가 아직 안 됐어요. 잠시 뒤 다시 해 주세요.',
   };
   const $ = (id) => document.getElementById(id);
@@ -80,7 +80,7 @@
   if (IOS && !hasExt()) {
     $('h').textContent = EN ? 'Allow AutoWebtoon first' : '오토웹툰을 먼저 허용해 주세요';
     $('lead').textContent = EN ? 'Tap the "aA" (or puzzle) button left of the address bar → AutoWebtoon → Always Allow on Every Website, then reload this page.'
-      : '주소창 왼쪽 "가A"(또는 퍼즐) 단추 → 오토웹툰 → "모든 웹사이트에서 항상 허용"을 누르고 이 페이지를 새로고침해 주세요.';
+      : '주소창 왼쪽 ≡ 단추 → 오토웹툰 → "모든 웹사이트에서 항상 허용"을 누르고 이 페이지를 새로고침해 주세요.';
     $('gbtn').style.display = 'none';
     const b = document.createElement('button'); b.type = 'button'; b.id = 'rl'; b.textContent = EN ? 'Reload' : '새로고침';
     b.style.cssText = 'width:300px;max-width:100%;height:44px;border:0;border-radius:22px;background:var(--accent);color:#fff;font:inherit;font-weight:600';
@@ -104,7 +104,7 @@
     document.dispatchEvent(new CustomEvent('aw-free'));
     // 확장이 받았다고 표시할 때까지 조금 기다린다
     for (let i = 0; i < 20 && root.dataset.awGot !== '1'; i++) await new Promise((ok) => setTimeout(ok, 100));
-    say(root.dataset.awGot === '1' ? T.done(r.left) : T.noext, root.dataset.awGot === '1' ? 'ok' : 'bad');
+    say(root.dataset.awGot === '1' ? T.done(r.left, r.gift) : T.noext, root.dataset.awGot === '1' ? 'ok' : 'bad');
     // 끝났으면 로그인 버튼을 치워서 또 누를 일이 없게 한다
     if (root.dataset.awGot === '1') {
       $('gbtn').style.display = 'none'; $('nbtn').style.display = 'none'; $('lead').style.display = 'none'; try { google.accounts.id.cancel(); } catch {}
