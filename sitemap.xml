@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://autowebtoon.com/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://autowebtoon.com/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://autowebtoon.com/index-en.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://autowebtoon.com/privacy.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://autowebtoon.com/terms.html</loc><lastmod>2026-12-01</lastmod></url>
@@ -11,4 +11,5 @@
   <url><loc>https://autowebtoon.com/install-en.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://autowebtoon.com/buy.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://autowebtoon.com/buy-en.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://autowebtoon.com/webtoon-auto-scroll.html</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>

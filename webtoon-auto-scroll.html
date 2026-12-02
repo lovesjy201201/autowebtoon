@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==='lovesjy201201.github.io')location.replace('https://autowebtoon.com'+location.pathname.replace(/^\/autowebtoon/,'')+location.search+location.hash)</script>
+<link rel="canonical" href="https://autowebtoon.com/webtoon-auto-scroll.html">
+<script>/* 방문자 세기(사장님만 봄): 브라우저마다 하루 한 번. 들어온 곳(리퍼러) 같이 보냄. 자동 브라우저(webdriver)·?me=1로 표시한 우리 브라우저는 me=1로 보내 서버가 그 주소를 우리 주소로 기억·안 셈 */try{var q=new URLSearchParams(location.search);if(q.get('me')==='1')localStorage.setItem('aw_me','1');var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var me=localStorage.getItem('aw_me')==='1';if(!navigator.webdriver&&(q.get('me')==='1'||localStorage.getItem('aw_v')!==d)){var f='';try{f=new URL(document.referrer).hostname;if(f===location.hostname)f=''}catch(e){}localStorage.setItem('aw_v',d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/visit?p=ko&ref='+encodeURIComponent(q.get('ref')||'')+'&from='+encodeURIComponent(f)+(me?'&me=1':''))}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹툰 자동 스크롤 하는 법 · 네이버웹툰·카카오웹툰 (PC·안드로이드·아이폰)</title>
+<meta name="description" content="네이버웹툰·카카오웹툰을 손 안 대고 보는 법. 웹툰 자동 스크롤·자동 넘기기를 PC 크롬, 안드로이드, 아이폰에서 켜는 방법과 보통 자동 스크롤과 다른 점을 정리했어요.">
+<meta property="og:title" content="웹툰 자동 스크롤 하는 법 · 네이버웹툰·카카오웹툰 (PC·안드로이드·아이폰)">
+<meta property="og:description" content="네이버웹툰·카카오웹툰을 손 안 대고 보는 법. 웹툰 자동 스크롤·자동 넘기기를 PC 크롬, 안드로이드, 아이폰에서 켜는 방법과 보통 자동 스크롤과 다른 점을 정리했어요.">
+<meta property="og:image" content="https://autowebtoon.com/pc_real.webp">
+<meta property="og:type" content="article">
+<link rel="icon" href="icon-128.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --bg:#fff; --soft:#f4f4f6; --line:#e8e8ec; --ink:#191f28; --sub:#4e5968; --muted:#8b95a1; --accent:#3B3FC4; --accent-ink:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101013; --soft:#1a1a1f; --line:#2a2a31; --ink:#f2f3f5; --sub:#b0b8c1; --muted:#8b95a1; --accent:#7f83f2; --accent-ink:#0f1020; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+    font:400 18px/1.75 "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
+  a { color:var(--accent); }
+  ol li { margin:0 0 8px; }
+  img { display:block; max-width:100%; height:auto; border-radius:14px; border:1px solid var(--line); margin:8px auto 32px; }
+  header { border-bottom:1px solid var(--line); }
+  header .in { max-width:760px; margin:0 auto; padding:14px 16px; display:flex; align-items:center; gap:10px; }
+  header img { width:30px; height:30px; margin:0; border:0; border-radius:8px; }
+  header a { color:var(--ink); text-decoration:none; font-weight:700; }
+  main { max-width:760px; margin:0 auto; padding:36px 16px 80px; }
+  h1 { font-size:34px; line-height:1.3; margin:0 0 18px; letter-spacing:-.02em; }
+  .lead { font-size:20px; color:var(--sub); margin:0 0 28px; }
+  h2 { font-size:26px; line-height:1.35; margin:64px 0 18px; letter-spacing:-.01em; }
+  h3 { font-size:21px; margin:40px 0 12px; }
+  p { margin:0 0 20px; }
+  ul { padding-left:22px; margin:0 0 24px; } li { margin:0 0 8px; }
+  ol { padding-left:24px; margin:0 0 20px; } ol li { margin:0 0 12px; }
+  .box { background:var(--soft); border-radius:16px; padding:22px 22px 6px; margin:0 0 24px; }
+  .go { margin-right:8px !important; } .go { display:inline-block; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:700;
+    padding:12px 20px; border-radius:12px; margin:4px 0 20px; }
+  .note { color:var(--sub); font-size:16px; }
+  .phone { max-width:330px; }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; }
+  footer .in { max-width:760px; margin:0 auto; padding:24px 16px 40px; }
+  @media (max-width:600px) { h1 { font-size:28px; } h2 { font-size:23px; } body { font-size:17px; } }
+  header .in { justify-content:flex-start; }
+  header nav { margin-left:auto; display:flex; gap:18px; font-size:15px; }
+  header nav a { font-weight:500; color:var(--sub); }
+  .date { color:var(--muted); font-size:15px; margin:0 0 8px; }
+  .card { display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin:0 0 24px; }
+  .card:hover { border-color:var(--accent); }
+  .card img { margin:0; border:0; border-radius:0; width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .card div { padding:18px 22px 6px; }
+  .card h2 { font-size:22px; margin:0 0 8px; }
+  .card p { color:var(--sub); font-size:16px; }
+  video { display:block; max-width:330px; width:100%; margin:8px auto 32px; border-radius:14px; border:1px solid var(--line); }
+  .cta { background:var(--soft); border-radius:18px; padding:24px; margin:48px 0 0; }
+  .yt { display:block; width:100%; max-width:330px; aspect-ratio:9/16; margin:8px auto 32px; border:0; border-radius:14px; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"네이버웹툰에 자동 스크롤 기능이 있나요?","acceptedAnswer":{"@type":"Answer","text":"네이버웹툰 앱에는 다음 화로 넘어가는 '다음화 자동재생'은 있지만, 회차 안에서 알아서 내려 주는 자동 스크롤은 없어요. 브라우저 확장 오토웹툰을 쓰면 PC 크롬, 안드로이드 파이어폭스, 아이폰 사파리에서 회차를 컷마다 자동으로 넘겨 볼 수 있어요."}},
+{"@type":"Question","name":"아이폰에서도 웹툰 자동 스크롤이 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 앱스토어에서 '오토웹툰'을 받고 사파리 주소창 왼쪽 메뉴의 확장 프로그램 관리에서 켜면, 사파리로 연 네이버웹툰·카카오웹툰 회차가 자동으로 넘어가요."}},
+{"@type":"Question","name":"보통 자동 스크롤과 뭐가 다른가요?","acceptedAnswer":{"@type":"Answer","text":"보통 자동 스크롤은 같은 속도로 계속 내려가서 컷이 반쯤 잘리고 대사를 다 읽기 전에 지나가요. 오토웹툰은 컷마다 화면에 맞춰 멈추고, 글자가 많은 컷은 오래, 그림만 있는 컷은 짧게 기다렸다가 넘어가요."}}
+]}</script>
+</head>
+<body>
+<header><div class="in"><img src="icon-128.png" alt=""><a href="./">오토웹툰</a><nav><a href="./#install">설치하기</a><a href="board.html?lang=ko">게시판</a></nav></div></header>
+<main>
+  <p class="date">2026년 12월 3일 · 오토웹툰</p>
+  <h1>웹툰 자동 스크롤 하는 법<br>네이버웹툰·카카오웹툰</h1>
+  <p class="lead">밥 먹으면서, 누워서, 손 안 대고 웹툰 보는 방법이에요. PC 크롬, 안드로이드, 아이폰 모두 정리했어요.</p>
+
+  <img src="pc_real.webp" alt="오토웹툰이 네이버웹툰 컷에 맞춰 멈춘 화면">
+
+  <h2>웹툰 앱에 자동 스크롤이 있나요?</h2>
+  <p>네이버웹툰 앱에는 다 본 뒤 다음 화로 넘어가는 '다음화 자동재생'은 있지만, 회차 안에서 알아서 내려 주는 기능은 없어요. 카카오웹툰도 마찬가지예요.</p>
+  <p>그래서 브라우저에서 웹툰을 보면서 자동으로 넘겨 주는 확장 <b>오토웹툰</b>을 만들었어요. 네이버웹툰·카카오웹툰·WEBTOON에서 돼요.</p>
+
+  <h2>보통 자동 스크롤과 다른 점</h2>
+  <p>보통 자동 스크롤은 한 속도로 계속 내려가요. 컷이 반쯤 잘린 채 지나가고, 대사가 많은 컷은 다 읽기 전에 넘어가요.</p>
+  <ul>
+    <li>컷마다 화면 가운데에 맞춰 멈춰요.</li>
+    <li>화면보다 긴 컷은 나눠서 보여 줘요.</li>
+    <li>말풍선 글자가 많으면 오래, 그림만 있으면 짧게 기다려요.</li>
+    <li>회차가 끝나면 다음 화로 넘어가요. 끌 수도 있어요.</li>
+    <li>화면을 한 번 누르면 멈추고, 다시 누르면 이어 가요.</li>
+  </ul>
+  <video src="cmp_demo.mp4" poster="cmp_demo.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="960" aria-label="보통 자동 스크롤과 오토웹툰 비교"></video>
+
+  <h2>PC에서 웹툰 자동 스크롤 (크롬)</h2>
+  <a class="go" href="https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp" target="_blank" rel="noopener">크롬 웹 스토어에서 받기</a>
+  <ol>
+    <li>위 단추로 크롬 웹 스토어를 열고 <b>Chrome에 추가</b> → <b>확장 프로그램 추가</b>를 눌러요.</li>
+    <li>네이버웹툰이나 카카오웹툰 회차를 열고 그림을 한 번 눌러요.</li>
+    <li>처음 한 번만 구글·네이버로 로그인하면 바로 시작해요.</li>
+  </ol>
+  <video src="pc_demo.mp4" poster="pc_demo.jpg" muted loop playsinline controls preload="none" width="540" height="960" aria-label="PC 크롬에서 오토웹툰이 넘기는 모습"></video>
+
+  <h2>안드로이드에서 웹툰 자동 스크롤 (파이어폭스)</h2>
+  <p>안드로이드에서는 파이어폭스 브라우저에서 돌아가요.</p>
+  <a class="go" href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener">1. 파이어폭스 받기</a>
+  <a class="go" href="https://addons.mozilla.org/ko/android/addon/autowebtoon/" target="_blank" rel="noopener">2. 파이어폭스에 오토웹툰 추가</a>
+  <p class="note">두 번째 주소는 파이어폭스에서 열어야 추가 단추가 보여요. 홈페이지의 <a href="./#install">설치하기</a>를 누르면 화면에 단계마다 안내가 떠요.</p>
+  <iframe class="yt" src="https://www.youtube-nocookie.com/embed/6EMbk67HL3g" title="오토웹툰 안드로이드 설치" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+  <h2>아이폰에서 웹툰 자동 스크롤 (사파리)</h2>
+  <a class="go" href="https://apps.apple.com/kr/app/id6838214464" target="_blank" rel="noopener">앱스토어에서 받기</a>
+  <ol>
+    <li>앱스토어에서 <b>오토웹툰</b>을 받아요.</li>
+    <li>사파리로 네이버웹툰 회차를 열고 주소창 왼쪽 <b>≡</b>를 눌러요.</li>
+    <li><b>확장 프로그램 관리</b>에서 <b>오토웹툰</b>을 켜고 오른쪽 위 <b>✓</b>를 눌러요.</li>
+    <li>그림 위에 막대가 뜨면 끝이에요.</li>
+  </ol>
+  <iframe class="yt" src="https://www.youtube-nocookie.com/embed/q9s85uQZDks" title="오토웹툰 아이폰 설치" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+  <h2>자주 묻는 것</h2>
+  <h3>네이버웹툰 앱 안에서도 되나요?</h3>
+  <p>아니요. 앱 안은 다른 앱이 손댈 수 없어서, 브라우저(크롬·파이어폭스·사파리)로 연 웹툰에서 돼요.</p>
+  <h3>보는 작품이 어디로 보내지나요?</h3>
+  <p>아니요. 컷을 찾고 글자를 세는 건 모두 내 기기 안에서 해요. 그림을 저장하거나 읽은 목록을 남기지 않아요.</p>
+  <h3>네이버나 카카오에서 만든 건가요?</h3>
+  <p>아니요. 개인 개발자가 만든 프로그램이고 네이버·카카오와 관계없어요.</p>
+
+  <div class="cta">
+    <p><b>다음에 볼 회차에서 바로 써 보세요.</b> 처음 10회차는 무료예요.</p>
+    <a class="go" href="https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp" target="_blank" rel="noopener">PC 크롬</a>
+    <a class="go" href="https://addons.mozilla.org/ko/android/addon/autowebtoon/" target="_blank" rel="noopener">안드로이드</a>
+    <a class="go" href="https://apps.apple.com/kr/app/id6838214464" target="_blank" rel="noopener">아이폰</a>
+  </div>
+</main>
+<footer><div class="in">오토웹툰 · <a href="./">홈</a> · <a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보 처리방침</a> · <a href="board.html?lang=ko">게시판</a></div></footer>
+<script>/* 설치 단추 누른 수 세기(사장님만 봄): 브라우저마다 하루에 단추 하나당 한 번. 자동 브라우저·?me=1 사장님 브라우저는 안 셈 */
+document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,b='';
+if(/chromewebstore\.google\.com/.test(h))b='cws';else if(/addons\.mozilla\.org/.test(h))b='amo';else if(/^intent:/.test(h))b='fxopen';else if(/play\.google\.com\/.*org\.mozilla\.firefox/.test(h))b='fxget';else if(/apps\.apple\.com/.test(h))b='ios';
+if(!b||navigator.webdriver||localStorage.getItem('aw_me')==='1')return;var d=new Date(Date.now()+324e5).toISOString().slice(0,10),k='aw_t_'+b;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);
+var r='';try{var x=JSON.parse(localStorage.getItem('aw_ref')||'null');if(x&&Date.now()-x.t<2592e6)r=x.r}catch(_){}
+navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/tap?b='+b+'&ref='+encodeURIComponent(r))}catch(_){}},true);</script>
+</body>
+</html>
