@@ -28,6 +28,8 @@
   .plan:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   /* PayPal buttons draw on a white card */
   .widget { background:#fff; border-radius:16px; padding:16px; margin-bottom:12px; min-height:80px; }
+  .tip { color:var(--sub); font-size:14px; margin:0; }
+  .tip b { color:var(--ink); }
   .msg { min-height:24px; margin:12px 0 0; color:#d63c3c; font-size:15px; }
   h2 { font-size:18px; margin:36px 0 8px; }
   .again { display:flex; gap:8px; }
@@ -49,6 +51,7 @@
 
   <p class="lead" id="sale" hidden></p>
   <div class="widget"><div id="paypal"></div></div>
+  <p class="tip">No card? Buy a prepaid Visa or Mastercard gift card with cash at Walmart, CVS or Target, then tap <b>Debit or Credit Card</b> above. No PayPal account needed.</p>
   <p class="msg" id="msg" role="status"></p>
 
   <h2 id="again">Get my key again</h2>
