@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>오토웹툰을 지웠어요</title>
+<link rel="icon" href="icon-128.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --bg:#ffffff; --soft:#f4f4f6; --line:#e8e8ec; --ink:#191f28; --sub:#4e5968; --accent:#3B3FC4; --ok:#1f8a4c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#101013; --soft:#1a1a1f; --line:#2a2a31; --ink:#f2f3f5; --sub:#b0b8c1; --accent:#7f83f2; --ok:#4cc27e; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); word-break:keep-all;
+    font:400 16px/1.6 "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:24px 16px 64px; }
+  .logo { display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:18px; text-decoration:none; color:inherit; }
+  .logo img { width:26px; height:26px; border-radius:7px; }
+  h1 { font-size:26px; letter-spacing:-.02em; margin:28px 0 6px; }
+  .lead { color:var(--sub); margin:0 0 20px; }
+  label.opt { display:flex; gap:10px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:12px; margin:0 0 8px; cursor:pointer; }
+  label.opt:has(input:checked) { border-color:var(--accent); background:var(--soft); }
+  label.opt input { width:18px; height:18px; accent-color:var(--accent); margin:0; }
+  textarea { width:100%; min-height:90px; margin:8px 0 14px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--bg); color:var(--ink); font:inherit; resize:vertical; }
+  button { height:46px; padding:0 22px; border:0; border-radius:23px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  .done { display:none; color:var(--ok); font-weight:600; margin-top:16px; }
+  .fine { color:var(--sub); font-size:14px; margin-top:28px; }
+  .fine a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="./"><img src="icon-128.png" alt="">오토웹툰</a>
+  <h1 data-ko="오토웹툰을 지웠어요" data-en="AutoWebtoon was removed">오토웹툰을 지웠어요</h1>
+  <p class="lead" data-ko="써 주셔서 고마워요. 왜 지웠는지 하나만 골라 주시면 고치는 데 써요. 이름·이메일은 받지 않아요." data-en="Thanks for trying it. Pick one reason so we can fix it. We don't collect your name or email.">써 주셔서 고마워요. 왜 지웠는지 하나만 골라 주시면 고치는 데 써요. 이름·이메일은 받지 않아요.</p>
+  <form id="f">
+    <label class="opt"><input type="radio" name="r" value="install"><span data-ko="설치하거나 켜는 게 어려웠어요" data-en="It was hard to install or turn on">설치하거나 켜는 게 어려웠어요</span></label>
+    <label class="opt"><input type="radio" name="r" value="stop"><span data-ko="멈추는 곳이나 속도가 마음에 안 들었어요" data-en="Didn't like where it stopped or how fast it scrolled">멈추는 곳이나 속도가 마음에 안 들었어요</span></label>
+    <label class="opt"><input type="radio" name="r" value="site"><span data-ko="내가 보는 웹툰 사이트에서 안 됐어요" data-en="It didn't work on the site I read">내가 보는 웹툰 사이트에서 안 됐어요</span></label>
+    <label class="opt"><input type="radio" name="r" value="pay"><span data-ko="무료 회차가 끝났어요" data-en="My free episodes ran out">무료 회차가 끝났어요</span></label>
+    <label class="opt"><input type="radio" name="r" value="try"><span data-ko="그냥 한번 써 보기만 했어요" data-en="I was just trying it out">그냥 한번 써 보기만 했어요</span></label>
+    <label class="opt"><input type="radio" name="r" value="other"><span data-ko="다른 이유" data-en="Something else">다른 이유</span></label>
+    <textarea id="t" maxlength="300" data-ko-ph="더 하실 말이 있으면 적어 주세요 (안 적어도 돼요)" data-en-ph="Anything else? (optional)" placeholder="더 하실 말이 있으면 적어 주세요 (안 적어도 돼요)"></textarea>
+    <button type="submit" id="send" disabled data-ko="보내기" data-en="Send">보내기</button>
+  </form>
+  <p class="done" id="done" data-ko="보냈어요. 고마워요!" data-en="Sent. Thank you!">보냈어요. 고마워요!</p>
+  <p class="fine"><a href="./" id="home" data-ko="오토웹툰 다시 설치하기" data-en="Install AutoWebtoon again">오토웹툰 다시 설치하기</a></p>
+</main>
+<script>
+(() => {
+  const S = 'https://autowebtoon-key.lovesjy201.workers.dev/bye';
+  const q = new URLSearchParams(location.search);
+  const en = q.get('l') === 'en' || (!q.get('l') && !/^ko/i.test(navigator.language || ''));
+  const info = { v: q.get('v') || '', b: q.get('b') === 'firefox' ? 'firefox' : 'chrome', n: Number(q.get('n')) || 0, k: q.get('k') === '1' ? 1 : 0 };
+  if (en) {
+    document.documentElement.lang = 'en';
+    document.title = 'AutoWebtoon was removed';
+    document.querySelectorAll('[data-en]').forEach((e) => { e.textContent = e.dataset.en; });
+    document.getElementById('t').placeholder = document.getElementById('t').dataset.enPh;
+    document.getElementById('home').href = './index-en.html';
+  }
+  // 페이지가 열린 것 = 지운 것. 새로고침해도 한 번만 센다
+  if (q.get('v') && !sessionStorage.getItem('byeOpen')) {
+    sessionStorage.setItem('byeOpen', '1');
+    fetch(S + '?b=' + info.b, { mode: 'no-cors', keepalive: true }).catch(() => {});
+  }
+  const f = document.getElementById('f'), send = document.getElementById('send');
+  f.addEventListener('change', () => { send.disabled = !f.r.value; });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!f.r.value) return;
+    send.disabled = true;
+    // text/plain으로 보내 사전 요청(OPTIONS) 없이 간다
+    fetch(S, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ r: f.r.value, t: document.getElementById('t').value, ...info }) }).catch(() => {});
+    f.style.display = 'none';
+    document.getElementById('done').style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
