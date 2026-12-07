@@ -98,7 +98,7 @@
     if (!r.ok) { say(T.fail, 'bad'); return; }
     if (r.nick) $('h').textContent = EN ? `Hi, ${r.nick}!` : `${r.nick}님, 반가워요!`;
     const root = document.documentElement;
-    if (!hasExt()) { say(T.toInst, 'ok'); setTimeout(() => { location.href = './' + (EN ? '?lang=en' : '') + '#install'; }, 1200); return; }
+    if (!hasExt()) { say(T.toInst, 'ok'); setTimeout(() => { location.href = (EN ? './index-en.html' : './') + '#install'; }, 1200); return; }
     root.dataset.awFree = r.token;
     root.dataset.awLeft = r.left;
     document.dispatchEvent(new CustomEvent('aw-free'));
@@ -147,7 +147,7 @@
     try { const c = await (await fetch(KEY_SERVER + '/free/config')).json(); clientId = c.clientId; naverId = c.naverId || ''; } catch {}
     if (naverId) { $('nlabel').textContent = T.naver; $('nbtn').style.display = 'block'; $('nbtn').onclick = () => naverGo(naverId); }
     if (QS.has('code') || QS.has('error')) { if (QS.has('error')) { try { if (window.opener && window.opener.awNaverBack) { window.close(); return; } } catch {} history.replaceState(null, '', location.pathname + (EN ? '?lang=en' : '')); say(T.fail, 'bad'); } else await naverBack(); }
-    if (APP) { $('gbtn').style.display = 'none'; $('lead').textContent = EN ? 'Sign in with Naver to read 10 episodes free.' : '네이버 계정으로 로그인하면 10회차까지 무료예요.'; return; }
+    if (APP) { $('gbtn').style.display = 'none'; $('lead').textContent = EN ? 'Sign in with Naver to read 10 episodes free.' : '네이버 계정으로 로그인하면 10회차까지 무료예요.'; if (!naverId) say(T.net, 'bad'); return; }
     if (!clientId) { if (!naverId) say(T.notready, 'bad'); return; }
     const s = document.createElement('script');
     s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
