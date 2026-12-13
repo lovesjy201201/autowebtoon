@@ -6,10 +6,10 @@
 <link rel="canonical" href="https://autowebtoon.com/webtoon-auto-scroll.html">
 <script>/* 방문자 세기(사장님만 봄): 브라우저마다 하루 한 번. 들어온 곳(리퍼러) 같이 보냄. 자동 브라우저(webdriver)·?me=1로 표시한 우리 브라우저는 me=1로 보내 서버가 그 주소를 우리 주소로 기억·안 셈 */try{var q=new URLSearchParams(location.search);if(q.get('me')==='1')localStorage.setItem('aw_me','1');var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var me=localStorage.getItem('aw_me')==='1';if(!navigator.webdriver&&(q.get('me')==='1'||localStorage.getItem('aw_v')!==d)){var f='';try{f=new URL(document.referrer).hostname;if(f===location.hostname)f=''}catch(e){}localStorage.setItem('aw_v',d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/visit?p=ko&ref='+encodeURIComponent(q.get('ref')||'')+'&from='+encodeURIComponent(f)+(me?'&me=1':''))}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>웹툰 자동 스크롤(오토스크롤) 하는 법 · 네이버웹툰·카카오웹툰 (PC·안드로이드·아이폰)</title>
-<meta name="description" content="네이버웹툰·카카오웹툰을 손 안 대고 보는 법. 웹툰 자동 스크롤·자동 넘기기를 PC 크롬, 안드로이드, 아이폰에서 켜는 방법과 보통 자동 스크롤과 다른 점을 정리했어요.">
-<meta property="og:title" content="웹툰 자동 스크롤 하는 법 · 네이버웹툰·카카오웹툰 (PC·안드로이드·아이폰)">
-<meta property="og:description" content="네이버웹툰·카카오웹툰을 손 안 대고 보는 법. 웹툰 자동 스크롤·자동 넘기기를 PC 크롬, 안드로이드, 아이폰에서 켜는 방법과 보통 자동 스크롤과 다른 점을 정리했어요.">
+<title>웹툰 자동 스크롤(오토스크롤) 하는 법 · 네이버웹툰 (PC·안드로이드·아이폰)</title>
+<meta name="description" content="네이버웹툰을 손 안 대고 보는 법. 웹툰 자동 스크롤·자동 넘기기를 PC 크롬, 안드로이드, 아이폰에서 켜는 방법과 보통 자동 스크롤과 다른 점을 정리했어요.">
+<meta property="og:title" content="웹툰 자동 스크롤 하는 법 · 네이버웹툰 (PC·안드로이드·아이폰)">
+<meta property="og:description" content="네이버웹툰을 손 안 대고 보는 법. 웹툰 자동 스크롤·자동 넘기기를 PC 크롬, 안드로이드, 아이폰에서 켜는 방법과 보통 자동 스크롤과 다른 점을 정리했어요.">
 <meta property="og:image" content="https://autowebtoon.com/pc_real.webp">
 <meta property="og:type" content="article">
 <link rel="icon" href="icon-128.png">
@@ -61,7 +61,7 @@
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"네이버웹툰에 자동 스크롤 기능이 있나요?","acceptedAnswer":{"@type":"Answer","text":"네이버웹툰 앱에는 다음 화로 넘어가는 '다음화 자동재생'은 있지만, 회차 안에서 알아서 내려 주는 자동 스크롤은 없어요. 브라우저 확장 오토웹툰을 쓰면 PC 크롬, 안드로이드 파이어폭스, 아이폰 사파리에서 회차를 컷마다 자동으로 넘겨 볼 수 있어요."}},
-{"@type":"Question","name":"아이폰에서도 웹툰 자동 스크롤이 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 앱스토어에서 '오토웹툰'을 받고 사파리 주소창 왼쪽 메뉴의 확장 프로그램 관리에서 켜면, 사파리로 연 네이버웹툰·카카오웹툰 회차가 자동으로 넘어가요."}},
+{"@type":"Question","name":"아이폰에서도 웹툰 자동 스크롤이 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 앱스토어에서 '오토웹툰'을 받고 사파리 주소창 왼쪽 메뉴의 확장 프로그램 관리에서 켜면, 사파리로 연 네이버웹툰 회차가 자동으로 넘어가요."}},
 {"@type":"Question","name":"보통 자동 스크롤과 뭐가 다른가요?","acceptedAnswer":{"@type":"Answer","text":"보통 자동 스크롤은 같은 속도로 계속 내려가서 컷이 반쯤 잘리고 대사를 다 읽기 전에 지나가요. 오토웹툰은 컷마다 화면에 맞춰 멈추고, 글자가 많은 컷은 오래, 그림만 있는 컷은 짧게 기다렸다가 넘어가요."}}
 ]}</script>
 </head>
@@ -69,14 +69,14 @@
 <header><div class="in"><img src="icon-128.png" alt=""><a href="./">오토웹툰</a><nav><a href="./#install">설치하기</a><a href="board.html?lang=ko">게시판</a></nav></div></header>
 <main>
   <p class="date">2026년 12월 3일 · 오토웹툰</p>
-  <h1>웹툰 자동 스크롤 하는 법<br>네이버웹툰·카카오웹툰</h1>
+  <h1>웹툰 자동 스크롤 하는 법<br>네이버웹툰</h1>
   <p class="lead">밥 먹으면서, 누워서, 손 안 대고 웹툰 보는 방법이에요. PC 크롬, 안드로이드, 아이폰 모두 정리했어요.</p>
 
   <img src="pc_real.webp" alt="오토웹툰이 네이버웹툰 컷에 맞춰 멈춘 화면">
 
   <h2>웹툰 앱에 자동 스크롤이 있나요?</h2>
-  <p>네이버웹툰 앱에는 다 본 뒤 다음 화로 넘어가는 '다음화 자동재생'은 있지만, 회차 안에서 알아서 내려 주는 기능은 없어요. 카카오웹툰도 마찬가지예요.</p>
-  <p>그래서 브라우저에서 웹툰을 보면서 자동으로 넘겨 주는 확장 <b>오토웹툰</b>을 만들었어요. 네이버웹툰·카카오웹툰·WEBTOON에서 돼요.</p>
+  <p>네이버웹툰 앱에는 다 본 뒤 다음 화로 넘어가는 '다음화 자동재생'은 있지만, 회차 안에서 알아서 내려 주는 기능은 없어요.</p>
+  <p>그래서 브라우저에서 웹툰을 보면서 자동으로 넘겨 주는 확장 <b>오토웹툰</b>을 만들었어요. 네이버웹툰·WEBTOON에서 돼요.</p>
 
   <h2>보통 자동 스크롤과 다른 점</h2>
   <p>보통 자동 스크롤(오토스크롤)은 한 속도로 계속 내려가요. 컷이 반쯤 잘린 채 지나가고, 대사가 많은 컷은 다 읽기 전에 넘어가요.</p>
@@ -93,7 +93,7 @@
   <a class="go" href="https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp" target="_blank" rel="noopener">크롬 웹 스토어에서 받기</a>
   <ol>
     <li>위 단추로 크롬 웹 스토어를 열고 <b>Chrome에 추가</b> → <b>확장 프로그램 추가</b>를 눌러요.</li>
-    <li>네이버웹툰이나 카카오웹툰 회차를 열고 그림을 한 번 눌러요.</li>
+    <li>네이버웹툰 회차를 열고 그림을 한 번 눌러요.</li>
     <li>처음 한 번만 구글·네이버로 로그인하면 바로 시작해요.</li>
   </ol>
   <video src="pc_demo.mp4" poster="pc_demo.jpg" muted loop playsinline controls preload="none" width="540" height="960" aria-label="PC 크롬에서 오토웹툰이 넘기는 모습"></video>
@@ -120,8 +120,8 @@
   <p>아니요. 앱 안은 다른 앱이 손댈 수 없어서, 브라우저(크롬·파이어폭스·사파리)로 연 웹툰에서 돼요.</p>
   <h3>보는 작품이 어디로 보내지나요?</h3>
   <p>아니요. 컷을 찾고 글자를 세는 건 모두 내 기기 안에서 해요. 그림을 저장하거나 읽은 목록을 남기지 않아요.</p>
-  <h3>네이버나 카카오에서 만든 건가요?</h3>
-  <p>아니요. 개인 개발자가 만든 프로그램이고 네이버·카카오와 관계없어요.</p>
+  <h3>네이버에서 만든 건가요?</h3>
+  <p>아니요. 개인 개발자가 만든 프로그램이고 네이버와 관계없어요.</p>
 
   <div class="cta">
     <p><b>다음에 볼 회차에서 바로 써 보세요.</b> 처음 10회차는 무료예요.</p>
