@@ -15,6 +15,7 @@
   }
   if (location.hostname !== 'lovesjy201201.github.io' || /AutoWebtoonAndroid/.test(navigator.userAgent)) return;
   if (q.has('code') || q.has('error')) { if (/^n[0-9a-f]{32}$/.test(st)) { window.awMoving = true; location.replace(NEW + location.search); } return; }   // 새 주소에서 시작한 네이버 로그인
+  if (q.get('naver') === '1') return;   // 네이버 로그인은 네이버에 등록된 이 주소에서 시작한다
   if (/^#t=/.test(location.hash)) return;   // 새 주소에서 로그인하고 표를 들고 옴
   var ext = document.documentElement.dataset.awExt === '1', ios = q.get('from') === 'ios';
   try { if (ios) sessionStorage.setItem('aw_ios', '1'); ios = ios || sessionStorage.getItem('aw_ios') === '1'; } catch (e) {}
@@ -158,7 +159,10 @@
   // 네이버 로그인: 네이버 화면으로 갔다가 ?code=&state= 를 달고 이 페이지로 돌아온다
   // 네이버에는 옛 주소만 등록돼 있다. 새 주소에서 시작한 것은 state가 n으로 시작 → 옛 주소가 새 주소로 돌려보낸다
   const NAVER_BACK = NEWHOST ? 'https://lovesjy201201.github.io/autowebtoon/login.html' : location.origin + location.pathname;
+  // 네이버는 로그인을 시작한 사이트도 본다. 개발자센터에 autowebtoon.com을 등록하고 진짜 네이버 화면이 열리는 걸 확인한 뒤 true로(board.html도 같이)
+  const NAVER_NEW = false;
   function naverGo(naverId) {
+    if (NEWHOST && !NAVER_NEW) { location.replace('https://lovesjy201201.github.io/autowebtoon/login.html?naver=1' + (EN ? '&lang=en' : '')); return; }
     const st = (NEWHOST ? 'n' : '') + Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, '0')).join('');
     ss('aw_nstate', st); ss('aw_nlang', EN ? 'en' : 'ko');
     const url = 'https://nid.naver.com/oauth2.0/authorize?' + new URLSearchParams({ response_type: 'code', client_id: naverId, redirect_uri: NAVER_BACK, state: st, ...(QS.has('reprompt') ? { auth_type: 'reprompt' } : {}) });
@@ -197,6 +201,7 @@
     if (naverId) { $('nlabel').textContent = T.naver; $('nbtn').style.display = 'block'; $('nbtn').onclick = () => naverGo(naverId); }
     if (QS.has('code') || QS.has('error')) { if (QS.has('error')) { try { if (window.opener && window.opener.awNaverBack) { window.close(); return; } } catch {} history.replaceState(null, '', location.pathname + (EN ? '?lang=en' : '')); say(T.fail, 'bad'); } else await naverBack(); }
     if (APP) { $('gbtn').style.display = 'none'; $('lead').textContent = EN ? 'Sign in with Naver to read 10 episodes free.' : '네이버 계정으로 로그인하면 10회차까지 무료예요.'; if (!naverId) say(T.net, 'bad'); return; }
+    if (QS.get('naver') === '1' && naverId) { $('gbtn').style.display = 'none'; return; }   // 새 주소에서 네이버를 골라 온 손님
     if (!clientId) { if (!naverId) say(T.notready, 'bad'); return; }
     const s = document.createElement('script');
     s.src = 'https://accounts.google.com/gsi/client'; s.async = true;

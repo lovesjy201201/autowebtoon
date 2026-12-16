@@ -216,7 +216,8 @@
     box.querySelector('.lmsg1').textContent = T.signin;
     box.querySelector('.nlabel').textContent = T.naver;
     getCfg().then((c) => {
-      if (c.naverId) {
+      const NAVER_NEW = false;   // 네이버 개발자센터에 autowebtoon.com 등록 전에는 거절되므로 숨김(login.html과 같이 켠다)
+      if (c.naverId && NAVER_NEW) {
         const nb = box.querySelector('.nbtn'); nb.hidden = false;
         nb.onclick = () => {
           const st = 'b' + Array.from(crypto.getRandomValues(new Uint8Array(15)), (x) => x.toString(16).padStart(2, '0')).join('');
