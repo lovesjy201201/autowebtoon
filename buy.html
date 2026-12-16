@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname==='lovesjy201201.github.io')location.replace('https://autowebtoon.com'+location.pathname.replace(/^\/autowebtoon/,'')+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오토웹툰 결제</title>
 <meta name="description" content="오토웹툰 소프트웨어 라이선스 구매. 키 하나로 폰(아이폰이나 안드로이드)과 PC에서 써요. 2,000원 한 번만 결제.">
@@ -31,6 +32,13 @@
   .widget { background:#fff; border-radius:16px; overflow:hidden; margin-bottom:12px; }
   #pay { width:100%; height:56px; border:0; border-radius:14px; background:var(--accent); color:var(--accent-ink); font:inherit; font-size:17px; font-weight:700; cursor:pointer; }
   #pay:disabled { opacity:.5; cursor:default; }
+  .consent { margin:0 0 14px; padding:14px 16px; border-radius:14px; background:var(--soft); font-size:15px; }
+  .consent label { display:flex; gap:10px; align-items:center; cursor:pointer; }
+  .consent input { width:20px; height:20px; margin:0; flex:none; accent-color:var(--accent); }
+  .consent details { margin:8px 0 0 30px; color:var(--sub); font-size:14px; }
+  .consent summary { cursor:pointer; }
+  .consent ul { margin:8px 0 0; padding-left:18px; }
+  .consent a { color:inherit; }
   .msg { min-height:24px; margin:12px 0 0; color:#d63c3c; font-size:15px; }
   h2 { font-size:18px; margin:36px 0 8px; }
   .again { display:flex; gap:8px; }
@@ -54,6 +62,18 @@
   </div>
 
   <div class="widget"><div id="payment-method"></div><div id="agreement"></div></div>
+  <div class="consent">
+    <label><input type="checkbox" id="consent"><span>[필수] 개인정보 수집·이용 동의</span></label>
+    <details><summary>내용 보기</summary>
+      <ul>
+        <li>받는 곳: 리듬히어로</li>
+        <li>항목: 주문번호, 결제 금액, 결제 키, 결제 시각, 발급한 라이선스 키, 키를 넣은 기기의 무작위 번호</li>
+        <li>쓰는 곳: 결제 확인, 라이선스 키 발급·재발급, 환불</li>
+        <li>보관 기간: 5년 (전자상거래법의 거래 기록 보존)</li>
+        <li>동의하지 않을 수 있지만, 그러면 결제할 수 없어요. 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>에 있어요.</li>
+      </ul>
+    </details>
+  </div>
   <button id="pay" disabled>결제하기</button>
   <p class="msg" id="msg" role="status"></p>
 
@@ -63,7 +83,7 @@
     <button type="submit">받기</button>
   </form>
 
-  <p class="fine">판매: 리듬히어로(대표 신진용, 사업자등록번호 780-66-00795, 통신판매업 신고 제2026-서울서대문-1196호, 주소 서울특별시 서대문구 거북골로18길 60-5 (북가좌동) 지하1층 B03호).
+  <p class="fine">판매: 리듬히어로(대표 신진용, 사업자등록번호 780-66-00795, 통신판매업 신고 제2026-서울서대문-1196호, 주소 서울특별시 서대문구 거북골로18길 60-5 (북가좌동) 지하1층 B03호, 전화 0507-1439-7995).
     소프트웨어(라이선스 키)라 배송은 없고, 결제 직후 화면에 키를 보여 드려요. 결제 후 7일 안에는 환불해 드려요.
     <a href="terms.html">이용약관·환불 규정</a> · <a href="privacy.html">개인정보 처리방침</a></p>
 </main>
@@ -125,7 +145,9 @@
     }
   })();
 
+  $('consent').addEventListener('change', () => { if ($('consent').checked) $('msg').textContent = ''; });
   $('pay').addEventListener('click', async () => {
+    if (!$('consent').checked) { $('msg').textContent = '개인정보 수집·이용에 동의해 주세요.'; $('consent').focus(); return; }   // 토스 휴대폰 결제 체크리스트(12-16): 비회원 구매는 결제 단계 동의 필수
     // 주문번호 맨 앞 글자가 등급(m·p·a). 키 서버가 금액과 맞는지 다시 확인한다.
     const rand = crypto.getRandomValues(new Uint8Array(9));
     const orderId = plan + '-' + Array.from(rand, (x) => x.toString(36).padStart(2, '0')).join('').slice(0, 16);
