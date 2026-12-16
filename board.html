@@ -221,7 +221,7 @@
         nb.onclick = () => {
           const st = 'b' + Array.from(crypto.getRandomValues(new Uint8Array(15)), (x) => x.toString(16).padStart(2, '0')).join('');
           lset('aw_bstate', st); lset('aw_bback', location.search);
-          const back = location.origin + location.pathname.replace(/board\.html$/, 'login.html');
+          const back = location.hostname === 'autowebtoon.com' ? 'https://lovesjy201201.github.io/autowebtoon/login.html' : location.origin + location.pathname.replace(/board\.html$/, 'login.html');   // 네이버에는 옛 주소만 등록돼 있다(12-16)
           const url = 'https://nid.naver.com/oauth2.0/authorize?' + new URLSearchParams({ response_type: 'code', client_id: c.naverId, redirect_uri: back, state: st });
           const w = window.open(url, 'awnaver', 'width=480,height=720'); if (!w) location.href = url;
         };
@@ -390,7 +390,9 @@
     return showList();
   }
   // 네이버 로그인이 같은 탭으로 돌아온 경우(login.html이 board.html?bcode=로 보냄)
-  if (Q.get('bcode')) {
+  let bop = null; try { bop = window.opener && !window.opener.closed && window.opener.awNaverBack ? window.opener : null; } catch (e) {}
+  if (Q.get('bcode') && bop) { bop.awNaverBack(Q.get('bcode'), Q.get('bstate')); window.close(); }   // 작은 창으로 로그인한 경우: 원래 게시판 창에 넘기고 닫는다
+  else if (Q.get('bcode')) {
     const c = Q.get('bcode'), st = Q.get('bstate'), back = lget('aw_bback') || ('?lang=' + L + '&write=1');
     lset('aw_bback', null); history.replaceState(null, '', location.pathname + back);
     const want = lget('aw_bstate'); lset('aw_bstate', null);

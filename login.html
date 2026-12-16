@@ -2,6 +2,36 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>
+/* 로그인은 새 주소(autowebtoon.com)에서 한다(사장님 2026-12-16 "옛주소 다 새주소로").
+   깔린 확장은 github.io/login.html에서만 무료 표를 받으므로: 옛 주소 = 확장이 있는지 보고 새 주소로 넘김 → 새 주소에서 로그인 → 옛 주소 #t=로 표만 넘겨 확장이 받음.
+   안드로이드 앱(주소창 없음, 옛 주소만 이어짐)과 확장을 아직 허용 안 한 아이폰은 옛 주소에 그대로 둔다. */
+(function () {
+  var OLD = 'https://lovesjy201201.github.io/autowebtoon/login.html', NEW = 'https://autowebtoon.com/login.html';
+  var q = new URLSearchParams(location.search), st = q.get('state') || '';
+  if (location.hostname === 'autowebtoon.com') {
+    if (!q.has('hand') && !q.has('ext') && !q.has('code') && !q.has('error')) { window.awMoving = true; location.replace(OLD + location.search); }
+    return;
+  }
+  if (location.hostname !== 'lovesjy201201.github.io' || /AutoWebtoonAndroid/.test(navigator.userAgent)) return;
+  if (q.has('code') || q.has('error')) { if (/^n[0-9a-f]{32}$/.test(st)) { window.awMoving = true; location.replace(NEW + location.search); } return; }   // 새 주소에서 시작한 네이버 로그인
+  if (/^#t=/.test(location.hash)) return;   // 새 주소에서 로그인하고 표를 들고 옴
+  var ext = document.documentElement.dataset.awExt === '1', ios = q.get('from') === 'ios';
+  try { if (ios) sessionStorage.setItem('aw_ios', '1'); ios = ios || sessionStorage.getItem('aw_ios') === '1'; } catch (e) {}
+  if (ios && !ext) return;
+  function go() {
+    q.delete('hand'); q.delete('ext');
+    if (document.documentElement.dataset.awExt === '1') {
+      var h = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+      try { sessionStorage.setItem('aw_hand', h); } catch (e) {}
+      q.set('hand', h);
+    } else q.set('ext', '0');
+    location.replace(NEW + '?' + q);
+  }
+  window.awMoving = true;
+  if (ext) go(); else document.addEventListener('DOMContentLoaded', go);   // 확장이 조금 늦게 붙는 브라우저도 있어 한 번 더 본다
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오토웹툰 무료로 시작</title>
 <meta name="description" content="구글이나 네이버 계정으로 로그인하면 오토웹툰을 10회차까지 무료로 써 볼 수 있어요.">
@@ -68,7 +98,12 @@
   }
   // 확장(login-bridge.js)은 페이지가 뜨기 전에 data-aw-ext 를 붙인다.
   // 없으면 "구글 계정으로 설치하기": 로그인 → 바로 홈페이지 설치 칸으로. 설치 뒤 확장에서 이 페이지를 다시 열면 같은 계정으로 저절로 로그인돼 무료 표가 넘어간다.
-  const hasExt = () => document.documentElement.dataset.awExt === '1';
+  // 새 주소에는 확장이 안 붙으므로, 옛 주소가 확장을 보고 넘겨준 표시(hand)로 안다.
+  const NEWHOST = location.hostname === 'autowebtoon.com';
+  if (NEWHOST && QS.has('hand')) ss('aw_hand', /^[0-9a-f]{32}$/.test(QS.get('hand')) ? QS.get('hand') : null);
+  if (NEWHOST && QS.has('ext')) ss('aw_hand', null);
+  const HAND = NEWHOST ? ss('aw_hand') : null;
+  const hasExt = () => document.documentElement.dataset.awExt === '1' || !!HAND;
   // 아이폰 앱 2단계에서 온 손님(?from=ios): 확장이 이 페이지에서 안 돌면 로그인 대신 허용 방법을 알려 준다.
   // 로그인이 끝나면 창을 닫지 않고 바로 첫 웹툰을 연다(사장님 2026-11-27: 깔고 → 로그인 → 바로 시작). 네이버를 다녀와도 기억하게 sessionStorage에 적는다.
   if (QS.get('from') === 'ios') ss('aw_ios', '1');
@@ -99,6 +134,12 @@
     if (r.nick) $('h').textContent = EN ? `Hi, ${r.nick}!` : `${r.nick}님, 반가워요!`;
     const root = document.documentElement;
     if (!hasExt()) { say(T.toInst, 'ok'); setTimeout(() => { location.href = (EN ? './index-en.html' : './') + '#install'; }, 1200); return; }
+    if (HAND) { ss('aw_hand', null); location.replace('https://lovesjy201201.github.io/autowebtoon/login.html' + (EN ? '?lang=en' : '') + '#' + new URLSearchParams({ t: r.token, left: r.left, gift: r.gift ? 1 : 0, h: HAND })); return; }
+    await give(r);
+  }
+  // 무료 표를 확장에 넘긴다
+  async function give(r) {
+    const root = document.documentElement;
     root.dataset.awFree = r.token;
     root.dataset.awLeft = r.left;
     document.dispatchEvent(new CustomEvent('aw-free'));
@@ -115,9 +156,10 @@
   }
 
   // 네이버 로그인: 네이버 화면으로 갔다가 ?code=&state= 를 달고 이 페이지로 돌아온다
-  const NAVER_BACK = location.origin + location.pathname;
+  // 네이버에는 옛 주소만 등록돼 있다. 새 주소에서 시작한 것은 state가 n으로 시작 → 옛 주소가 새 주소로 돌려보낸다
+  const NAVER_BACK = NEWHOST ? 'https://lovesjy201201.github.io/autowebtoon/login.html' : location.origin + location.pathname;
   function naverGo(naverId) {
-    const st = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, '0')).join('');
+    const st = (NEWHOST ? 'n' : '') + Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, '0')).join('');
     ss('aw_nstate', st); ss('aw_nlang', EN ? 'en' : 'ko');
     const url = 'https://nid.naver.com/oauth2.0/authorize?' + new URLSearchParams({ response_type: 'code', client_id: naverId, redirect_uri: NAVER_BACK, state: st, ...(QS.has('reprompt') ? { auth_type: 'reprompt' } : {}) });
     const w = APP ? null : window.open(url, 'awnaver', 'width=480,height=720');
@@ -142,6 +184,13 @@
   }
 
   (async () => {
+    if (window.awMoving) return;   // 다른 주소로 넘어가는 중
+    if (!NEWHOST && /^#t=/.test(location.hash)) {
+      const g = new URLSearchParams(location.hash.slice(1)), want = ss('aw_hand'); ss('aw_hand', null);
+      history.replaceState(null, '', location.pathname + (EN ? '?lang=en' : ''));
+      if (want && g.get('h') === want && /^[0-9a-f]{32}$/.test(g.get('t') || '')) { await give({ token: g.get('t'), left: Number(g.get('left')), gift: g.get('gift') === '1' }); return; }
+      say(T.fail, 'bad');
+    }
     if (IOS && !hasExt() && !QS.has('code')) return;   // 허용 안내만 보인다(로그인해도 표를 받을 곳이 없음)
     let clientId = '', naverId = '';
     try { const c = await (await fetch(KEY_SERVER + '/free/config')).json(); clientId = c.clientId; naverId = c.naverId || ''; } catch {}
