@@ -10,11 +10,10 @@
   var OLD = 'https://lovesjy201201.github.io/autowebtoon/login.html', NEW = 'https://autowebtoon.com/login.html';
   var q = new URLSearchParams(location.search);
   if (location.hostname === 'autowebtoon.com') {
-    if (!q.has('hand') && !q.has('ext') && !q.has('code') && !q.has('error')) { window.awMoving = true; location.replace(OLD + location.search); }
+    if (!q.has('hand') && !q.has('ext') && !q.has('app')) { window.awMoving = true; location.replace(OLD + location.search); }
     return;
   }
   if (location.hostname !== 'lovesjy201201.github.io' || /AutoWebtoonAndroid/.test(navigator.userAgent)) return;
-  if (q.has('code') || q.has('error')) return;   // 네이버에서 돌아옴
   if (/^#t=/.test(location.hash)) return;   // 새 주소에서 로그인하고 표를 들고 옴
   var ext = document.documentElement.dataset.awExt === '1', ios = q.get('from') === 'ios';
   try { if (ios) sessionStorage.setItem('aw_ios', '1'); ios = ios || sessionStorage.getItem('aw_ios') === '1'; } catch (e) {}
@@ -34,7 +33,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오토웹툰 무료로 시작</title>
-<meta name="description" content="구글이나 네이버 계정으로 로그인하면 오토웹툰을 10회차까지 무료로 써 볼 수 있어요.">
+<meta name="description" content="구글로 로그인하거나 회원가입하면 오토웹툰을 5회차까지 무료로 써 볼 수 있어요.">
 <link rel="icon" href="icon-128.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -51,9 +50,17 @@
   h1 { font-size:28px; letter-spacing:-.02em; margin:28px 0 6px; }
   .lead { color:var(--sub); margin:0 0 24px; }
   #gbtn { min-height:44px; margin-bottom:12px; }
-  #nbtn { display:none; width:300px; max-width:100%; height:44px; border:0; border-radius:22px; background:#03C75A; color:#fff;
-    font-family:inherit; font-size:15px; font-weight:600; line-height:44px; cursor:pointer; text-align:center; }
-  #nbtn b { font-weight:900; margin-right:8px; }
+  .or { width:300px; max-width:100%; text-align:center; color:var(--muted); font-size:14px; margin:4px 0 12px; }
+  .wide { display:block; width:300px; max-width:100%; min-height:44px; border:1px solid var(--line); border-radius:22px; background:var(--soft); color:var(--ink);
+    font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; }
+  .wide.main { background:var(--accent); border-color:var(--accent); color:#fff; }
+  #mform { width:300px; max-width:100%; }
+  #mform label { display:block; font-size:14px; color:var(--sub); margin:0 0 12px; }
+  #mform input { display:block; width:100%; height:44px; margin-top:4px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font:inherit; font-size:16px; }
+  #mform .note { font-size:14px; color:var(--sub); margin:0 0 12px; }
+  .links { display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:8px; }
+  .links button { border:0; background:none; padding:8px 0; color:var(--sub); font:inherit; font-size:14px; text-decoration:underline; cursor:pointer; }
+  [hidden] { display:none !important; }
   .msg { min-height:24px; margin:12px 0 0; font-size:16px; font-weight:600; }
   .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
   .fine { color:var(--sub); font-size:14px; margin-top:28px; }
@@ -64,31 +71,50 @@
 <main>
   <a class="logo" href="./"><img src="icon-128.png" alt="">오토웹툰</a>
   <h1 id="h">무료로 시작하기</h1>
-  <p class="lead" id="lead">구글이나 네이버 계정으로 로그인하면 10회차까지 무료로 써 볼 수 있어요. 확장 프로그램을 지우고 다시 깔아도 같은 계정이면 남은 회차가 이어져요.</p>
+  <p class="lead" id="lead">구글로 로그인하거나 회원가입하면 5회차까지 무료로 써 볼 수 있어요. 지우고 다시 깔아도 같은 계정이면 남은 회차가 이어져요.</p>
   <div id="gbtn"></div>
-  <button type="button" id="nbtn"><b>N</b><span id="nlabel">네이버로 시작하기</span></button>
+  <div id="member" hidden>
+    <p class="or" id="or">또는</p>
+    <button type="button" class="wide" id="mopen"></button>
+    <form id="mform" hidden>
+      <label><span id="lid"></span><input id="mid" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required></label>
+      <label><span id="lpw"></span><input id="mpw" name="password" type="password" minlength="8" maxlength="64" required></label>
+      <p class="note" id="mnote"></p>
+      <button type="submit" class="wide main" id="mgo"></button>
+      <div class="links"><button type="button" id="mswap"></button><button type="button" id="mleave"></button></div>
+    </form>
+  </div>
   <p class="msg" id="msg" role="status"></p>
-  <p class="fine" id="fine">저장하는 것은 구글·네이버 계정 번호를 알아볼 수 없게 바꾼 값과, 무료로 본 회차 주소를 바꾼 값뿐이에요. 이메일·이름은 저장하지 않아요. <a href="privacy.html">개인정보 처리방침</a></p>
+  <p class="fine" id="fine">저장하는 것은 구글 계정 번호나 가입한 아이디·비밀번호를 알아볼 수 없게 바꾼 값과, 무료로 본 회차 주소를 바꾼 값이에요. 이메일·이름은 저장하지 않아요. <a href="privacy.html">개인정보 처리방침</a></p>
 </main>
 <script>
   // 확장 프로그램(login-bridge.js)이 이 페이지에 붙어 있으면 html에 data-aw-ext 가 생긴다.
   // 로그인이 끝나면 무료 표를 data-aw-free 에 올리고 'aw-free' 이벤트를 보낸다 → 확장이 받아서 저장한다.
   const KEY_SERVER = 'https://autowebtoon-key.lovesjy201.workers.dev';
   const QS = new URLSearchParams(location.search);
-  // 네이버 로그인에서 돌아오면 주소에 lang이 없으므로 떠날 때 적어 둔 값을 쓴다
   const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch { return null; } };
-  const EN = QS.get('lang') === 'en' || (QS.has('code') && ss('aw_nlang') === 'en');
+  const EN = QS.get('lang') === 'en';
   const T = EN ? {
-    h: 'Start for free', lead: 'Sign in with Google or Naver to use AutoWebtoon free for 10 episodes. Reinstalling keeps your count on the same account.',
-    fine: 'We only store a scrambled form of your Google or Naver account number and of the free episode addresses. No email or name. ',
-    pp: 'Privacy policy', hInst: 'Sign in and install', leadInst: 'Sign in with Google or Naver and we will take you straight to the install page. After installing, your first 10 episodes are free.', toInst: 'Signed in! Taking you to the install page…', wait: 'Checking…', noext: 'Signed in, but the AutoWebtoon extension was not found in this browser. Install it, then open this page again.',
+    h: 'Start for free', lead: 'Sign in with Google or create an account to use AutoWebtoon free for 5 episodes. Reinstalling keeps your count on the same account.',
+    fine: 'We only store a scrambled form of your Google account number, or of the ID and password you sign up with, and of the free episode addresses. No email or name. ',
+    pp: 'Privacy policy', hInst: 'Sign in and install', leadInst: 'Sign in with Google or create an account and we will take you straight to the install page. After installing, your first 5 episodes are free.', toInst: 'Signed in! Taking you to the install page…', wait: 'Checking…', noext: 'Signed in, but the AutoWebtoon extension was not found in this browser. Install it, then open this page again.',
     done: (n, g) => n > 0 ? `Done! ${n} ${g ? 'bonus' : 'free'} episodes left. Go back to your comic tab and tap the page to start.` : 'Signed in. This account has already used its free episodes. Go back to your comic tab to continue.',
-    naver: 'Continue with Naver', fail: 'Could not sign in. Please try again.', net: 'Check your internet connection and try again.', notready: 'Sign-in is not ready yet. Please try again later.',
+    or: 'or', mopen: 'Sign up or log in with an ID', lid: 'ID (4–20 lowercase letters, numbers, _)', lpw: 'Password (8 or more characters)',
+    joinNote: 'We do not ask for your email, so a forgotten password cannot be recovered. One sign-up per device.', join: 'Sign up', login: 'Log in', toLogin: 'I already have an ID', toJoin: 'Create an account', leave: 'Delete account',
+    leaveNote: 'Deletes your account, free-episode record and board nickname right away. Board posts stay, so delete those first. You cannot sign up again on this device for 180 days.', leaveOk: 'Your account has been deleted.', leaveAsk: 'Delete this account? This cannot be undone.', back: 'Back',
+    badid: 'Use 4–20 lowercase letters, numbers or _ for the ID.', badpw: 'Use 8 or more characters for the password.', taken: 'That ID is already taken. Try another one, or log in if it is yours.', device: 'This device has already signed up. Please log in with that ID.', netcap: 'Too many sign-ups from this network today. Please use Google, or try again tomorrow.', many: 'Too many wrong passwords. Please try again in 15 minutes.', wrong: 'The ID or password is not correct.',
+    ggo: 'Continue with Google', gwait: 'Sign in with Google in Chrome, then come back to this app.', gcheck: 'I signed in', gnot: 'Not signed in yet. Please finish signing in with Google in Chrome.', happ: 'Sign in to the AutoWebtoon app', leadapp: 'Choose the Google account to use in the app.', boardok: 'Done! Go back to the board tab and log in with this ID.', appok: 'Signed in! Press Back to return to the AutoWebtoon app.',
+    fail: 'Could not sign in. Please try again.', net: 'Check your internet connection and try again.', notready: 'Sign-in is not ready yet. Please try again later.',
   } : {
-    hInst: '로그인하고 설치하기', leadInst: '구글이나 네이버 계정으로 로그인하면 바로 설치 화면으로 넘어가요. 설치하면 10회차까지 무료예요.', toInst: '로그인됐어요! 설치 화면으로 넘어갑니다…',
+    hInst: '로그인하고 설치하기', leadInst: '구글로 로그인하거나 회원가입하면 바로 설치 화면으로 넘어가요. 설치하면 5회차까지 무료예요.', toInst: '로그인됐어요! 설치 화면으로 넘어갑니다…',
     wait: '확인하는 중…', noext: '로그인은 됐지만 이 브라우저에서 오토웹툰 확장 프로그램을 찾지 못했어요. 설치한 뒤 이 페이지를 다시 열어 주세요.',
     done: (n, g) => n > 0 ? `됐어요! ${g ? '선물' : '무료'} ${n}회차가 남았어요. 만화 탭으로 돌아가 화면을 누르면 시작해요.` : '로그인됐어요. 이 계정은 무료 회차를 다 봤어요. 만화 탭으로 돌아가 이어서 해 주세요.',
-    naver: '네이버로 시작하기', fail: '로그인하지 못했어요. 다시 해 주세요.', net: '인터넷 연결을 확인하고 다시 해 주세요.', notready: '로그인 준비가 아직 안 됐어요. 잠시 뒤 다시 해 주세요.',
+    or: '또는', mopen: '아이디로 회원가입 · 로그인', lid: '아이디 (영어 소문자·숫자·_ 4~20자)', lpw: '비밀번호 (8자 이상)',
+    joinNote: '이메일을 받지 않아서 비밀번호를 잊으면 찾을 수 없어요. 한 기기에서 한 번만 가입할 수 있어요.', join: '회원가입', login: '로그인', toLogin: '이미 아이디가 있어요', toJoin: '회원가입하기', leave: '탈퇴하기',
+    leaveNote: '회원 정보와 무료 기록, 게시판 닉네임을 바로 지워요. 게시판 글은 남으니 먼저 지워 주세요. 이 기기에서는 180일 동안 다시 가입할 수 없어요.', leaveOk: '탈퇴했어요.', leaveAsk: '정말 탈퇴할까요? 되돌릴 수 없어요.', back: '돌아가기',
+    badid: '아이디는 영어 소문자·숫자·_ 4~20자로 적어 주세요.', badpw: '비밀번호는 8자 이상으로 적어 주세요.', taken: '이미 쓰는 아이디예요. 다른 아이디로 하거나, 내 아이디면 로그인해 주세요.', device: '이 기기에서는 이미 가입했어요. 그 아이디로 로그인해 주세요.', netcap: '오늘은 이 인터넷에서 더 가입할 수 없어요. 구글로 로그인하거나 내일 다시 해 주세요.', many: '비밀번호를 여러 번 틀렸어요. 15분 뒤에 다시 해 주세요.', wrong: '아이디나 비밀번호가 맞지 않아요.',
+    ggo: '구글로 시작하기', gwait: '크롬에서 구글로 로그인한 뒤 이 앱으로 돌아오세요.', gcheck: '로그인했어요', gnot: '아직 로그인되지 않았어요. 크롬에서 구글 로그인을 마쳐 주세요.', happ: '오토웹툰 앱에 로그인', leadapp: '앱에서 쓸 구글 계정을 골라 주세요.', boardok: '됐어요! 게시판 탭으로 돌아가 이 아이디로 로그인해 주세요.', appok: '로그인됐어요! 뒤로 가기를 눌러 오토웹툰 앱으로 돌아가세요.',
+    fail: '로그인하지 못했어요. 다시 해 주세요.', net: '인터넷 연결을 확인하고 다시 해 주세요.', notready: '로그인 준비가 아직 안 됐어요. 잠시 뒤 다시 해 주세요.',
   };
   const $ = (id) => document.getElementById(id);
   if (EN) {
@@ -105,12 +131,14 @@
   const HAND = NEWHOST ? ss('aw_hand') : null;
   const hasExt = () => document.documentElement.dataset.awExt === '1' || !!HAND;
   // 아이폰 앱 2단계에서 온 손님(?from=ios): 확장이 이 페이지에서 안 돌면 로그인 대신 허용 방법을 알려 준다.
-  // 로그인이 끝나면 창을 닫지 않고 바로 첫 웹툰을 연다(사장님 2026-11-27: 깔고 → 로그인 → 바로 시작). 네이버를 다녀와도 기억하게 sessionStorage에 적는다.
+  // 로그인이 끝나면 창을 닫지 않고 바로 첫 웹툰을 연다(사장님 2026-11-27: 깔고 → 로그인 → 바로 시작). 새로고침해도 기억하게 sessionStorage에 적는다.
   if (QS.get('from') === 'ios') ss('aw_ios', '1');
   const IOS = ss('aw_ios') === '1';
-  // 안드로이드 앱 안(사장님 2026-11-27): 구글은 앱 안 화면 로그인을 막으므로 네이버만, 로그인 끝나면 바로 첫 웹툰
+  // 안드로이드 앱 안: 구글이 앱 안 화면 로그인을 막으므로 폰 크롬을 열어 로그인하고 표만 받아 온다(appGoogle). 끝나면 바로 첫 웹툰
   const APP = /AutoWebtoonAndroid/.test(navigator.userAgent);
   // 특정 작품 1화가 아니라 웹툰 목록으로 보낸다(사장님 2026-11-28 "목록으로")
+  // 앱이 연 크롬 화면(?app=<해시>): 로그인 끝나면 표는 서버가 앱에 넘기고, 여기선 돌아가라고만 한다
+  const FORAPP = /^[0-9a-f]{64}$/.test(QS.get('app') || '') ? QS.get('app') : '';
   const FIRST = EN ? 'https://www.webtoons.com/en/originals' : 'https://m.comic.naver.com/webtoon/weekday';
   if (IOS && !hasExt()) {
     $('h').textContent = EN ? 'Allow AutoWebtoon first' : '오토웹툰을 먼저 허용해 주세요';
@@ -120,19 +148,25 @@
     const b = document.createElement('button'); b.type = 'button'; b.id = 'rl'; b.textContent = EN ? 'Reload' : '새로고침';
     b.style.cssText = 'width:300px;max-width:100%;height:44px;border:0;border-radius:22px;background:var(--accent);color:#fff;font:inherit;font-weight:600';
     b.onclick = () => location.reload(); $('gbtn').after(b);
-  } else if (!hasExt()) { $('h').textContent = T.hInst; $('lead').textContent = T.leadInst; }
+  } else if (FORAPP) { $('h').textContent = T.happ; $('lead').textContent = T.leadapp; }
+  else if (!hasExt() && !APP) { $('h').textContent = T.hInst; $('lead').textContent = T.leadInst; }
   const say = (t, cls) => { $('msg').textContent = t; $('msg').className = 'msg ' + (cls || ''); };
 
-  async function onCred(res) { await start('/free/start', { credential: res.credential }); }
+  async function onCred(res) { await start('/free/start', { credential: res.credential, ...(FORAPP ? { hand: FORAPP } : {}) }); }
+  const WHY = { taken: T.taken, device: T.device, net: T.netcap, many: T.many, login: T.wrong };
   async function start(path, body) {
     say(T.wait);
     let r;
     try {
       r = await (await fetch(KEY_SERVER + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
     } catch { say(T.net, 'bad'); return; }
-    if (!r.ok) { say(T.fail, 'bad'); return; }
-    if (r.nick) $('h').textContent = EN ? `Hi, ${r.nick}!` : `${r.nick}님, 반가워요!`;
-    const root = document.documentElement;
+    if (!r.ok) { say(WHY[r.reason] || T.fail, 'bad'); return r; }
+    await got(r);
+    return r;
+  }
+  async function got(r) {
+    if (QS.get('from') === 'board') { $('gbtn').style.display = 'none'; $('member').hidden = true; say(T.boardok, 'ok'); return; }
+    if (FORAPP) { $('gbtn').style.display = 'none'; $('lead').textContent = ''; say(T.appok, 'ok'); return; }
     if (!hasExt()) { say(T.toInst, 'ok'); setTimeout(() => { location.href = (EN ? './index-en.html' : './') + '#install'; }, 1200); return; }
     if (HAND) { ss('aw_hand', null); location.replace('https://lovesjy201201.github.io/autowebtoon/login.html' + (EN ? '?lang=en' : '') + '#' + new URLSearchParams({ t: r.token, left: r.left, gift: r.gift ? 1 : 0, h: HAND })); return; }
     await give(r);
@@ -148,39 +182,84 @@
     say(root.dataset.awGot === '1' ? T.done(r.left, r.gift) : T.noext, root.dataset.awGot === '1' ? 'ok' : 'bad');
     // 끝났으면 로그인 버튼을 치워서 또 누를 일이 없게 한다
     if (root.dataset.awGot === '1') {
-      $('gbtn').style.display = 'none'; $('nbtn').style.display = 'none'; $('lead').style.display = 'none'; try { google.accounts.id.cancel(); } catch {}
+      $('gbtn').style.display = 'none'; $('member').hidden = true; $('lead').style.display = 'none'; try { google.accounts.id.cancel(); } catch {}
       if (IOS || APP) { ss('aw_ios', null); say(EN ? 'Done! Opening the webtoon list… pick an episode.' : '됐어요! 웹툰 목록을 엽니다… 보고 싶은 회차를 누르세요.', 'ok'); setTimeout(() => { location.href = FIRST; }, 1500); return; }
       // 이 페이지는 만화 탭에서 새 탭으로 열린 것이라 할 일이 끝나면 닫는다 (브라우저가 막으면 그대로 둔다)
       setTimeout(() => { try { window.close(); } catch {} }, 1500);
     }
   }
 
-  // 네이버 로그인: 네이버 화면으로 갔다가 ?code=&state= 를 달고 이 페이지로 돌아온다
-  // 네이버 개발자센터 Callback URL에 두 주소 다 등록돼 있다(12-16). 옛 주소는 안드로이드 앱이 쓰므로 지우지 말 것
-  const NAVER_BACK = location.origin + location.pathname;
-  function naverGo(naverId) {
-    const st = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, '0')).join('');
-    ss('aw_nstate', st); ss('aw_nlang', EN ? 'en' : 'ko');
-    const url = 'https://nid.naver.com/oauth2.0/authorize?' + new URLSearchParams({ response_type: 'code', client_id: naverId, redirect_uri: NAVER_BACK, state: st, ...(QS.has('reprompt') ? { auth_type: 'reprompt' } : {}) });
-    const w = APP ? null : window.open(url, 'awnaver', 'width=480,height=720');
-    if (!w) location.href = url;   // 팝업이 막히면 이 탭에서
+  // ---- 안드로이드 앱: 폰 크롬에서 구글 로그인 → 돌아오면 표 받기 ----
+  // 비밀(h)은 앱 안에만 두고 크롬에는 해시만 넘긴다. 앱이 잠깐 꺼졌다 켜져도 이어지게 10분 동안 localStorage에 둔다.
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+  const hexOf = (b) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
+  const sha = async (t) => hexOf(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+  function appGoogle() {
+    const pend = () => { const [h, at] = (ls('aw_pend') || '').split('|'); return h && Date.now() - at < 600000 ? h : ''; };
+    let busy = false;
+    const check = async (asked) => {
+      const h = pend(); if (!h || busy) return;
+      busy = true;
+      try {
+        for (let i = 0; i < (asked ? 1 : 20) && !document.hidden; i++) {
+          const r = await (await fetch(KEY_SERVER + '/free/hand', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ h }) })).json();
+          if (r.ok) { ls('aw_pend', null); await got(r); return; }
+          if (asked) say(T.gnot, 'bad'); else await new Promise((ok) => setTimeout(ok, 4000));
+        }
+      } catch { say(T.net, 'bad'); } finally { busy = false; }
+    };
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'wide main'; b.id = 'ggo'; b.textContent = T.ggo;
+    const done = document.createElement('button'); done.type = 'button'; done.className = 'wide'; done.style.marginTop = '8px'; done.textContent = T.gcheck; done.hidden = !pend(); done.onclick = () => check(true);
+    b.onclick = async () => {
+      const h = hexOf(crypto.getRandomValues(new Uint8Array(16)));
+      ls('aw_pend', h + '|' + Date.now()); done.hidden = false; say(T.gwait);
+      location.href = 'intent://autowebtoon.com/login.html?app=' + (await sha(h)) + (EN ? '&lang=en' : '') + '#Intent;scheme=https;package=com.android.chrome;end';
+    };
+    $('gbtn').append(b, done);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+    if (pend()) check();
   }
-  // 팝업이 돌아오면 code를 여기로 넘기고 팝업은 닫힌다
-  window.awNaverBack = (code, st) => {
-    const want = ss('aw_nstate'); ss('aw_nstate', null);
-    if (!code || !st || st !== want) { say(T.fail, 'bad'); return; }
-    start('/free/naver', { code, state: st });
-  };
-  async function naverBack() {
-    const code = QS.get('code'), st = QS.get('state');
-    let op = null; try { op = window.opener && !window.opener.closed && window.opener.awNaverBack ? window.opener : null; } catch {}
-    if (op) { op.awNaverBack(code, st); window.close(); return; }
-    if (st && st[0] === 'b' && st.length === 31) { location.replace('board.html?bcode=' + encodeURIComponent(code || '') + '&bstate=' + encodeURIComponent(st)); return; }   // 게시판 로그인(같은 탭)
-    const want = ss('aw_nstate');
-    ss('aw_nstate', null);
-    history.replaceState(null, '', location.pathname + (EN ? '?lang=en' : ''));
-    if (!code || !st || st !== want) { say(T.fail, 'bad'); return; }
-    await start('/free/naver', { code, state: st });
+
+  // ---- 우리 회원가입·로그인·탈퇴. 비밀번호 글자는 보내지 않고, 20만 번 섞은 값만 보낸다 ----
+  async function pwHash(id, pw) {
+    const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+    return hexOf(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('autowebtoon:' + id), iterations: 200000 }, k, 256));
+  }
+  const devHash = () => { const s = [screen.width, screen.height].sort((a, b) => a - b); return sha([navigator.userAgent.replace(/[\d.]+/g, ''), ...s, devicePixelRatio, navigator.hardwareConcurrency, navigator.language, Intl.DateTimeFormat().resolvedOptions().timeZone].join('|')); };
+  function member() {
+    let mode = ls('aw_joined') ? 'login' : 'join';
+    const draw = () => {
+      $('mgo').textContent = T[mode]; $('mnote').textContent = mode === 'join' ? T.joinNote : mode === 'leave' ? T.leaveNote : ''; $('mnote').hidden = mode === 'login';
+      $('mswap').textContent = mode === 'join' ? T.toLogin : mode === 'login' ? T.toJoin : T.back; $('mleave').textContent = T.leave; $('mleave').hidden = mode !== 'login';
+      $('mpw').autocomplete = mode === 'join' ? 'new-password' : 'current-password'; say('');
+    };
+    $('or').textContent = T.or; $('mopen').textContent = T.mopen; $('lid').textContent = T.lid; $('lpw').textContent = T.lpw;
+    $('member').hidden = false;
+    $('mopen').onclick = () => { $('mopen').hidden = true; $('mform').hidden = false; draw(); $('mid').focus(); };
+    $('mswap').onclick = () => { mode = mode === 'login' ? 'join' : 'login'; draw(); };
+    $('mleave').onclick = () => { mode = 'leave'; draw(); };
+    $('mform').noValidate = true;
+    $('mform').onsubmit = async (e) => {
+      e.preventDefault();
+      const id = $('mid').value.trim().toLowerCase(), pw = $('mpw').value;
+      if (!/^[a-z0-9_]{4,20}$/.test(id)) { say(T.badid, 'bad'); return; }
+      if (pw.length < 8) { say(T.badpw, 'bad'); return; }
+      if (mode === 'join' && ls('aw_joined')) { say(T.device, 'bad'); return; }
+      if (mode === 'leave' && !confirm(T.leaveAsk)) return;
+      $('mgo').disabled = true; say(T.wait);
+      try {
+        const body = { id, pw: await pwHash(id, pw) };
+        if (mode === 'leave') {
+          const r = await (await fetch(KEY_SERVER + '/free/leave', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
+          if (r.ok) { $('mform').hidden = true; say(T.leaveOk, 'ok'); } else say(WHY[r.reason] || T.fail, 'bad');
+        } else {
+          if (mode === 'join') body.fp = await devHash();
+          const r = await start(mode === 'join' ? '/free/join' : '/free/login', body);
+          if (r && r.ok && mode === 'join') ls('aw_joined', '1');
+        }
+      } catch { say(T.net, 'bad'); }
+      $('mgo').disabled = false;
+    };
   }
 
   (async () => {
@@ -191,18 +270,17 @@
       if (want && g.get('h') === want && /^[0-9a-f]{32}$/.test(g.get('t') || '')) { await give({ token: g.get('t'), left: Number(g.get('left')), gift: g.get('gift') === '1' }); return; }
       say(T.fail, 'bad');
     }
-    if (IOS && !hasExt() && !QS.has('code')) return;   // 허용 안내만 보인다(로그인해도 표를 받을 곳이 없음)
-    let clientId = '', naverId = '';
-    try { const c = await (await fetch(KEY_SERVER + '/free/config')).json(); clientId = c.clientId; naverId = c.naverId || ''; } catch {}
-    if (naverId) { $('nlabel').textContent = T.naver; $('nbtn').style.display = 'block'; $('nbtn').onclick = () => naverGo(naverId); }
-    if (QS.has('code') || QS.has('error')) { if (QS.has('error')) { try { if (window.opener && window.opener.awNaverBack) { window.close(); return; } } catch {} history.replaceState(null, '', location.pathname + (EN ? '?lang=en' : '')); say(T.fail, 'bad'); } else await naverBack(); }
-    if (APP) { $('gbtn').style.display = 'none'; $('lead').textContent = EN ? 'Sign in with Naver to read 10 episodes free.' : '네이버 계정으로 로그인하면 10회차까지 무료예요.'; if (!naverId) say(T.net, 'bad'); return; }
-    if (!clientId) { if (!naverId) say(T.notready, 'bad'); return; }
+    if (IOS && !hasExt()) return;   // 허용 안내만 보인다(로그인해도 표를 받을 곳이 없음)
+    let clientId = '', joinApp = false;
+    try { const c = await (await fetch(KEY_SERVER + '/free/config')).json(); clientId = c.clientId; joinApp = !!c.joinApp; } catch {}
+    if (!clientId) { say(T.net, 'bad'); return; }
+    if (!FORAPP && (!APP || joinApp)) member();
+    if (APP) { if (!joinApp) $('lead').textContent = EN ? 'Sign in with Google to read 5 episodes free.' : '구글 계정으로 로그인하면 5회차까지 무료예요.'; appGoogle(); return; }
     const s = document.createElement('script');
     s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
     s.onload = () => {
-      google.accounts.id.initialize({ client_id: clientId, callback: onCred, ux_mode: 'popup', auto_select: true });
-      if (hasExt() && !QS.has('code')) google.accounts.id.prompt();   // 전에 로그인한 계정이면 버튼을 안 눌러도 저절로
+      google.accounts.id.initialize({ client_id: clientId, callback: onCred, ux_mode: 'popup', auto_select: !FORAPP });
+      if (hasExt()) google.accounts.id.prompt();   // 전에 로그인한 계정이면 버튼을 안 눌러도 저절로
       google.accounts.id.renderButton($('gbtn'), { theme: 'filled_blue', size: 'large', shape: 'pill', text: hasExt() ? 'continue_with' : 'signup_with', locale: EN ? 'en' : 'ko', width: 300 });
     };
     s.onerror = () => say(T.net, 'bad');

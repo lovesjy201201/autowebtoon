@@ -89,10 +89,11 @@
   .cmt.byadmin { background:var(--soft); padding:12px; border-radius:8px; border-bottom:0; margin:6px 0; }
 
   .card { background:var(--soft); border-radius:12px; padding:16px; margin:16px 0; }
-  input[type=text], textarea { width:100%; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  input[type=text], .mform input, textarea { width:100%; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
   textarea { resize:vertical; }
   .f label { display:block; font-size:14px; color:var(--sub); margin:12px 0 4px; }
   .f .nm { max-width:240px; }
+  .mform input { display:block; max-width:300px; margin:8px 0 0; font-size:16px; } .mform .bar { max-width:300px; } .mform .mjoin { text-decoration:underline; }
   .f input.big { font-size:18px; font-weight:700; padding:11px 12px; }
   .fl { display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; }
   .fl .fll { flex:0 0 40px; padding-top:12px; font-size:15px; font-weight:700; color:var(--sub); }
@@ -104,7 +105,6 @@
   .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   .login p { margin:0 0 12px; }
   .gbtn { min-height:44px; margin:0 0 10px; }
-  .nbtn { display:flex; align-items:center; gap:10px; background:#03C75A; color:#fff; border:0; border-radius:22px; padding:10px 20px; width:300px; max-width:100%; justify-content:center; font-weight:600; }
   .out { color:var(--muted); font-size:13px; }
   footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
   footer .in { max-width:860px; margin:0 auto; padding:20px 16px 36px; }
@@ -132,7 +132,12 @@
   <div class="card login">
     <p class="lmsg1"></p>
     <div class="gbtn"></div>
-    <button type="button" class="nbtn" hidden><b>N</b> <span class="nlabel"></span></button>
+    <form class="mform" hidden>
+      <p class="count mor"></p>
+      <input class="nm mid" type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
+      <input class="nm mpw" name="password" type="password" autocomplete="current-password" maxlength="64">
+      <div class="bar"><a class="mjoin"></a><button class="btn mgo"></button></div>
+    </form>
     <p class="msg bad lmsg"></p>
   </div>
 </template>
@@ -148,7 +153,7 @@
     fTitle: 'Title', fAll: 'Title + text', search: 'Search', searchPh: 'Search words',
     views: 'Views', comments: 'Comments', back: 'Back to list', del: 'Delete', delAsk: 'Delete this? It cannot be undone.',
     nickT: 'Choose a nickname', nickHelp: '2–12 letters or numbers. It is shown on your posts and comments.', nickPh: 'Nickname', nickOk: 'Save', nickAs: 'Posting as', nickChange: 'change', badnick: 'Use 2–12 letters, numbers or _ (some words are not allowed).', taken: 'That nickname is taken. Try another.', nonick: 'Please choose a nickname first.', tTitle: 'Title', tText: 'Text', post: 'Post', cancel: 'Cancel', cmtPh: 'Write a comment', titlePh: 'Title', textPh: 'Write your post here', cmtSend: 'Comment',
-    signin: 'Sign in to write. Anyone can read without signing in.', naver: 'Sign in with Naver', out: 'Sign out', lfail: 'Could not sign in. Please try again.',
+    signin: 'Sign in to write. Anyone can read without signing in.', mor: 'or log in with your AutoWebtoon ID', mid: 'ID', mpw: 'Password', mgo: 'Log in', mjoin: 'Sign up', mwrong: 'The ID or password is not correct.', out: 'Sign out', lfail: 'Could not sign in. Please try again.',
     short: 'Please write a little more.', link: 'Posts with links (http, www, .com…) cannot be posted.', limit: 'Please try again later.', row: 'No posting twice in a row. You can write again after someone else does.',
     login: 'Please sign in again.', gone: 'This post was deleted.', notmine: 'You can only delete your own posts.', fail: 'Something went wrong. Please try again.',
     foot: 'Posts with links are blocked. Posts that hurt others may be removed.', priv: 'Privacy'
@@ -158,7 +163,7 @@
     fTitle: '제목', fAll: '제목+내용', search: '찾기', searchPh: '찾을 말을 넣어 주세요',
     views: '조회', comments: '댓글', back: '목록으로', del: '지우기', delAsk: '지울까요? 되돌릴 수 없어요.',
     nickT: '닉네임 정하기', nickHelp: '한글·영문·숫자 2~12자. 내 글과 댓글에 이 닉네임이 찍혀요.', nickPh: '닉네임', nickOk: '정하기', nickAs: '닉네임', nickChange: '바꾸기', badnick: '한글·영문·숫자·_ 2~12자로 정해 주세요 (못 쓰는 말이 있어요).', taken: '이미 있는 닉네임이에요. 다른 걸로 해 주세요.', nonick: '먼저 닉네임을 정해 주세요.', tTitle: '제목', tText: '내용', post: '올리기', cancel: '취소', cmtPh: '댓글을 써 주세요', titlePh: '제목을 써 주세요', textPh: '내용을 써 주세요', cmtSend: '댓글 달기',
-    signin: '글과 댓글을 쓰려면 로그인해 주세요. 읽기는 로그인 없이 돼요.', naver: '네이버로 로그인', out: '로그아웃', lfail: '로그인하지 못했어요. 다시 해 주세요.',
+    signin: '글과 댓글을 쓰려면 로그인해 주세요. 읽기는 로그인 없이 돼요.', mor: '또는 오토웹툰 아이디로 로그인', mid: '아이디', mpw: '비밀번호', mgo: '로그인', mjoin: '회원가입', mwrong: '아이디나 비밀번호가 맞지 않아요.', out: '로그아웃', lfail: '로그인하지 못했어요. 다시 해 주세요.',
     short: '조금만 더 써 주세요.', link: '주소(http·www·.com 등)가 든 글은 올릴 수 없어요.', limit: '잠시 뒤 다시 해 주세요.', row: '연속으로는 쓸 수 없어요. 다른 사람이 쓴 뒤에 다시 써 주세요.',
     login: '다시 로그인해 주세요.', gone: '지워진 글이에요.', notmine: '내가 쓴 글만 지울 수 있어요.', fail: '잘 안 됐어요. 다시 해 주세요.',
     foot: '주소(링크)가 든 글은 올라가지 않아요. 남을 해치는 글은 지울 수 있어요.', priv: '개인정보'
@@ -190,15 +195,12 @@
   const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   const BUB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>';
 
-  // ---- 로그인(구글·네이버). 게시판 토큰은 이 브라우저에 30일 ----
+  // ---- 로그인(구글·우리 회원). 게시판 토큰은 이 브라우저에 30일 ----
   function tok(v) { try { if (v === undefined) { const x = JSON.parse(localStorage.getItem('aw_btok') || 'null'); return x && Date.now() - x.t < 29 * 864e5 ? x.k : ''; } if (v) localStorage.setItem('aw_btok', JSON.stringify({ k: v, t: Date.now() })); else { localStorage.removeItem('aw_btok'); localStorage.removeItem('aw_bnick'); } } catch (e) { return ''; } return v; }
   const nick = (v) => { try { if (v === undefined) return localStorage.getItem('aw_bnick') || ''; v ? localStorage.setItem('aw_bnick', v) : localStorage.removeItem('aw_bnick'); } catch (e) { return ''; } };
   let suggest = '';
   const sget = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
   const sset = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} };
-  // 네이버 로그인 확인값·돌아갈 자리: 팝업이 돌아올 때 opener와 sessionStorage를 잃어서(네이버 화면의 COOP) 탭끼리 같이 보는 localStorage에 둔다
-  const lget = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  const lset = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
   // 다른 탭·팝업에서 로그인이 끝나면 이 탭도 바로 로그인된 화면으로
   window.addEventListener('storage', (e) => { if (e.key === 'aw_btok' || e.key === 'aw_bnick') route(); });
   let cfg = null;
@@ -206,26 +208,24 @@
   async function signin(path, body, box) {
     try {
       const r = await (await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
-      if (!r.ok) { if (box) box.querySelector('.lmsg').textContent = T.lfail; return; }
+      if (!r.ok) { if (box) box.querySelector('.lmsg').textContent = r.reason === 'login' ? T.mwrong : T.lfail; return; }
       tok(r.token); nick(r.nickname || ''); suggest = r.suggest || ''; route();
     } catch (e) { if (box) box.querySelector('.lmsg').textContent = T.lfail; }
   }
-  window.awNaverBack = (code, st) => { const want = lget('aw_bstate'); lset('aw_bstate', null); if (!code || !st || st !== want) { alert(T.lfail); return; } signin('/board/naver', { code, state: st }); };
   function loginBox() {
     const box = $('loginT').content.firstElementChild.cloneNode(true);
     box.querySelector('.lmsg1').textContent = T.signin;
-    box.querySelector('.nlabel').textContent = T.naver;
+    const f = box.querySelector('.mform'), id = f.querySelector('.mid'), pw = f.querySelector('.mpw'), jn = f.querySelector('.mjoin');
+    f.hidden = false; f.querySelector('.mor').textContent = T.mor; id.placeholder = T.mid; pw.placeholder = T.mpw; f.querySelector('.mgo').textContent = T.mgo;
+    jn.textContent = T.mjoin; jn.href = 'login.html?ext=0&from=board' + (en ? '&lang=en' : ''); jn.target = '_blank'; jn.rel = 'noopener';
+    f.onsubmit = async (e) => {
+      e.preventDefault(); const b = f.querySelector('.mgo'), u = id.value.trim().toLowerCase(); b.disabled = true;
+      // login.html의 pwHash와 같은 셈이어야 한다
+      const enc = (t) => new TextEncoder().encode(t), k = await crypto.subtle.importKey('raw', enc(pw.value), 'PBKDF2', false, ['deriveBits']);
+      const h = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc('autowebtoon:' + u), iterations: 200000 }, k, 256);
+      await signin('/board/member', { id: u, pw: Array.from(new Uint8Array(h), (x) => x.toString(16).padStart(2, '0')).join('') }, box); b.disabled = false;
+    };
     getCfg().then((c) => {
-      if (c.naverId) {
-        const nb = box.querySelector('.nbtn'); nb.hidden = false;
-        nb.onclick = () => {
-          const st = 'b' + Array.from(crypto.getRandomValues(new Uint8Array(15)), (x) => x.toString(16).padStart(2, '0')).join('');
-          lset('aw_bstate', st); lset('aw_bback', location.search);
-          const back = location.origin + location.pathname.replace(/board\.html$/, 'login.html');
-          const url = 'https://nid.naver.com/oauth2.0/authorize?' + new URLSearchParams({ response_type: 'code', client_id: c.naverId, redirect_uri: back, state: st });
-          const w = window.open(url, 'awnaver', 'width=480,height=720'); if (!w) location.href = url;
-        };
-      }
       if (c.clientId) {
         const draw = () => {
           google.accounts.id.initialize({ client_id: c.clientId, callback: (res) => signin('/board/google', { credential: res.credential }, box), ux_mode: 'popup', auto_select: true });
@@ -389,17 +389,7 @@
     if (Q.get('write')) return showWrite();
     return showList();
   }
-  // 네이버 로그인이 같은 탭으로 돌아온 경우(login.html이 board.html?bcode=로 보냄)
-  let bop = null; try { bop = window.opener && !window.opener.closed && window.opener.awNaverBack ? window.opener : null; } catch (e) {}
-  if (Q.get('bcode') && bop) { bop.awNaverBack(Q.get('bcode'), Q.get('bstate')); window.close(); }   // 작은 창으로 로그인한 경우: 원래 게시판 창에 넘기고 닫는다
-  else if (Q.get('bcode')) {
-    const c = Q.get('bcode'), st = Q.get('bstate'), back = lget('aw_bback') || ('?lang=' + L + '&write=1');
-    lset('aw_bback', null); history.replaceState(null, '', location.pathname + back);
-    const want = lget('aw_bstate'); lset('aw_bstate', null);
-    const done = () => { try { if (window.opener || history.length <= 2) window.close(); } catch (e) {} location.reload(); };
-    if (c && st && st === want) { fetch(API + '/board/naver', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: c, state: st }) }).then((r) => r.json()).then((r) => { if (r.ok) { tok(r.token); nick(r.nickname || ''); } else alert(T.lfail); done(); }).catch(() => { alert(T.lfail); done(); }); }
-    else { alert(T.lfail); route(); }
-  } else route();
+  route();
 </script>
 <p style="font-size:11px;color:#888;text-align:center;margin:16px 8px">상호 리듬히어로 · 대표 신진용 · 사업자등록번호 780-66-00795 · 통신판매업 신고 제2026-서울서대문-1196호 · 주소 서울특별시 서대문구 거북골로18길 60-5 (북가좌동) 지하1층 B03호 · 전화 0507-1439-7995</p>
 </body>
