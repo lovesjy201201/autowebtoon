@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>오토웹툰 회원</title>
+<!-- 사장님만 보는 회원 목록. 이 파일에는 손님 자료가 없고, 사장님 구글 계정으로 로그인해야 키 서버가 자료를 준다(keyserver members) -->
+<link rel="icon" href="icon-128.png?v=26">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  body { margin:0; padding:24px 16px 48px; color:#191f28; font:400 15px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; word-break:keep-all; }
+  main { max-width:1080px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:17px; margin:40px 0 8px; } p { color:#4e5968; margin:0 0 16px; }
+  .top { display:flex; flex-wrap:wrap; gap:8px; }
+  input { height:44px; width:280px; max-width:100%; box-sizing:border-box; padding:0 12px; border:1px solid #d5d9de; border-radius:10px; font:inherit; font-size:16px; }
+  button { min-height:44px; padding:0 16px; border:1px solid #d5d9de; border-radius:10px; background:#fff; color:inherit; font:inherit; cursor:pointer; }
+  .w { overflow-x:auto; margin-top:16px; } table { border-collapse:collapse; min-width:100%; white-space:nowrap; }
+  th, td { text-align:left; padding:6px 20px 6px 0; border-bottom:1px solid #e8e8ec; } th { color:#4e5968; font-weight:600; }
+  [hidden] { display:none !important; } .bad { color:#d63c3c; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="h">오토웹툰 회원</h1>
+  <p id="msg" role="status">사장님 구글 계정으로 로그인해 주세요.</p>
+  <div id="g"></div>
+  <section id="in" hidden>
+    <form class="top" id="f"><input type="search" id="q" placeholder="이메일이나 이름 찾기" aria-label="이메일이나 이름 찾기"><button>찾기</button><button type="button" id="out">나가기</button></form>
+    <div class="w"><table><thead><tr><th>이메일</th><th>이름</th><th>로그인</th><th>무료 회차</th><th>처음</th><th>마지막</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <h2>이 목록을 연 기록</h2>
+    <div class="w"><table><tbody id="log"></tbody></table></div>
+  </section>
+</main>
+<script>
+  if (top !== self) { document.documentElement.remove(); throw new Error('frame'); }   // 남의 페이지 안에 끼워 넣어 단추를 누르게 하는 것 막기
+  const API = 'https://autowebtoon-key.lovesjy201.workers.dev', $ = (id) => document.getElementById(id);
+  let s = '';   // 열쇠는 이 탭 안에만 둔다. 새로고침하거나 닫으면 다시 로그인
+  const day = (t) => new Date(t).toLocaleString('ko-KR', { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const say = (t, bad) => { $('msg').textContent = t; $('msg').className = bad ? 'bad' : ''; };
+  const row = (cells) => { const tr = document.createElement('tr'); for (const c of cells) { const td = document.createElement('td'); td.append(c); tr.append(td); } return tr; };
+  function close(t, bad) { s = ''; $('rows').replaceChildren(); $('log').replaceChildren(); $('q').value = ''; $('in').hidden = true; $('g').hidden = false; $('h').textContent = '오토웹툰 회원'; say(t, bad); }
+  async function api(path, body) {
+    let r;
+    try { r = await (await fetch(API + '/members/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ s, ...body }) })).json(); } catch { say('인터넷 연결을 확인하고 다시 해 주세요.', true); return null; }
+    if (!r.ok && r.reason === 'login') { close(path === 'login' ? '이 계정으로는 볼 수 없어요.' : '시간이 지나 닫혔어요. 다시 로그인해 주세요.', true); return null; }
+    if (!r.ok) { say('잘 안 됐어요. 다시 해 주세요.', true); return null; }
+    return r;
+  }
+  async function load() {
+    const r = await api('list', { q: $('q').value }); if (!r) return;
+    $('g').hidden = true; $('in').hidden = false; $('h').textContent = '회원 ' + r.total + '명';
+    say(r.hit > r.rows.length ? '최근 ' + r.rows.length + '명만 보여요. 나머지는 이메일로 찾아 주세요.' : '2026년 12월 20일 전에 로그인한 손님은 다시 로그인하면 나타나요.');
+    $('rows').replaceChildren(...r.rows.map((w) => {
+      const b = document.createElement('button'); b.textContent = '지우기';
+      b.onclick = async () => { if (confirm(w.mail + ' 회원을 지울까요? 되돌릴 수 없어요.')) { b.disabled = true; await api('del', { acct: w.acct }) && await load(); b.disabled = false; } };
+      return row([w.mail, w.name || '-', w.k === 'g' ? '구글' : '이메일', w.used == null ? '-' : w.used + ' / ' + w.max, day(w.at), day(w.last), b]);
+    }));
+    if (!r.rows.length) $('rows').replaceChildren(row([$('q').value ? '찾는 회원이 없어요.' : '아직 회원이 없어요.']));
+    $('log').replaceChildren(...r.log.map((x) => row([day(x.t), x.what, x.from])));
+  }
+  $('f').onsubmit = (e) => { e.preventDefault(); load(); };
+  $('out').onclick = async () => { await api('out', {}); close('나갔어요.'); };
+  async function cred(res) { say('확인하는 중…'); const r = await api('login', { credential: res.credential }); if (r) { s = r.s; await load(); } }
+  (async () => {
+    let c; try { c = await (await fetch(API + '/free/config')).json(); } catch { say('인터넷 연결을 확인하고 새로고침해 주세요.', true); return; }
+    const x = document.createElement('script'); x.src = 'https://accounts.google.com/gsi/client'; x.async = true;
+    x.onload = () => { google.accounts.id.initialize({ client_id: c.clientId, callback: cred, ux_mode: 'popup', auto_select: false }); google.accounts.id.renderButton($('g'), { theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', locale: 'ko', width: 280 }); };
+    document.head.append(x);
+  })();
+</script>
+</body>
+</html>

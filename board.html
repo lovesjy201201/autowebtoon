@@ -134,7 +134,7 @@
     <div class="gbtn"></div>
     <form class="mform" hidden>
       <p class="count mor"></p>
-      <input class="nm mid" type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
+      <input class="nm mid" type="email" name="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120">
       <input class="nm mpw" name="password" type="password" autocomplete="current-password" maxlength="64">
       <div class="bar"><a class="mjoin"></a><button class="btn mgo"></button></div>
     </form>
@@ -153,7 +153,7 @@
     fTitle: 'Title', fAll: 'Title + text', search: 'Search', searchPh: 'Search words',
     views: 'Views', comments: 'Comments', back: 'Back to list', del: 'Delete', delAsk: 'Delete this? It cannot be undone.',
     nickT: 'Choose a nickname', nickHelp: '2–12 letters or numbers. It is shown on your posts and comments.', nickPh: 'Nickname', nickOk: 'Save', nickAs: 'Posting as', nickChange: 'change', badnick: 'Use 2–12 letters, numbers or _ (some words are not allowed).', taken: 'That nickname is taken. Try another.', nonick: 'Please choose a nickname first.', tTitle: 'Title', tText: 'Text', post: 'Post', cancel: 'Cancel', cmtPh: 'Write a comment', titlePh: 'Title', textPh: 'Write your post here', cmtSend: 'Comment',
-    signin: 'Sign in to write. Anyone can read without signing in.', mor: 'or log in with your AutoWebtoon ID', mid: 'ID', mpw: 'Password', mgo: 'Log in', mjoin: 'Sign up', mwrong: 'The ID or password is not correct.', out: 'Sign out', lfail: 'Could not sign in. Please try again.',
+    signin: 'Sign in to write. Anyone can read without signing in.', mor: 'or log in with your email', mid: 'Email (your ID)', mpw: 'Password', mgo: 'Log in', mjoin: 'Sign up', mwrong: 'Wrong email or password.', out: 'Sign out', lfail: 'Could not sign in. Please try again.',
     short: 'Please write a little more.', link: 'Posts with links (http, www, .com…) cannot be posted.', limit: 'Please try again later.', row: 'No posting twice in a row. You can write again after someone else does.',
     login: 'Please sign in again.', gone: 'This post was deleted.', notmine: 'You can only delete your own posts.', fail: 'Something went wrong. Please try again.',
     foot: 'Posts with links are blocked. Posts that hurt others may be removed.', priv: 'Privacy'
@@ -163,7 +163,7 @@
     fTitle: '제목', fAll: '제목+내용', search: '찾기', searchPh: '찾을 말을 넣어 주세요',
     views: '조회', comments: '댓글', back: '목록으로', del: '지우기', delAsk: '지울까요? 되돌릴 수 없어요.',
     nickT: '닉네임 정하기', nickHelp: '한글·영문·숫자 2~12자. 내 글과 댓글에 이 닉네임이 찍혀요.', nickPh: '닉네임', nickOk: '정하기', nickAs: '닉네임', nickChange: '바꾸기', badnick: '한글·영문·숫자·_ 2~12자로 정해 주세요 (못 쓰는 말이 있어요).', taken: '이미 있는 닉네임이에요. 다른 걸로 해 주세요.', nonick: '먼저 닉네임을 정해 주세요.', tTitle: '제목', tText: '내용', post: '올리기', cancel: '취소', cmtPh: '댓글을 써 주세요', titlePh: '제목을 써 주세요', textPh: '내용을 써 주세요', cmtSend: '댓글 달기',
-    signin: '글과 댓글을 쓰려면 로그인해 주세요. 읽기는 로그인 없이 돼요.', mor: '또는 오토웹툰 아이디로 로그인', mid: '아이디', mpw: '비밀번호', mgo: '로그인', mjoin: '회원가입', mwrong: '아이디나 비밀번호가 맞지 않아요.', out: '로그아웃', lfail: '로그인하지 못했어요. 다시 해 주세요.',
+    signin: '글과 댓글을 쓰려면 로그인해 주세요. 읽기는 로그인 없이 돼요.', mor: '또는 이메일로 로그인', mid: '아이디(이메일)', mpw: '비밀번호', mgo: '로그인', mjoin: '회원가입', mwrong: '이메일이나 비밀번호가 맞지 않아요.', out: '로그아웃', lfail: '로그인하지 못했어요. 다시 해 주세요.',
     short: '조금만 더 써 주세요.', link: '주소(http·www·.com 등)가 든 글은 올릴 수 없어요.', limit: '잠시 뒤 다시 해 주세요.', row: '연속으로는 쓸 수 없어요. 다른 사람이 쓴 뒤에 다시 써 주세요.',
     login: '다시 로그인해 주세요.', gone: '지워진 글이에요.', notmine: '내가 쓴 글만 지울 수 있어요.', fail: '잘 안 됐어요. 다시 해 주세요.',
     foot: '주소(링크)가 든 글은 올라가지 않아요. 남을 해치는 글은 지울 수 있어요.', priv: '개인정보'
@@ -216,7 +216,7 @@
     const box = $('loginT').content.firstElementChild.cloneNode(true);
     box.querySelector('.lmsg1').textContent = T.signin;
     const f = box.querySelector('.mform'), id = f.querySelector('.mid'), pw = f.querySelector('.mpw'), jn = f.querySelector('.mjoin');
-    f.hidden = false; f.querySelector('.mor').textContent = T.mor; id.placeholder = T.mid; pw.placeholder = T.mpw; f.querySelector('.mgo').textContent = T.mgo;
+    f.noValidate = true; getCfg().then((c) => { f.hidden = !c.join; }); f.querySelector('.mor').textContent = T.mor; id.placeholder = T.mid; pw.placeholder = T.mpw; f.querySelector('.mgo').textContent = T.mgo;
     jn.textContent = T.mjoin; jn.href = 'login.html?ext=0&from=board' + (en ? '&lang=en' : ''); jn.target = '_blank'; jn.rel = 'noopener';
     f.onsubmit = async (e) => {
       e.preventDefault(); const b = f.querySelector('.mgo'), u = id.value.trim().toLowerCase(); b.disabled = true;

@@ -36,15 +36,15 @@
   <p class="lead">오토웹툰은 이름·이메일·읽은 작품 기록을 모으지 않습니다. 무료로 쓸 때의 구글 로그인·회원가입(1-1번), 결제(2번), 게시판(1-5번), 홈페이지 방문자 수 세기(1-6번)에 필요한 최소한만 씁니다.</p>
 
   <section><h2>1. 확장이 모으는 정보</h2>
-    <p>없습니다. 확장은 이름, 이메일, 기기 정보, 방문 기록, 읽은 작품 목록 등 어떤 정보도 모으거나 밖으로 보내지 않습니다.
+    <p>없습니다. 확장 프로그램 자체는(로그인할 때 받는 것은 1-1번) 이름, 이메일, 기기 정보, 방문 기록, 읽은 작품 목록 등 어떤 정보도 모으거나 밖으로 보내지 않습니다.
     단 하나, 라이선스 키를 넣을 때와 그 뒤 사흘에 한 번, 그 키·기기를 구분하는 무작위 번호(이름·기기 정보와 무관)·기기 모양 값(브라우저 종류·화면 크기 등을 섞어 알아볼 수 없게 바꾼 16자. 지우고 다시 깔았을 때 같은 기기인지 알아보는 데만 씀)·폰/PC 구분을 판매자의 키 서버에 보내 이 기기가 키의 자리인지 확인합니다.</p></section>
   <section><h2>1-1. 무료로 쓸 때 (구글 로그인·회원가입)</h2>
     <p>첫 회차 하나는 로그인 없이 볼 수 있습니다(크롬·파이어폭스 확장 0.9.7부터). 이때는 계정 정보 없이, 무작위로 만든 표와 회차 주소를 알아볼 수 없게 바꾼 값(16자)만 키 서버에 최대 1년 보관합니다. 표를 끝없이 새로 받는 것을 막기 위해, 인터넷 주소(IP)의 앞부분을 알아볼 수 없는 값으로 바꿔 그날 받은 표 수만 이틀 동안 셉니다.
     그다음 회차부터 무료 5회차(2026년 12월 20일 전에 시작한 계정은 10회차)는 구글로 로그인하거나 회원가입을 해야 쓸 수 있습니다. 구글로 로그인하면 구글이 알려 주는 계정 번호를 판매자의 키 서버가 알아볼 수 없는 값(해시)으로 바꿔 저장하고, 그 계정의 무료 표(무작위 번호)를 확장에 넘겨줍니다.
-    회원가입은 아이디와 비밀번호만 받습니다. 비밀번호는 기기 안에서 먼저 섞은 값만 서버로 보내고, 서버는 아이디와 비밀번호를 모두 알아볼 수 없는 값으로 바꿔 가입 시각과 함께 저장합니다. 여러 번 가입해 무료를 계속 받는 것을 막기 위해, 인터넷 주소(IP)의 앞부분과 기기 모양(브라우저 종류·화면 크기 등)을 섞어 알아볼 수 없게 바꾼 값을 180일, 같은 인터넷에서 그날 가입한 수를 이틀 동안 보관합니다.
+    회원가입은 이메일과 비밀번호만 받습니다. 확인 메일은 메일 발송 서비스 Amazon SES(아마존 웹 서비스, 서울 리전)를 통해 보내며, 받는 이메일 주소와 메일 내용이 아마존 웹 서비스에 전달됩니다. 이메일을 맡기고 싶지 않으면 구글로 로그인하시면 됩니다. 비밀번호는 기기 안에서 먼저 섞은 값만 서버로 보내고, 서버는 다시 알아볼 수 없는 값으로 바꿔 가입 시각과 함께 저장합니다(메일의 확인 버튼을 누르지 않으면 1시간 뒤 지워집니다). 확인 메일을 너무 많이 보내지 않도록 이메일과 인터넷 주소 앞부분을 바꾼 값으로 그날 보낸 수만 이틀 동안 셉니다. 확인 버튼을 누르지 않은 가입 신청이 거듭되는 것을 막기 위해, 기기 모양과 인터넷 주소 앞부분을 알아볼 수 없게 바꾼 값으로 그런 신청 수를 7일 동안 셉니다. 여러 번 가입해 무료를 계속 받는 것을 막기 위해, 인터넷 주소(IP)의 앞부분과 기기 모양(브라우저 종류·화면 크기 등)을 섞어 알아볼 수 없게 바꾼 값을 180일, 같은 인터넷에서 그날 가입한 수를 이틀 동안 보관합니다. 남이 비밀번호를 일부러 틀려 계정을 잠그는 것을 막기 위해, 로그인에 성공한 인터넷 주소의 앞부분을 알아볼 수 없게 바꾼 값을 계정마다 5개까지 보관하고 탈퇴하면 지웁니다.
     안드로이드 앱에서 구글로 로그인하면 폰 크롬에서 로그인한 뒤, 무료 표를 앱에 넘기려고 서버에 최대 10분 두었다가 지웁니다.
-    이메일·이름·사진은 저장하지 않습니다. 무료로 새 회차를 시작할 때마다 그 무료 표와, 회차 주소를 알아볼 수 없게 바꾼 값(16자)을 키 서버에 보내 무료 회차 수를 셉니다. 어떤 작품을 봤는지는 이 값으로 알 수 없습니다.
-    이 기록은 무료 회차를 세는 데만 쓰며, 지워 달라고 문의하면 지웁니다.</p></section>
+    구글로 로그인하면 구글이 알려 주는 이메일과 이름을, 회원가입하면 가입한 이메일을 처음·마지막 로그인 시각과 함께 저장합니다. 회원 관리와 문의한 손님 확인에만 쓰고, 탈퇴하거나 지워 달라고 하실 때 바로 지웁니다. 다른 곳에 주거나 광고에 쓰지 않습니다. 사진은 저장하지 않습니다. 안드로이드 앱과 아이폰·아이패드에서 로그인하면 이메일과 이름을 저장하지 않습니다. 무료로 새 회차를 시작할 때마다 그 무료 표와, 회차 주소를 알아볼 수 없게 바꾼 값(16자)을 키 서버에 보내 무료 회차 수를 셉니다. 어떤 작품을 봤는지는 이 값으로 알 수 없습니다.
+    무료 회차 기록은 무료 회차를 세는 데만 쓰며, 지워 달라고 문의하면 지웁니다.</p></section>
   <section><h2>1-2. 멈출 자리 정하기</h2>
     <p>화면을 어디에 세울지 정할 때, 컷과 말풍선의 위치·글자 수(숫자만)를 라이선스 키 또는 무료 표와 함께 판매자의 키 서버에 보내고 멈출 자리를 받습니다. 그림과 글 내용은 보내지 않으며, 서버는 이 숫자를 저장하지 않습니다.</p></section>
   <section><h2>1-3. 안드로이드 앱</h2>
@@ -55,7 +55,7 @@
     <p>아이폰 앱(App Store)의 사파리 확장도 위 1~1-2번과 똑같은 것만 키 서버에 보냅니다.
     앱에서 소프트웨어 라이선스를 사면 Apple이 결제를 처리합니다. 앱은 Apple이 서명한 구매 기록을 키 서버에 보내 라이선스를 확인하고, 키 서버는 구매 번호를 알아볼 수 없는 값으로 바꿔 산 시각·상품과 함께 보관합니다. 환불되면 Apple이 키 서버에 알려 줍니다.</p></section>
   <section><h2>1-5. 게시판</h2>
-    <p>게시판에 글을 쓰려면 구글이나 오토웹툰 아이디로 로그인합니다. 키 서버는 계정을 알아볼 수 없는 값(해시)으로 바꿔 저장하고, 직접 정한 닉네임과 쓴 글·댓글을 보관합니다. 이메일·이름은 저장하지 않습니다. 글과 댓글은 누구나 볼 수 있고, 직접 지울 수 있습니다.</p></section>
+    <p>게시판에 글을 쓰려면 구글이나 오토웹툰에 가입한 이메일로 로그인합니다. 키 서버는 계정을 알아볼 수 없는 값(해시)으로 바꿔 저장하고, 직접 정한 닉네임과 쓴 글·댓글을 보관합니다. 게시판 기록에는 이메일·이름을 저장하지 않습니다. 글과 댓글은 누구나 볼 수 있고, 직접 지울 수 있습니다.</p></section>
   <section><h2>1-6. 홈페이지 방문자 수</h2>
     <p>홈페이지를 열면 브라우저마다 하루 한 번, 한국어·영어 페이지 구분, 들어온 사이트 이름, 기기 종류(예: 안드로이드·PC 크롬)를 키 서버에 보내 날짜별 방문자 수만 셉니다. 인터넷 주소(IP)와 누가 방문했는지는 남기지 않습니다. 운영자 자신의 방문을 빼기 위해 운영자 기기의 인터넷 주소만 알아볼 수 없는 값으로 60일 기억합니다.</p></section>
   <section><h2>2. 결제할 때</h2>
@@ -66,11 +66,11 @@
     <p>컷 위치와 말풍선 글자 수를 세기 위해, 보고 있는 페이지의 만화 그림을 기기 안에서 잠깐 읽습니다. 다 쓰면 바로 버리며 저장하지 않습니다.
     네이버웹툰 그림은 같은 그림을 그림 서버(pstatic.net)에서 한 번 더 받아 읽는데, 이때 로그인 정보는 붙이지 않습니다.</p></section>
   <section><h2>4. 기기 안에 저장하는 것</h2>
-    <p>사용자가 정한 설정값(머무는 시간, 만화 크기 등), 작품마다 맞춰 둔 만화 크기(작품 번호와 크기, 50개까지), 무료 표(무작위 번호), 넣은 라이선스 키를 브라우저 안에만 저장합니다.</p></section>
+    <p>사용자가 정한 설정값(머무는 시간, 만화 크기 등), 작품마다 맞춰 둔 만화 크기(작품 번호와 크기, 50개까지), 무료 표(무작위 번호), 넣은 라이선스 키를 브라우저 안에만 저장합니다. 로그인 화면에서 "자동 로그인"을 켜 두면 다음에 저절로 로그인되도록 무료 표를 그 브라우저에 저장하고, 끄면 바로 지웁니다. 이메일과 비밀번호는 저장하지 않습니다.</p></section>
   <section id="delete"><h2>4-1. 계정·데이터 삭제 요청 (오토웹툰 앱·확장)</h2>
-    <p><b>회원가입한 계정</b>은 <a href="login.html?ext=0">로그인 화면</a>의 "아이디로 회원가입 · 로그인" → "이미 아이디가 있어요" → "탈퇴하기"에서 바로 지울 수 있습니다. 회원 정보·무료 기록·게시판 닉네임이 지워지고, 다시 가입하는 것을 막는 기기 값만 180일까지 남습니다. 게시판 글과 댓글은 남으므로 먼저 직접 지워 주세요.
+    <p><b>회원가입한 계정</b>은 <a href="login.html?ext=0&amp;from=leave">로그인 화면</a>의 "이미 가입했나요? 로그인" → "탈퇴하기"에서 바로 지울 수 있습니다. 회원 정보·무료 기록·게시판 닉네임이 지워지고, 다시 가입하는 것을 막는 기기 값과 이메일을 바꾼 값만 180일까지 남습니다. 게시판 글과 댓글은 남으므로 먼저 직접 지워 주세요.
     <b>구글로 로그인한 계정</b>을 오토웹툰(개발자 리듬히어로)에서 지우려면 <a href="mailto:lovesjy201@gmail.com">lovesjy201@gmail.com</a>으로 "오토웹툰 데이터 삭제"라고 보내 주시고, 로그인한 구글 계정을 적어 주세요.
-    7일 안에 그 계정의 해시값·무료 표·무료 회차 기록을 모두 지웁니다. 결제 기록(주문번호·금액·키)은 전자상거래법에 따라 5년 보관한 뒤 지웁니다. 휴대폰 안의 저장 내용은 앱을 지우면 함께 지워집니다.</p></section>
+    7일 안에 그 계정의 이메일·이름·해시값·무료 표·무료 회차 기록을 모두 지웁니다. 결제 기록(주문번호·금액·키)은 전자상거래법에 따라 5년 보관한 뒤 지웁니다. 휴대폰 안의 저장 내용은 앱을 지우면 함께 지워집니다.</p></section>
   <section id="contact"><h2>5. 문의 · 개인정보 담당</h2>
     <p>리듬히어로 대표 신진용</p>
     <p style="font-size:12px;color:#888">상호 리듬히어로 · 대표 신진용 · 사업자등록번호 780-66-00795 · 통신판매업 신고 제2026-서울서대문-1196호 · 주소 서울특별시 서대문구 거북골로18길 60-5 (북가좌동) 지하1층 B03호 · 전화 0507-1439-7995</p>
@@ -80,7 +80,7 @@
   <div class="en" id="en">
     <p class="lang"><a href="#top" lang="ko" hreflang="ko">한국어</a> · <b>English</b></p>
     <h1 style="font-size:20px">Privacy Policy (English)</h1>
-    <section><p>The Autowebtoon extension does not collect your name, email or browsing history. The first episode works without signing in (Chrome and Firefox extension 0.9.7 and later): the key server keeps only a random pass and a hashed episode address for up to a year, and counts the passes issued per day against a hash of the first part of your IP address for two days. After that, free use (5 episodes; 10 for accounts that started before December 20, 2026) requires Google sign-in or an AutoWebtoon account: the key server stores only a hash of your Google account number, or hashes of the ID and password you sign up with and the sign-up time, and hashed free-episode addresses (not readable as titles), never your email or name. Your password is scrambled on your device before it is sent. To stop repeated sign-ups we keep a hash of the first part of your IP address combined with your device shape for 180 days, and a daily sign-up count per network for two days. When you sign in with Google from the Android app, the free pass is held on the server for up to 10 minutes so the app can pick it up. When you enter a license key, and every three days after, the key, a random device ID (not linked to your identity), a device-shape value (a 16-character hash of browser type, screen size and similar, used only to recognise a reinstall on the same device) and phone/PC type are sent to the seller's key server to check the device slot.
+    <section><p>The Autowebtoon extension itself does not collect your name, email or browsing history (what we receive when you sign in is described below). The first episode works without signing in (Chrome and Firefox extension 0.9.7 and later): the key server keeps only a random pass and a hashed episode address for up to a year, and counts the passes issued per day against a hash of the first part of your IP address for two days. After that, free use (5 episodes; 10 for accounts that started before December 20, 2026) requires Google sign-in or an AutoWebtoon account: the key server stores only a hash of your Google account number, or hashes of the email and password you sign up with and the sign-up time, and hashed free-episode addresses (not readable as titles), and, to manage accounts and answer support requests, the email and name from your Google account or the email you sign up with, plus first and last sign-in times. These are deleted when you delete your account or ask us to, and are never shared or used for ads. They are not stored when you sign in from the Android app, an iPhone or an iPad. The sign-up email is sent through Amazon SES (Amazon Web Services, Seoul region), which receives your email address and the message; if you prefer not to share it, use Google sign-in. To limit these emails we count them per hashed email and network for two days, and count unconfirmed sign-up requests per hashed device shape and network for seven days. Your password is scrambled on your device before it is sent, and is deleted after an hour if you do not press the button in the email. So that nobody can lock you out by entering wrong passwords, we keep hashes of the first part of up to five IP addresses you signed in from, and delete them with the account. To stop repeated sign-ups we keep a hash of the first part of your IP address combined with your device shape for 180 days, and a daily sign-up count per network for two days. When you sign in with Google from the Android app, the free pass is held on the server for up to 10 minutes so the app can pick it up. When you enter a license key, and every three days after, the key, a random device ID (not linked to your identity), a device-shape value (a 16-character hash of browser type, screen size and similar, used only to recognise a reinstall on the same device) and phone/PC type are sent to the seller's key server to check the device slot.
     To decide where to stop, the positions and character counts of panels and speech bubbles (numbers only) are sent with your key or free pass to the seller's key server, which returns the stop positions. Images and text are never sent, and the server does not store these numbers.
     The Android app (Google Play) sends only the same data described above and uses only the Internet permission. Naver login cookies stay inside the app on your phone and are never sent to the seller. In-app purchases are processed by Google Play; the app sends the purchase token to the key server, which asks Google to confirm it and keeps only a hash of it for 6 hours.
     The iPhone app (App Store) and its Safari extension send only the same data described above. In-app purchases are processed by Apple; the app sends Apple's signed purchase record to the key server, which keeps only a hash of the purchase number with the time and product, and Apple notifies the key server of refunds.
@@ -89,12 +89,12 @@
     Payments are processed by Toss Payments (KRW) or PayPal (USD); card details go to the payment company, not the seller. The seller's key server (Cloudflare) keeps only the order ID, amount, payment key and method, time, the issued license key and, for PayPal, the PayPal order number and payer ID, for re-issuing keys, refunds and the legally required 5-year transaction record.
     To find panel positions and count speech-bubble text, it reads the comic images of the page you are viewing locally on your device and discards them right away.
     For Naver Webtoon, the same images are downloaded once more from the image server (pstatic.net) without cookies or login information.
-    Your settings (seconds per panel, comic zoom, etc.), the free pass (a random number) and the license key you entered are saved only in the browser.
-    To delete an AutoWebtoon account, open the <a href="login.html?ext=0&amp;lang=en">sign-in page</a>, choose "Sign up or log in with an ID", then "I already have an ID" and "Delete account". This removes the account, free-episode record and nickname right away; only the sign-up device hash stays for up to 180 days. Board posts and comments stay, so delete those first. For Google sign-in, email lovesjy201@gmail.com with "Autowebtoon data deletion" and the Google account you signed in with. Within 7 days we delete the account hash, free pass and free-episode records. Payment records are kept for 5 years as required by law. Data on your phone is removed when you uninstall the app.
+    Your settings (seconds per panel, comic zoom, etc.), the free pass (a random number) and the license key you entered are saved only in the browser. If "Keep me signed in" is on, the sign-in page also keeps the free pass in that browser so you are signed in next time; turning it off deletes it. Your email and password are not saved.
+    To delete an AutoWebtoon account, open the <a href="login.html?ext=0&amp;lang=en&amp;from=leave">sign-in page</a>, choose "Log in" next to "Already signed up?", then "Delete account". This removes the account, free-episode record and nickname right away; only the hashes of the sign-up device and email stay for up to 180 days. Board posts and comments stay, so delete those first. For Google sign-in, email lovesjy201@gmail.com with "Autowebtoon data deletion" and the Google account you signed in with. Within 7 days we delete the email, name, account hash, free pass and free-episode records. Payment records are kept for 5 years as required by law. Data on your phone is removed when you uninstall the app.
     Questions, bugs and ideas: please post on the <a href="board.html?lang=en">board</a> and we will reply there (it is public). For keys, refunds or privacy, which need your order ID or account, email <a href="mailto:lovesjy201@gmail.com">lovesjy201@gmail.com</a>.</p></section>
   </div>
 
-  <p class="date">시행일: 2026년 12월 17일 (로그인 없이 보는 첫 회차 항목 추가) · <a href="terms.html">이용약관</a></p>
+  <p class="date">시행일: 2026년 12월 20일 (이메일 회원가입, 이메일·이름 저장, 자동 로그인 항목 추가) · <a href="terms.html">이용약관</a></p>
 </main>
 </body>
 </html>
