@@ -1,0 +1,35 @@
+# 오토웹툰 (AutoWebtoon)
+
+> 네이버웹툰과 WEBTOON(webtoons.com)을 컷마다 화면에 맞춰 멈추고, 글자 양만큼 기다렸다가 자동으로 넘겨 주는 웹툰 자동 스크롤 프로그램. A webtoon auto scroll that stops on every panel and waits while you read.
+
+- 쓰는 곳: PC는 크롬, 안드로이드 폰은 파이어폭스, 아이폰은 사파리. 네이버웹툰 앱 안에서는 작동하지 않습니다.
+- 보통 자동 스크롤과 다른 점: 같은 속도로 흘러내리지 않고 컷마다 멈춥니다. 글자가 많은 컷은 오래, 그림만 있는 컷은 짧게 머뭅니다.
+- 유료 회차를 무료로 보여 주는 기능은 없습니다. 네이버웹툰·WEBTOON의 공식 프로그램이 아닙니다.
+- Works in Chrome (PC), Firefox (Android) and Safari (iPhone). Not an official NAVER WEBTOON or WEBTOON product, and it does not unlock paid episodes.
+
+## 한국어
+
+- [오토웹툰 홈](https://autowebtoon.com/): 사용법, 작동 방식, 기기별 설치 방법, 자주 묻는 질문
+- [웹툰 자동 스크롤 하는 법](https://autowebtoon.com/webtoon-auto-scroll.html): 네이버웹툰을 PC·안드로이드·아이폰에서 자동으로 넘기는 방법과 보통 자동 스크롤과의 차이
+- [네이버웹툰 PC로 보는 법](https://autowebtoon.com/naver-webtoon-pc.html): 전체화면, 크게 보기, 노래 끄기, 손 안 대고 넘기기
+- [아이폰·갤럭시 자동 스크롤 방법](https://autowebtoon.com/phone-auto-scroll.html): 폰에 든 기능으로 되는 것과 웹툰을 자동으로 넘기는 법
+- [웹툰 편하게 보는 방법 5가지](https://autowebtoon.com/webtoon-easy.html): 거치대, 리모컨, 큰 화면, 자동 넘기기의 좋은 점과 아쉬운 점
+- [자유게시판](https://autowebtoon.com/board.html): 사용법 질문, 오류 신고, 건의
+
+## English
+
+- [AutoWebtoon home](https://autowebtoon.com/index-en.html): How it works, install steps for each device, FAQ
+- [Why it stops on every panel](https://autowebtoon.com/blog-en-panel-by-panel.html): How it differs from a regular auto scroll, by the developer
+- [Blog](https://autowebtoon.com/blog-en.html): Notes on reading webtoons hands-free
+
+## Install
+
+- [Chrome Web Store](https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp): PC
+- [Firefox Add-ons](https://addons.mozilla.org/android/addon/autowebtoon/): Android
+- [App Store](https://apps.apple.com/app/id6838214464): iPhone
+
+## Optional
+
+- [개인정보 처리방침](https://autowebtoon.com/privacy.html): 무엇을 저장하고 무엇을 저장하지 않는지
+- [이용약관](https://autowebtoon.com/terms.html): 이용약관과 환불 규정
+- [Terms of Use](https://autowebtoon.com/terms-en.html): Terms and refund policy
