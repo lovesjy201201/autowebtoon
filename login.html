@@ -245,20 +245,35 @@
   const sha = async (t) => hexOf(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
   function appGoogle() {
     const pend = () => { const [h, at] = (ls('aw_pend') || '').split('|'); return h && Date.now() - at < 600000 ? h : ''; };
+    // 표가 왔는지 한 번 묻는다. 뒤에서 도는 확인과 손으로 누른 확인이 겹쳐도 표는 한 번만 받는다
+    const once = async (h) => {
+      const r = await (await fetch(KEY_SERVER + '/free/hand', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ h }) })).json();
+      if (pend() !== h) return true;
+      if (r.ok) { ls('aw_pend', null); await got(r); return true; }
+      return false;
+    };
     let busy = false;
-    const check = async (asked) => {
+    const check = async () => {   // 앱으로 돌아오면 저절로 80초쯤 확인
       const h = pend(); if (!h || busy) return;
       busy = true;
       try {
-        for (let i = 0; i < (asked ? 1 : 20) && !document.hidden; i++) {
-          const r = await (await fetch(KEY_SERVER + '/free/hand', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ h }) })).json();
-          if (r.ok) { ls('aw_pend', null); await got(r); return; }
-          if (asked) say(T.gnot, 'bad'); else await new Promise((ok) => setTimeout(ok, 4000));
+        for (let i = 0; i < 20 && !document.hidden && pend() === h; i++) {
+          if (await once(h)) return;
+          await new Promise((ok) => setTimeout(ok, 4000));
         }
       } catch { say(T.net, 'bad'); } finally { busy = false; }
     };
+    // '로그인했어요'를 누르면 언제든 바로 반응한다
+    const askNow = async () => {
+      done.disabled = true; say(T.wait);
+      const h = pend(), slow = new Promise((ok) => setTimeout(ok, 500));   // 같은 글이 다시 나와도 눌린 것이 보이게
+      try {
+        const ok = h && await once(h); await slow;
+        if (!ok) say(h ? T.gnot : T.late, 'bad');
+      } catch { say(T.net, 'bad'); } finally { done.disabled = false; }
+    };
     const b = document.createElement('button'); b.type = 'button'; b.className = 'wide main'; b.id = 'ggo'; b.textContent = T.ggo;
-    const done = document.createElement('button'); done.type = 'button'; done.className = 'wide'; done.style.marginTop = '8px'; done.textContent = T.gcheck; done.hidden = !pend(); done.onclick = () => check(true);
+    const done = document.createElement('button'); done.type = 'button'; done.className = 'wide'; done.style.marginTop = '8px'; done.textContent = T.gcheck; done.hidden = !pend(); done.onclick = askNow;
     b.onclick = async () => {
       const h = hexOf(crypto.getRandomValues(new Uint8Array(16)));
       ls('aw_pend', h + '|' + Date.now()); done.hidden = false; say(T.gwait);
