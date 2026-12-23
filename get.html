@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Get AutoWebtoon</title><link rel="icon" href="icon-128.png?v=26">
+<!-- 광고에서 온 손님을 기기에 맞는 스토어로 보낸다(12-23 레딧 광고). 방문 세기는 index-en.html과 같은 줄 -->
+<script>/* 방문자 세기(사장님만 봄): 브라우저마다 하루 한 번. 들어온 곳(리퍼러) 같이 보냄. 자동 브라우저(webdriver)·?me=1로 표시한 우리 브라우저는 me=1로 보내 서버가 그 주소를 우리 주소로 기억·안 셈 */try{var q=new URLSearchParams(location.search);if(q.get('me')==='1')localStorage.setItem('aw_me','1');var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var me=localStorage.getItem('aw_me')==='1';if(!navigator.webdriver&&(q.get('me')==='1'||localStorage.getItem('aw_v')!==d)){var f='';try{f=new URL(document.referrer).hostname;if(f===location.hostname)f=''}catch(e){}localStorage.setItem('aw_v',d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/visit?p=en&ref='+encodeURIComponent(q.get('ref')||'')+'&from='+encodeURIComponent(f)+(me?'&me=1':''))}}catch(e){}</script>
+<style>
+*{box-sizing:border-box;margin:0}body{min-height:100vh;background:#22b8f0;color:#06263a;font:700 20px/1.45 system-ui,'Segoe UI',Arial,sans-serif;padding:max(48px,9vh) 28px 40px;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;left:-10%;right:-10%;top:56%;height:70%;background:#06263a;transform:rotate(-5deg)}
+main{position:relative;max-width:440px;margin:auto}img{width:84px;border-radius:19px;border:3px solid #fff}h1{font-size:46px;letter-spacing:-1.5px;line-height:1.1;margin:22px 0 8px}
+p{margin-bottom:34px}a{display:block;background:#fff;color:#06263a;text-decoration:none;border-radius:14px;padding:17px 22px;margin-top:12px;border:2px solid #06263a}a:focus-visible{outline:4px solid #fff;outline-offset:3px}
+</style></head><body><main>
+<img src="icon-128.png?v=26" alt=""><h1>AutoWebtoon</h1><p>Stops on every panel.<br>Waits while you read.</p>
+<a id="android" href="https://play.google.com/store/apps/details?id=com.autowebtoon.app">Android: Google Play</a>
+<a id="ios" href="https://apps.apple.com/app/id6838214464">iPhone: App Store</a>
+<a id="chrome" href="https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp">PC: Chrome Web Store</a>
+</main><script>
+(function(){
+  var r=(new URLSearchParams(location.search).get('ref')||'site').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24),u=navigator.userAgent;
+  var utm='utm_source='+r+'&utm_medium=cpc&utm_campaign='+r,$=function(i){return document.getElementById(i)};
+  $('android').href+='&referrer='+encodeURIComponent(utm);$('chrome').href+='?'+utm;
+  var to=/Android/i.test(u)?'android':/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Chrome\//.test(u)?'chrome':'';
+  if(to)setTimeout(function(){location.replace($(to).href)},400);   // 방문 세기가 나갈 틈. 안 넘어가면 단추를 누르면 된다
+})();
+</script></body></html>
