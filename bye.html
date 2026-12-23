@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="lang.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>오토웹툰을 지웠어요</title>
@@ -31,7 +32,7 @@
 </head>
 <body>
 <main>
-  <a class="logo" href="./"><img src="icon-128.png?v=26" alt="">오토웹툰</a>
+  <a class="logo" href="./"><img src="icon-128.png?v=26" alt=""><span data-awen="AutoWebtoon">오토웹툰</span></a>
   <h1 data-ko="오토웹툰을 지웠어요" data-en="AutoWebtoon was removed">오토웹툰을 지웠어요</h1>
   <p class="lead" data-ko="써 주셔서 고마워요. 왜 지웠는지 하나만 골라 주시면 고치는 데 써요. 이름·이메일은 받지 않아요." data-en="Thanks for trying it. Pick one reason so we can fix it. We don't collect your name or email.">써 주셔서 고마워요. 왜 지웠는지 하나만 골라 주시면 고치는 데 써요. 이름·이메일은 받지 않아요.</p>
   <form id="f">
@@ -51,7 +52,7 @@
 (() => {
   const S = 'https://autowebtoon-key.lovesjy201.workers.dev/bye';
   const q = new URLSearchParams(location.search);
-  const en = q.get('l') === 'en' || (!q.get('l') && !/^ko/i.test(navigator.language || ''));
+  const en = q.get('l') === 'en' || (!q.get('l') && AW_EN);
   const info = { v: q.get('v') || '', b: q.get('b') === 'firefox' ? 'firefox' : 'chrome', n: Number(q.get('n')) || 0, k: q.get('k') === '1' ? 1 : 0 };
   if (en) {
     document.documentElement.lang = 'en';
@@ -79,6 +80,6 @@
   });
 })();
 </script>
-<p style="font-size:11px;color:#888;text-align:center;margin:16px 8px">상호 리듬히어로 · 대표 신진용 · 사업자등록번호 780-66-00795 · 통신판매업 신고 제2026-서울서대문-1196호 · 주소 서울특별시 서대문구 거북골로18길 60-5 (북가좌동) 지하1층 B03호 · 전화 0507-1439-7995</p>
+<p style="font-size:11px;color:#888;text-align:center;margin:16px 8px" data-awen="Seller: Rhythm Hero · Representative: Shin Jin-yong · Business registration no. 780-66-00795 · Phone +82 507-1439-7995 · Republic of Korea">상호 리듬히어로 · 대표 신진용 · 사업자등록번호 780-66-00795 · 통신판매업 신고 제2026-서울서대문-1196호 · 주소 서울특별시 서대문구 거북골로18길 60-5 (북가좌동) 지하1층 B03호 · 전화 0507-1439-7995</p>
 </body>
 </html>

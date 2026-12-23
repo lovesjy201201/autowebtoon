@@ -31,6 +31,7 @@
   if (ext) go(); else document.addEventListener('DOMContentLoaded', go);   // 확장이 조금 늦게 붙는 브라우저도 있어 한 번 더 본다
 })();
 </script>
+<script src="lang.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오토웹툰 로그인</title>
 <meta name="description" content="오토웹툰 로그인과 회원가입">
@@ -77,7 +78,7 @@
 </head>
 <body>
 <main>
-  <a class="logo" href="./"><img src="icon-128.png?v=26" alt="">오토웹툰</a>
+  <a class="logo" href="./"><img src="icon-128.png?v=26" alt=""><span data-awen="AutoWebtoon">오토웹툰</span></a>
   <h1 id="h">로그인</h1>
   <p class="lead" id="lead"></p>
   <div id="gbtn"></div>
@@ -105,7 +106,7 @@
   const KEY_SERVER = 'https://autowebtoon-key.lovesjy201.workers.dev';
   const QS = new URLSearchParams(location.search);
   const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch { return null; } };
-  const EN = QS.get('lang') === 'en';
+  const EN = AW_EN;
   const T = EN ? {
     h: 'Log in', lead: '',
     fine: 'We use your email and name only to manage your account and answer you, and delete them when you delete your account. Details are in the ',
@@ -132,7 +133,7 @@
   if (EN) {
     document.documentElement.lang = 'en'; document.title = 'AutoWebtoon – Log in';
     $('h').textContent = T.h; $('lead').textContent = T.lead; $('mid').placeholder = 'name@gmail.com';
-    $('fine').innerHTML = ''; $('fine').append(T.fine); const a = document.createElement('a'); a.href = 'privacy.html'; a.textContent = T.pp; $('fine').append(a, '.');
+    $('fine').innerHTML = ''; $('fine').append(T.fine); const a = document.createElement('a'); a.href = 'privacy.html#en'; a.textContent = T.pp; $('fine').append(a, '.');
   }
   // 확장(login-bridge.js)은 페이지가 뜨기 전에 data-aw-ext 를 붙인다.
   // 없으면 "구글 계정으로 설치하기": 로그인 → 바로 홈페이지 설치 칸으로. 설치 뒤 확장에서 이 페이지를 다시 열면 같은 계정으로 저절로 로그인돼 무료 표가 넘어간다.
@@ -217,7 +218,7 @@
     if (QS.get('from') === 'board') { $('gbtn').style.display = 'none'; $('member').hidden = true; say(T.boardok, 'ok'); return; }
     if (FORAPP) { $('gbtn').style.display = 'none'; $('lead').textContent = ''; say(T.appok, 'ok'); return; }
     if (!hasExt()) { $('gbtn').style.display = 'none'; $('member').hidden = true; $('lead').hidden = true; say(r.joined ? T.toInstJ : T.toInst, 'ok'); setTimeout(() => { location.href = (EN ? './index-en.html' : './') + '#install'; }, 1200); return; }
-    if (HAND) { ss('aw_hand', null); location.replace('https://lovesjy201201.github.io/autowebtoon/login.html' + (EN ? '?lang=en' : '') + '#' + new URLSearchParams({ t: r.token, left: r.left, gift: r.gift ? 1 : 0, h: HAND })); return; }
+    if (HAND) { ss('aw_hand', null); location.replace('https://lovesjy201201.github.io/autowebtoon/login.html' + (EN ? '?lang=en' : '?lang=ko') + '#' + new URLSearchParams({ t: r.token, left: r.left, gift: r.gift ? 1 : 0, h: HAND })); return; }
     await give(r);
   }
   // 무료 표를 확장에 넘긴다
@@ -277,7 +278,7 @@
     b.onclick = async () => {
       const h = hexOf(crypto.getRandomValues(new Uint8Array(16)));
       ls('aw_pend', h + '|' + Date.now()); done.hidden = false; say(T.gwait);
-      location.href = 'intent://autowebtoon.com/login.html?app=' + (await sha(h)) + (EN ? '&lang=en' : '') + '#Intent;scheme=https;package=com.android.chrome;end';
+      location.href = 'intent://autowebtoon.com/login.html?app=' + (await sha(h)) + (EN ? '&lang=en' : '&lang=ko') + '#Intent;scheme=https;package=com.android.chrome;end';
     };
     $('gbtn').append(b, done);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
@@ -381,25 +382,25 @@
   function hop(r, joined) {
     let q = ''; try { q = JSON.parse(ls('aw_wait')).q; } catch {}
     ls('aw_wait', null); ls('aw_once', JSON.stringify({ r: { ok: true, token: r.token, left: r.left, gift: r.gift, joined }, at: Date.now() }));
-    const p = new URLSearchParams(q || (EN ? '?lang=en' : '')); p.delete('hand'); p.delete('ext'); if (p.get('from') === 'leave') p.delete('from');
+    const p = new URLSearchParams(q || (EN ? '?lang=en' : '?lang=ko')); p.delete('hand'); p.delete('ext'); if (p.get('from') === 'leave') p.delete('from');
     location.replace('login.html' + (String(p) ? '?' + p : ''));
   }
   async function linked(k) {
-    history.replaceState(null, '', location.pathname + (EN ? '?ok=1&lang=en' : '?ok=1'));   // 열쇠를 주소에서 지운다
+    history.replaceState(null, '', location.pathname + (EN ? '?ok=1&lang=en' : '?ok=1&lang=ko'));   // 열쇠를 주소에서 지운다
     $('gbtn').style.display = 'none'; $('lead').textContent = ''; say(T.wait);
     let me = {}, r; try { me = JSON.parse(ls('aw_wait')) || {}; } catch {}
     try { r = await (await fetch(KEY_SERVER + '/free/ok', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k, w: me.w, id: me.id, ...(NOSAVE ? { ios: true } : {}) }) })).json(); } catch { say(T.net, 'bad'); return; }
     if (r.ok && r.kind === 'reset') { member({ k, id: r.id }); return; }
     if (r.ok && r.token) { ls('aw_joined', '1'); hop(r, true); return; }
     $('h').textContent = r.ok ? T.hok : T.hlate; $('lead').textContent = r.ok ? T.okBack : WHY[r.reason] || T.fail; say('');
-    $('other').textContent = T.okHere; $('other').hidden = false; $('other').onclick = () => { location.href = 'login.html' + (EN ? '?lang=en' : ''); };
+    $('other').textContent = T.okHere; $('other').hidden = false; $('other').onclick = () => { location.href = 'login.html' + (EN ? '?lang=en' : '?lang=ko'); };
   }
 
   (async () => {
     if (window.awMoving) return;   // 다른 주소로 넘어가는 중
     if (!NEWHOST && /^#t=/.test(location.hash)) {
       const g = new URLSearchParams(location.hash.slice(1)), want = ss('aw_hand'); ss('aw_hand', null);
-      history.replaceState(null, '', location.pathname + (EN ? '?lang=en' : ''));
+      history.replaceState(null, '', location.pathname + (EN ? '?lang=en' : '?lang=ko'));
       if (want && g.get('h') === want && /^[0-9a-f]{32}$/.test(g.get('t') || '')) { await give({ token: g.get('t'), left: Number(g.get('left')), gift: g.get('gift') === '1' }); return; }
       say(T.fail, 'bad');
     }
@@ -426,6 +427,6 @@
     document.head.appendChild(s);
   })();
 </script>
-<p style="font-size:11px;color:#888;text-align:center;margin:16px 8px">상호 리듬히어로 · 대표 신진용 · 사업자등록번호 780-66-00795 · 통신판매업 신고 제2026-서울서대문-1196호 · 주소 서울특별시 서대문구 거북골로18길 60-5 (북가좌동) 지하1층 B03호 · 전화 0507-1439-7995</p>
+<p style="font-size:11px;color:#888;text-align:center;margin:16px 8px" data-awen="Seller: Rhythm Hero · Representative: Shin Jin-yong · Business registration no. 780-66-00795 · Phone +82 507-1439-7995 · Republic of Korea">상호 리듬히어로 · 대표 신진용 · 사업자등록번호 780-66-00795 · 통신판매업 신고 제2026-서울서대문-1196호 · 주소 서울특별시 서대문구 거북골로18길 60-5 (북가좌동) 지하1층 B03호 · 전화 0507-1439-7995</p>
 </body>
 </html>
