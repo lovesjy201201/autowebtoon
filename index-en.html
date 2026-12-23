@@ -355,7 +355,7 @@
       </div>
       <div class="shot">
         <div class="phone"><div class="screen">
-          <video class="pvid" src="phone_demo1_en.mp4" poster="phone_demo1_en.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Tap anywhere in Firefox on Android and a real WEBTOON episode (Lookism) starts, stopping on each panel"></video>
+          <video class="pvid" src="phone_demo1_en.mp4" poster="phone_demo1_en.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Tap anywhere in the AutoWebtoon app on Android and a real WEBTOON episode (Lookism) starts, stopping on each panel"></video>
         </div></div>
       </div>
     </div>
@@ -522,7 +522,7 @@
   const isAndroid = /Android/i.test(ua);
   const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   // How-to video (2026-12-01): Android → Android install video, iPhone → iPhone install video, PC → the install post (photos + videos)
-  document.querySelectorAll('a[data-howto]').forEach(a => { a.href = isAndroid ? 'https://www.youtube.com/shorts/DfNNZ8Es8ak' : isIOS ? 'https://www.youtube.com/shorts/nghIPZJJfeY' : a.href; });
+  document.querySelectorAll('a[data-howto]').forEach(a => { a.href = isAndroid ? 'https://www.youtube.com/shorts/VkNJp_ndHkw' : isIOS ? 'https://www.youtube.com/shorts/nghIPZJJfeY' : a.href; });
   const $ = (id) => document.getElementById(id);
   // keep the current section (#install etc.) when switching language
   document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => { a.href = a.getAttribute('href').split('#')[0] + location.hash; }));
