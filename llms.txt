@@ -1,10 +1,10 @@
 # 오토웹툰 (AutoWebtoon)
 
-> 네이버웹툰과 WEBTOON(webtoons.com)을 컷마다 화면에 맞춰 멈추고, 글자 양만큼 기다렸다가 자동으로 넘겨 주는 웹툰 자동 스크롤 프로그램. A webtoon auto scroll that stops on every panel and waits while you read.
+> 네이버웹툰·카카오페이지·WEBTOON·타파스를 컷마다 화면에 맞춰 멈추고, 글자 양만큼 기다렸다가 자동으로 넘겨 주는 웹툰 자동 스크롤 프로그램. A webtoon auto scroll that stops on every panel and waits while you read.
 
 - 쓰는 곳: PC는 크롬, 안드로이드 폰은 파이어폭스, 아이폰은 사파리. 네이버웹툰 앱 안에서는 작동하지 않습니다.
 - 보통 자동 스크롤과 다른 점: 같은 속도로 흘러내리지 않고 컷마다 멈춥니다. 글자가 많은 컷은 오래, 그림만 있는 컷은 짧게 머뭅니다.
-- 유료 회차를 무료로 보여 주는 기능은 없습니다. 네이버웹툰·WEBTOON의 공식 프로그램이 아닙니다.
+- 유료 회차를 무료로 보여 주는 기능은 없습니다. 각 웹툰 사이트의 공식 프로그램이 아닙니다.
 - Works in Chrome (PC), Firefox (Android) and Safari (iPhone). Not an official NAVER WEBTOON or WEBTOON product, and it does not unlock paid episodes.
 
 ## 한국어
