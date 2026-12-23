@@ -291,7 +291,7 @@
   @media (prefers-reduced-motion: reduce) { .strip { transition:none; } html { scroll-behavior:auto; } }
   .price .plans { grid-template-columns:minmax(0,420px) !important; justify-content:center; }   /* 이용권 하나(사장님 12-01) */
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "오토웹툰", "alternateName": "AutoWebtoon", "description": "네이버웹툰·카카오페이지·WEBTOON·타파스를 컷마다 화면에 맞춰 멈추고, 글자 양만큼 기다렸다가 자동으로 넘겨 주는 웹툰 자동 스크롤 프로그램.", "url": "https://autowebtoon.com/", "inLanguage": "ko", "applicationCategory": "BrowserApplication", "operatingSystem": "Windows, macOS, Android, iOS", "browserRequirements": "Chrome (PC), Firefox (Android), Safari (iPhone)", "installUrl": ["https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp", "https://addons.mozilla.org/android/addon/autowebtoon/", "https://apps.apple.com/app/id6838214464"], "publisher": {"@type": "Organization", "name": "리듬히어로", "url": "https://autowebtoon.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "오토웹툰", "alternateName": "AutoWebtoon", "description": "네이버웹툰·카카오페이지·WEBTOON·타파스를 컷마다 화면에 맞춰 멈추고, 글자 양만큼 기다렸다가 자동으로 넘겨 주는 웹툰 자동 스크롤 프로그램.", "url": "https://autowebtoon.com/", "inLanguage": "ko", "applicationCategory": "BrowserApplication", "operatingSystem": "Windows, macOS, Android, iOS", "browserRequirements": "Chrome (PC), Android app, Safari (iPhone)", "installUrl": ["https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp", "https://play.google.com/store/apps/details?id=com.autowebtoon.app", "https://apps.apple.com/app/id6838214464"], "publisher": {"@type": "Organization", "name": "리듬히어로", "url": "https://autowebtoon.com/"}}</script>
 </head>
 <body>
 
@@ -316,8 +316,7 @@
         <a class="cta" id="ctaStart" href="#install">설치 후 시작하기 →</a>
         <a class="cta2" href="https://blog.naver.com/lovesj201/224492113995" data-howto target="_blank" rel="noopener">▶ 사용법 영상</a>
       </div>
-      <p id="fxLine" hidden style="margin:12px 0 0;font-weight:700">안드로이드 폰에서는 파이어폭스에서 작동해요.</p>
-      <p class="where">PC 크롬 · 안드로이드 파이어폭스 · 아이폰 사파리에서 써요 · <a href="#install">설치 방법</a></p>
+      <p class="where">PC 크롬 · 안드로이드 앱 · 아이폰 사파리에서 써요 · <a href="#install">설치 방법</a></p>
     </div>
   </section>
 
@@ -408,7 +407,7 @@
     <p>5회차까지 무료로 써 보세요</p>
     <div class="stores">
       <a class="store store-cws" href="#install"><span><small>PC · 크롬 웹 스토어</small><b>Chrome에 추가</b></span></a>
-      <a class="store dark store-amo" href="#install"><span><small>안드로이드 폰 · 파이어폭스</small><b>Firefox에 추가</b></span></a>
+      <a class="store dark store-play" href="https://play.google.com/store/apps/details?id=com.autowebtoon.app"><span><small>안드로이드 폰 · 플레이 스토어</small><b>Google Play에서 받기</b></span></a>
       <a class="store dark store-ios" href="https://apps.apple.com/app/id6838214464"><span><small>아이폰 · 앱스토어</small><b>App Store에서 받기</b></span></a>
     </div>
   </section>
@@ -429,8 +428,8 @@
         </div>
         <div class="plat">
           <div class="tag">안드로이드 폰</div>
-          <h3>파이어폭스</h3>
-          <p>폰 카메라로 QR을 찍어 이 페이지를 열면 순서대로 안내해요.</p>
+          <h3>오토웹툰 앱</h3>
+          <p>플레이 스토어에서 '오토웹툰'을 받아요. 폰 카메라로 QR을 찍어 이 페이지를 열면 받기 단추가 있어요.</p>
           <div class="qrbox"><div id="qr"></div><span>폰 카메라로<br>찍어 보세요</span></div>
         </div>
         <div class="plat">
@@ -442,21 +441,14 @@
       </div>
 
       <div class="mflow" id="android" hidden>
-        <div class="mstep" id="s1">
-          <div class="head"><span class="num">1</span><span id="s1title">파이어폭스로 열기</span></div>
-          <p id="s1text">폰에서는 파이어폭스 브라우저에서 돌아가요. 버튼을 누르면 파이어폭스가 열리고, 없으면 플레이 스토어로 가요.</p>
-          <a class="btn" id="openFx" href="#">파이어폭스로 열기</a>
-          <button class="btn ghost" id="copy" type="button" style="margin-top:8px">주소 복사</button>
+        <div class="mstep">
+          <div class="head"><span class="num">1</span><span>플레이 스토어에서 받기</span></div>
+          <p>플레이 스토어에서 '오토웹툰'을 받아요.</p>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.autowebtoon.app">Google Play에서 받기</a>
         </div>
-        <div class="mstep off" id="s2">
-          <div class="head"><span class="num">2</span><span>오토웹툰 추가</span></div>
-          <p>버튼을 누른 뒤 "Firefox에 추가", "추가"를 차례로 누르세요.</p>
-          <a class="btn" id="addFx" href="#">오토웹툰 추가하기</a>
-        </div>
-        <div class="mstep off" id="s3">
-          <div class="head"><span class="num">3</span><span>웹툰 보기</span></div>
-          <p>파이어폭스에서 회차를 열고 만화를 한 번 누르면 시작해요. 다시 누르면 멈춰요.</p>
-          <div class="row" style="flex-wrap:wrap"><a class="btn ghost" style="flex:1 1 130px" href="https://m.comic.naver.com/">네이버웹툰</a><a class="btn ghost" style="flex:1 1 130px" href="https://page.kakao.com/">카카오페이지</a><a class="btn ghost" style="flex:1 1 130px" href="https://www.webtoons.com/en/">WEBTOON(영어)</a></div>
+        <div class="mstep">
+          <div class="head"><span class="num">2</span><span>웹툰 보기</span></div>
+          <p>오토웹툰 앱에서 회차를 열고 만화를 한 번 누르면 시작해요. 다시 누르면 멈춰요.</p>
         </div>
       </div>
 
@@ -485,7 +477,7 @@
       <details><summary>어느 사이트에서 되나요?</summary><p>네이버웹툰, 카카오페이지와 영어 사이트 WEBTOON(webtoons.com), 타파스에서 돼요. 카카오페이지와 타파스는 처음 한 번 허용을 눌러 주세요. 두 곳은 다음 화가 무료일 때만 저절로 넘어가요. 오토웹툰은 각 회사의 공식 프로그램이 아니며, 유료 회차를 무료로 보여 주는 기능은 없어요.</p></details>
       <details><summary>브레이브·웨일 같은 다른 브라우저에서도 되나요?</summary><p>PC에서는 크롬에서 써 주세요. 브레이브에서는 전체 화면이 안 켜지고 컷이 안 맞아요. 그 밖의 브라우저는 아직 확인하지 못했어요.</p></details>
       <details><summary>멈추거나 속도를 바꾸려면요?</summary><p>만화를 한 번 누르면 멈추고 조절 막대가 나와요. 그림 시간과 글자 시간을 바꾼 뒤 다시 누르면 이어서 가요. PC에서는 스페이스바도 돼요.</p></details>
-      <details><summary>네이버웹툰 앱에서도 되나요?</summary><p>앱에서는 안 돼요. 앱은 다른 프로그램이 화면을 읽지 못하게 막아 두었어요. 안드로이드 폰은 파이어폭스로, 아이폰은 사파리로 웹툰 사이트를 열어 주세요.</p></details>
+      <details><summary>네이버웹툰 앱에서도 되나요?</summary><p>앱에서는 안 돼요. 앱은 다른 프로그램이 화면을 읽지 못하게 막아 두었어요. 안드로이드 폰은 오토웹툰 앱에서, 아이폰은 사파리에서 웹툰을 열어 주세요.</p></details>
       <details><summary>내 정보나 읽은 작품을 모으나요?</summary><p>모으지 않아요. 그림과 글 내용은 어디에도 보내지 않아요. 멈출 자리를 정할 때 컷 위치와 글자 수 같은 숫자만 쓰고, 저장하지 않아요. 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>에 있어요.</p></details>
       <details><summary>아이폰에서도 되나요?</summary><p>돼요. 앱스토어에서 <a href="https://apps.apple.com/app/id6838214464">오토웹툰</a>을 받고, 사파리 주소창 왼쪽 ≡ → 확장 프로그램 관리에서 오토웹툰을 켠 뒤 사파리에서 웹툰을 보면 돼요.</p></details>
       <details><summary>키를 잃어버렸을 때는 어떻게 하나요?</summary><p><a href="buy.html#again">키 다시 받기</a>에 주문번호를 넣으면 바로 다시 나와요. 주문번호도 모르면 <a href="privacy.html#contact">메일</a>로 알려 주세요.</p></details>
@@ -534,7 +526,7 @@
 </footer>
 
 <!-- 설치 단계 창(사장님 2026-11-27 "설치 후 시작하기를 단계별로 창이 뜨면서 바로"): '설치 후 시작하기'를 누르면 기기별로 한 창에 할 일 하나.
-     안드로이드(a): 1 파이어폭스 받기 → 2 오토웹툰 설치 → 3 설치됐어요 · 아이폰(i): 1 앱 받기 → 2 사파리에서 켜기 → 3 웹툰 보기 · PC(p): 1 크롬에 추가 → 2 설치됐어요 -->
+     안드로이드: 단계 창 없이 바로 플레이 스토어(2026-12-23) · 아이폰(i): 1 앱 받기 → 2 사파리에서 켜기 → 3 웹툰 보기 · PC(p): 1 크롬에 추가 → 2 설치됐어요 -->
 <style>
   .aflow{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
   .aflow[hidden]{display:none}
@@ -552,22 +544,6 @@
 <div class="aflow" id="aflow" hidden>
   <div class="acard">
     <div class="adots"></div>
-    <section data-f="a" data-s="1"><h3>1. 파이어폭스 받기</h3><p>오토웹툰은 폰에서 파이어폭스 브라우저로 작동해요.</p>
-      <ol><li>[파이어폭스 받기] &gt; [설치] &gt; [뒤로 가기] 2번</li></ol>
-      <a class="abtn" id="aFxGet" href="#">파이어폭스 받기</a><button type="button" class="alink" data-to="2">파이어폭스가 이미 있어요</button></section>
-    <section data-f="a" data-s="2"><h3>2. 파이어폭스로 열기</h3><p>이제 이 페이지를 파이어폭스에서 열어요.</p>
-      <ol><li>[파이어폭스로 열기] &gt; [계속] &gt; [취소] &gt; [나중에]</li></ol>
-      <p class="awarn" id="aWrong" hidden>크롬에서 다시 열렸어요. 고르는 창에서 <b>[Firefox]</b>를 눌러야 해요.</p>
-      <a class="abtn" id="aOpenFx" href="#">파이어폭스로 열기</a></section>
-    <section data-f="a" data-s="3"><h3>3. 오토웹툰 설치</h3><p>파이어폭스에서 열렸어요. 이제 오토웹툰을 넣어요.</p>
-      <ol><li>[Firefox에 추가] &gt; [추가]</li></ol>
-      <a class="abtn" id="aInstall" href="#">오토웹툰 설치</a></section>
-    <section data-f="k" data-s="1"><h3>1. 크롬으로 열기</h3><p>카카오톡 안에서는 오토웹툰을 설치할 수 없어요. 크롬으로 옮겨 가요.</p>
-      <ol><li>[크롬으로 열기]</li><li>안 열리면 오른쪽 위 ⋮ &gt; [다른 브라우저로 열기]</li></ol>
-      <a class="abtn" id="kOpen" href="#">크롬으로 열기</a></section>
-    <section data-f="n" data-s="1"><h3>1. 다른 브라우저로 열기</h3><p>이 앱 안에서는 오토웹툰을 설치할 수 없어요. 크롬으로 옮겨 가요.</p>
-      <ol><li>⋮ 메뉴 &gt; [다른 브라우저로 열기] 또는 [Chrome으로 열기]</li><li>메뉴가 없으면 [주소 복사] &gt; 크롬 주소창에 붙여 넣기</li></ol>
-      <button type="button" class="abtn" id="nCopy">주소 복사</button></section>
     <section data-f="i" data-s="1"><h3>1. 오토웹툰 앱 받기</h3><p>아이폰은 앱을 받아 사파리에서 켜요.</p>
       <ol><li>[App Store에서 받기] &gt; [받기] &gt; 사파리로 돌아오기</li></ol>
       <a class="abtn" id="iGet" href="https://apps.apple.com/app/id6838214464">App Store에서 받기</a><button type="button" class="alink" data-to="2">앱을 이미 받았어요</button></section>
@@ -584,64 +560,34 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
   // ---- 출시하면 채울 주소 (비어 있으면 아래 설치 칸으로 이동) ----
-  const AMO_URL = 'https://addons.mozilla.org/ko/android/addon/autowebtoon/';
+  const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.autowebtoon.app';
   const CWS_URL = 'https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp';   // 예: https://chromewebstore.google.com/detail/<id>
-  const FX_PACKAGE = 'org.mozilla.firefox';
-  const FX_PLAY = 'https://play.google.com/store/apps/details?id=' + FX_PACKAGE;
 
   const ua = navigator.userAgent;
   const isAndroid = /Android/i.test(ua);
   const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   // 사용법 영상(사장님 2026-12-01): 안드로이드 폰 → 안드로이드 설치 영상, 아이폰 → 아이폰 설치 영상, PC → 사진·영상이 다 있는 블로그 글
   document.querySelectorAll('a[data-howto]').forEach(a => { a.href = isAndroid ? 'https://www.youtube.com/shorts/6EMbk67HL3g' : isIOS ? 'https://www.youtube.com/shorts/q9s85uQZDks' : a.href; });
-  const isFirefox = /Firefox\//.test(ua) && !/Seamonkey/i.test(ua);
-  const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua);
   const $ = (id) => document.getElementById(id);
   // 언어를 바꿔도 보던 자리(#install 등)를 그대로
   document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => { a.href = a.getAttribute('href').split('#')[0] + location.hash; }));
 
   // 스토어 버튼: 주소가 있으면 스토어로, 없으면 설치 칸으로
   if (CWS_URL) document.querySelectorAll('.store-cws').forEach(a => a.href = CWS_URL);
-  if (AMO_URL && isAndroid && isFirefox) document.querySelectorAll('.store-amo').forEach(a => a.href = AMO_URL);
   if (!CWS_URL) { const a = $('addCws'); a.removeAttribute('href'); a.classList.add('off'); a.querySelector('b').textContent = '준비 중'; }
-  // 폰판(AMO) 나오기 전: 폰 버튼은 "출시 예정", 폰용·폰+PC 구매는 잠금. AMO_URL만 넣으면 풀린다(buy.html의 PHONE_READY도 true로).
-  if (!AMO_URL) {
-    document.querySelectorAll('.store-amo').forEach(a => { a.removeAttribute('href'); a.classList.add('off'); a.querySelector('b').textContent = '출시 예정'; });
-    document.querySelectorAll('a.btn[href*="plan=m"], a.btn[href*="plan=a"]').forEach(a => { a.removeAttribute('href'); a.classList.add('off'); a.textContent = '출시 예정'; });
-  }
-
   if (isIOS) {
     $('ios').hidden = false;
   } else if (isAndroid) {
     $('android').hidden = false;
-    if (isFirefox) {
-      $('s1').classList.add('done');
-      $('s1title').textContent = '파이어폭스에서 열렸어요';
-      $('s1text').textContent = '이제 아래에서 오토웹툰을 추가하세요.';
-      $('openFx').hidden = true; $('copy').hidden = true;
-      $('s2').classList.remove('off'); $('s3').classList.remove('off');
-    } else {
-      const here = location.href.replace(/^https?:\/\//, '').replace(/#.*$/, '');
-      $('openFx').href = 'intent://' + here + '#Intent;scheme=https;package=' + FX_PACKAGE
-        + ';S.browser_fallback_url=' + encodeURIComponent(FX_PLAY) + ';end';
-      if (inApp) $('s1text').textContent = '카카오톡·네이버 앱 안에서는 버튼이 안 될 수 있어요. 오른쪽 위 메뉴에서 "다른 브라우저로 열기"를 누르거나, 주소를 복사해 파이어폭스에 붙여 넣으세요.';
-    }
-    if (AMO_URL) $('addFx').href = AMO_URL; else { $('addFx').removeAttribute('href'); $('addFx').classList.add('off'); $('addFx').textContent += ' (출시 예정)'; }
   } else {
     $('pc').hidden = false;
     try { new QRCode($('qr'), { text: location.href.replace(/#.*$/, ''), width: 96, height: 96, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {}
   }
-  // ---- 안드로이드 단계 창(aflow) ----
-  // 크롬: 1 파이어폭스 받기(플레이 스토어, 돌아오면 저절로 2) → 2 [파이어폭스로 열기] = 이 페이지를 파이어폭스로 ?go=fx 로 엶
-  //   (손님이 누른 순간 넘겨야 '작업 선택' 창이 안 뜬다. 파이어폭스가 없으면 플레이 스토어)
-  // 파이어폭스: ?go=fx 로 열리면 3 오토웹툰 설치(AMO로) → 설치하고 돌아오면 4 설치됐어요.
-  //   크롬과 파이어폭스는 저장소가 따로라 단계는 각 브라우저 localStorage에 적는다.
+  // ---- 설치 단계 창(aflow): 아이폰·PC만. 안드로이드는 바로 플레이 스토어 ----
   const aflow = $('aflow');
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
-  // 어느 기기 단계 창인지: 아이폰 i · 안드로이드 a · 안드로이드 카카오톡 안 k · 안드로이드 그 밖의 앱 안(네이버·인스타 등) n · PC p
-  // (사장님 2026-11-27) 앱 안 브라우저에서는 설치가 안 되므로 '크롬으로 옮겨 가기' 한 장만 띄우고, 크롬에서 ?start=1 로 열려 1단계부터 이어진다
-  const F = isIOS ? 'i' : isAndroid ? (inApp ? (/KAKAOTALK/i.test(ua) ? 'k' : 'n') : 'a') : 'p';
-  const LAST = F === 'a' ? 3 : F === 'i' ? 2 : 1;   // 단계 수(안드로이드 3, 아이폰 2, PC·앱 안 1). 설치가 끝나면 창 없이 바로 웹툰으로(사장님 2026-11-27)
+  const F = isIOS ? 'i' : 'p';   // 아이폰 i · PC p
+  const LAST = F === 'i' ? 2 : 1;   // 단계 수. 설치가 끝나면 창 없이 바로 웹툰으로(사장님 2026-11-27)
   const TOON = (isAndroid || isIOS) ? 'https://m.comic.naver.com/webtoon/weekday' : 'https://comic.naver.com/webtoon';   // 설치 끝나면 웹툰 목록으로
   const stepOf = (s) => (s.dataset.f || '').split(' ').includes(F) ? s.dataset.s : s.dataset.f2 === F ? s.dataset.s2 : s.dataset.f3 === F ? s.dataset.s3 : null;
   aflow.querySelector('.adots').innerHTML = '<i></i>'.repeat(LAST);
@@ -650,16 +596,10 @@
     if (n > LAST) n = LAST;
     // 규칙(사장님 2026-11-27): 단계마다 1·2·3을 먼저 읽게 — 처음엔 '1·2·3 숙지했어요' 확인 단추만, 누르면 바로 그 단계 일(스토어 열기 등)을 한다
     aflow.querySelectorAll('.aok').forEach(b => { b.hidden = false; b.nextElementSibling.hidden = true; });
-    aflow.hidden = false; if (F === 'a') ls('aw_astep', String(n));
+    aflow.hidden = false;
     aflow.querySelectorAll('section').forEach(s => { s.hidden = stepOf(s) !== String(n); });
     aflow.querySelectorAll('.adots i').forEach((d, i) => d.classList.toggle('on', i < n));
   }
-  const startUrl = location.origin + location.pathname + '?start=1';
-  $('kOpen').href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(startUrl);   // 카카오톡: 바깥 브라우저(크롬)로 열기
-  $('nCopy').addEventListener('click', async (e) => {
-    try { await navigator.clipboard.writeText(startUrl); e.target.textContent = '복사했어요. 크롬 주소창에 붙여 넣으세요'; }
-    catch { e.target.textContent = startUrl; }
-  });
   aflow.querySelectorAll('section:not([data-noack]) .abtn').forEach(a => {   // 아이폰 2단계 '다 켰어요'는 숙지 단추 없이 그대로 둔다(숙지를 누르면 켜기도 전에 웹툰으로 넘어갔다)
     const ok = document.createElement('button');
     const nLi = a.closest('section').querySelectorAll('ol li').length;
@@ -674,38 +614,6 @@
     history.replaceState(null, '', location.pathname);
     location.replace(TOON);
   }
-  if (isAndroid) {
-    const QS = new URLSearchParams(location.search);
-    const page = location.origin + location.pathname;
-    $('aFxGet').href = FX_PLAY;
-    let leftForFx = false;
-    $('aFxGet').addEventListener('click', () => { leftForFx = true; });
-    // 파이어폭스: 3(설치)에서 [오토웹툰 설치]를 누르면 'amo'로 적어 두고, 설치하고 돌아오면 마지막 장(설치됐어요)
-    // 'amo' 표시는 설치 화면(AMO)에서 뒤로 돌아온 때만 쓴다. 새로 연 페이지에 남아 있으면 지운다(안 지우면 다음에 홈페이지를 열자마자 웹툰 목록으로 튕겼다)
-    const cameBack = ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type === 'back_forward';
-    if (!cameBack && ls('aw_astep') === 'amo') ls('aw_astep', '3');
-    const backFromAmo = () => { if (isFirefox && ls('aw_astep') === 'amo') aShow('done'); };
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState !== 'visible') return;
-      if (leftForFx) { leftForFx = false; aShow(2); }
-      else backFromAmo();
-    });
-    window.addEventListener('pageshow', (e) => { if (e.persisted || cameBack) backFromAmo(); });
-    if (isFirefox) {
-      $('aInstall').href = AMO_URL;
-      $('aInstall').addEventListener('click', () => ls('aw_astep', 'amo'));
-      // 크롬 2단계에서 넘어왔으면(?go=fx, 옛 ?go=amo) 파이어폭스에서 3단계 창
-      if (QS.get('go') === 'fx' || QS.get('go') === 'amo') { history.replaceState(null, '', page); aShow(3); }
-      else if (cameBack) backFromAmo();
-      $('ctaStart').addEventListener('click', (e) => { e.preventDefault(); aShow(3); });
-    } else {
-      // 고르는 창에서 크롬을 골라 이 페이지가 크롬에서 ?go=fx 로 다시 열린 경우: 2단계를 다시 띄우고 '파이어폭스를 골라야 해요'
-      if (QS.get('go') === 'fx' || QS.get('go') === 'amo') { history.replaceState(null, '', page); $('aWrong').hidden = false; aShow(2); }
-      $('aOpenFx').href = 'intent://' + page.replace(/^https?:\/\//, '') + '?go=fx#Intent;scheme=https;package=' + FX_PACKAGE
-        + ';S.browser_fallback_url=' + encodeURIComponent(FX_PLAY) + ';end';
-    }
-  }
-
   // 아이폰: 앱스토어 다녀오면 저절로 2(사파리에서 켜기)
   if (isIOS) {
     let leftForApp = false;
@@ -714,31 +622,18 @@
   }
   if (CWS_URL) $('pAdd').href = CWS_URL;
 
-  // '설치 후 시작하기'(사장님 2026-11-27): 어느 기기든 누르면 단계 창이 뜬다(옛 이름 '10회차 무료로 시작하기'). 로그인 말고 바로 설치. 안드로이드 크롬 → 파이어폭스로 이 페이지 열기(없으면 플레이 스토어 파이어폭스),
-  // 안드로이드 파이어폭스 → 부가기능, 아이폰 → 앱스토어, PC → 크롬 웹 스토어. 로그인은 설치한 뒤 확장 안에서 한 번만.
+  // '설치 후 시작하기'(사장님 2026-11-27): 어느 기기든 누르면 단계 창이 뜬다(옛 이름 '10회차 무료로 시작하기'). 로그인 말고 바로 설치. 안드로이드 → 플레이 스토어(2026-12-23),
+  // 아이폰 → 앱스토어, PC → 크롬 웹 스토어. 로그인은 설치한 뒤 한 번만.
   const cta = $('ctaStart');
   if (cta) {
-    if (isIOS || !isAndroid) { cta.href = '#'; cta.addEventListener('click', (e) => { e.preventDefault(); aShow(1); }); }
-    else if (isAndroid && isFirefox && AMO_URL) {}   // 위에서 단계 창 3으로 연결함
-    else if (isAndroid && !inApp) {
-      // 안드로이드 크롬: 단추 아래 '오토웹툰은 파이어폭스에서 작동을 해요' 한 줄, 누르면 단계 창 1부터(아래 aflow).
-      $('fxLine').hidden = false;
-      cta.href = '#';
-      cta.addEventListener('click', (e) => { e.preventDefault(); aShow(1); });
-    }
-    else if (isAndroid) { cta.href = '#'; cta.addEventListener('click', (e) => { e.preventDefault(); aShow(1); }); }   // 앱 안: 크롬으로 옮겨 가기 한 장
+    if (isAndroid) cta.href = PLAY_URL;
+    else { cta.href = '#'; cta.addEventListener('click', (e) => { e.preventDefault(); aShow(1); }); }
   }
   // 앱 안에서 크롬으로 넘어왔으면(?start=1) 단계 창 1부터 바로
   if (new URLSearchParams(location.search).get('start') === '1') {
     history.replaceState(null, '', location.pathname);
-    if (!(isAndroid && isFirefox)) aShow(1);
+    if (!isAndroid) aShow(1);
   }
-  // 안드로이드 크롬에서 아래 '오토웹툰 추가하기'를 누르면 설치가 안 되는 크롬용 부가 기능 화면으로 갔다 → 단계 창 1부터
-  if (isAndroid && !isFirefox) $('addFx').addEventListener('click', (e) => { e.preventDefault(); aShow(1); });
-  $('copy').addEventListener('click', async (e) => {
-    try { await navigator.clipboard.writeText(location.href.replace(/#.*$/, '')); e.target.textContent = '복사했어요. 파이어폭스 주소창에 붙여 넣으세요'; }
-    catch { e.target.textContent = location.href.replace(/#.*$/, ''); }
-  });
 
   // ---- 폰 속 데모: 컷마다 가운데에 세우고 글자 수만큼 머문다 ----
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
