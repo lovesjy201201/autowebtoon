@@ -44,7 +44,7 @@
 <main>
   <a class="logo" href="index-en.html"><img src="icon-128.png?v=26" alt="">AutoWebtoon</a>
   <h1>Get a license</h1>
-  <p class="lead">Pay once, use it forever. No subscription. Your key appears right after payment.</p>
+  <p class="lead" id="lead">Pay once, use it forever. No subscription. Your key appears right after payment.</p>
 
   <div class="plans" role="group" aria-label="Choose a license">
     <button class="plan" data-plan="a" aria-pressed="true"><span>Phone + PC · one key</span><b>$1.49</b><span>1 phone (iPhone or Android, not both) + 1 PC</span></button>
@@ -75,6 +75,20 @@
   const BACK = q.get('back') || '';   // the webtoon episode the purchase started from (passed by the extension)
   // ad/influencer tag the visitor arrived with (?ref=, kept 30 days); the key server stores it with the order
   const REF = (() => { try { const r = q.get('ref'); if (r && /^[a-z0-9_-]{1,24}$/i.test(r)) return r.toLowerCase(); const o = JSON.parse(localStorage.getItem('aw_ref') || 'null'); return o && Date.now() - o.t < 30 * 864e5 ? o.r : ''; } catch (e) { return ''; } })();
+  // Signed-in buyers: the license is linked to the account, so the extension turns on by itself. The token comes from the extension after # (or this browser's saved sign-in).
+  // The key server looks the account up from the token itself; the token is never put in a payment company's address
+  let TOK = '', AUTO = false;
+  try {
+    const h = /^#t=([0-9a-f]{32})$/.exec(location.hash);
+    if (h) { history.replaceState(null, '', location.pathname + location.search); sessionStorage.setItem('aw_buytok', h[1]); }
+    TOK = sessionStorage.getItem('aw_buytok') || ''; AUTO = !!TOK;
+    if (!TOK && localStorage.getItem('aw_autooff') !== '1') TOK = localStorage.getItem('aw_auto') || '';
+  } catch (e) {}
+  if (TOK) fetch(KEY_SERVER + '/free/use', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: TOK }) }).then((r) => r.json()).then((r) => {
+    if (r.reason === 'token') { TOK = ''; return; }
+    if (r.lic) $('lead').textContent = 'This account already has a license, so there is no need to buy again.' + (AUTO ? ' Sign in with the same account on the device you want to use.' : ' Enter your order ID below to see it again.');
+    else if (AUTO) $('lead').textContent = 'Pay once, use it forever. No subscription. Your license is saved to the account you signed in with and turns on by itself after payment.';
+  }).catch(() => {});
   const PHONE_READY = true;   // set true when the phone (AMO) version is out, together with AMO_URL in index-en.html
   const OPEN = ['a'];
   if (!PHONE_READY) document.querySelectorAll('.plan').forEach((b) => { if (!OPEN.includes(b.dataset.plan)) { b.disabled = true; b.style.opacity = '.45'; b.style.cursor = 'default'; b.lastElementChild.textContent = 'Coming soon'; } });
@@ -117,7 +131,7 @@
         style: { layout: 'vertical', shape: 'rect', label: 'pay' },
         createOrder: async () => {
           $('msg').textContent = '';
-          const o = await post('/paypal/create', { plan, ref: REF });   // server sets the price; the page only says which plan
+          const o = await post('/paypal/create', { plan, ref: REF, token: TOK || undefined, auto: AUTO });   // server sets the price; the page only says which plan
           if (!o.id) throw new Error('create');
           return o.id;
         },
