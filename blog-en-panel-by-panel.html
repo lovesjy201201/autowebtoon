@@ -7,9 +7,9 @@
 <script>/* remember an ad/influencer tag (?ref=) for 30 days so the purchase records it */try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[a-z0-9_-]{1,24}$/i.test(r))localStorage.setItem('aw_ref',JSON.stringify({r:r.toLowerCase(),t:Date.now()}))}catch(e){}</script>
 <script>/* 방문자 세기(사장님만 봄): 브라우저마다 하루 한 번. 들어온 곳(리퍼러) 같이 보냄. 자동 브라우저(webdriver)·?me=1로 표시한 우리 브라우저는 me=1로 보내 서버가 그 주소를 우리 주소로 기억·안 셈 */try{var q=new URLSearchParams(location.search);if(q.get('me')==='1')localStorage.setItem('aw_me','1');var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var me=localStorage.getItem('aw_me')==='1';if(!navigator.webdriver&&(q.get('me')==='1'||localStorage.getItem('aw_v')!==d)){var f='';try{f=new URL(document.referrer).hostname;if(f===location.hostname)f=''}catch(e){}localStorage.setItem('aw_v',d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/visit?p=en&ref='+encodeURIComponent(q.get('ref')||'')+'&from='+encodeURIComponent(f)+(me?'&me=1':''))}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I built a webtoon auto scroll that stops on every panel · AutoWebtoon Blog</title>
+<title>A webtoon auto scroll that stops on every panel · AutoWebtoon Blog</title>
 <meta name="description" content="Normal auto scroll cuts panels in half and rushes past dialogue. AutoWebtoon stops on each panel and waits longer when there is more to read.">
-<meta property="og:title" content="I built a webtoon auto scroll that stops on every panel · AutoWebtoon Blog">
+<meta property="og:title" content="A webtoon auto scroll that stops on every panel · AutoWebtoon Blog">
 <meta property="og:description" content="Normal auto scroll cuts panels in half and rushes past dialogue. AutoWebtoon stops on each panel and waits longer when there is more to read.">
 <meta property="og:image" content="https://autowebtoon.com/pc_real_en.webp">
 <meta property="og:type" content="article">
@@ -65,9 +65,9 @@
 <header><div class="in"><img src="icon-128.png?v=26" alt=""><a href="index-en.html">AutoWebtoon</a><nav><a href="blog-en.html">Blog</a><a href="index-en.html#install">Install</a></nav></div></header>
 <main>
   <p class="date">December 1, 2026 · AutoWebtoon Blog</p>
-  <h1>I got tired of scrolling webtoons, so I built a scroller that stops on every panel</h1>
-  <p class="lead">Putting down my fork to scroll every few seconds while eating. Holding my phone over my face in bed until my arm went numb. I figured I couldn't be the only one.</p>
-  <p>So I built a way to read webtoons without touching the screen. It's called AutoWebtoon.</p>
+  <h1>A webtoon auto scroll that stops on every panel</h1>
+  <p class="lead">Putting down your fork to scroll every few seconds while eating. Holding your phone over your face in bed until your arm goes numb. Reading webtoons shouldn't take that much work.</p>
+  <p>AutoWebtoon lets you read webtoons without touching the screen.</p>
 
   <img src="pc_real_en.webp" alt="AutoWebtoon stopped on a panel on webtoons.com">
 
@@ -124,10 +124,10 @@
   <h3>Does it send what I read anywhere?</h3>
   <p>No. Finding the panels and counting the words all happens on your own device. It doesn't save the art and it doesn't keep a list of what you read.</p>
   <h3>Is this made by WEBTOON?</h3>
-  <p>No. I'm one independent developer in Seoul. AutoWebtoon isn't affiliated with WEBTOON or any other webtoon site.</p>
+  <p>No. AutoWebtoon is an independent service based in Seoul. It isn't affiliated with WEBTOON or any other webtoon site.</p>
 
   <h2>One last thing</h2>
-  <p>If a panel stops in an odd spot on some series, post the series name on the <a href="board.html?lang=en">board</a> and I'll fix it.</p>
+  <p>If a panel stops in an odd spot on some series, post the series name on the <a href="board.html?lang=en">board</a> and we'll look into it.</p>
 
   <div class="cta">
     <p><b>Try it on the next episode you read.</b></p>
