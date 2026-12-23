@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Get AutoWebtoon</title><link rel="icon" href="icon-128.png?v=26">
 <!-- 광고에서 온 손님을 기기에 맞는 스토어로 보낸다(12-23 레딧 광고). 방문 세기는 index-en.html과 같은 줄 -->
-<script>/* 방문자 세기(사장님만 봄): 브라우저마다 하루 한 번. 들어온 곳(리퍼러) 같이 보냄. 자동 브라우저(webdriver)·?me=1로 표시한 우리 브라우저는 me=1로 보내 서버가 그 주소를 우리 주소로 기억·안 셈 */try{var q=new URLSearchParams(location.search);if(q.get('me')==='1')localStorage.setItem('aw_me','1');var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var me=localStorage.getItem('aw_me')==='1';if(!navigator.webdriver&&(q.get('me')==='1'||localStorage.getItem('aw_v')!==d)){var f='';try{f=new URL(document.referrer).hostname;if(f===location.hostname)f=''}catch(e){}localStorage.setItem('aw_v',d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/visit?p=en&ref='+encodeURIComponent(q.get('ref')||'')+'&from='+encodeURIComponent(f)+(me?'&me=1':''))}}catch(e){}</script>
+<script>/* 방문자 세기(사장님만 봄): 브라우저마다 하루 한 번. 들어온 곳(리퍼러) 같이 보냄. 자동 브라우저(webdriver)·?me=1로 표시한 우리 브라우저는 me=1로 보내 서버가 그 주소를 우리 주소로 기억·안 셈 */try{var q=new URLSearchParams(location.search),awFrom=q.get('_f');if(awFrom!==null){q.delete('_f');history.replaceState(history.state,'',location.pathname+(String(q)?'?'+q:'')+location.hash)}if(q.get('me')==='1')localStorage.setItem('aw_me','1');var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var me=localStorage.getItem('aw_me')==='1';if(!navigator.webdriver&&(q.get('me')==='1'||localStorage.getItem('aw_v')!==d)){var f='';try{f=awFrom||new URL(document.referrer).hostname;if(f===location.hostname||f==='lovesjy201201.github.io')f=''}catch(e){}localStorage.setItem('aw_v',d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/visit?p=en&ref='+encodeURIComponent(q.get('ref')||'')+'&from='+encodeURIComponent(f)+(me?'&me=1':''))}}catch(e){}</script>
 <style>
 *{box-sizing:border-box;margin:0}body{min-height:100vh;background:#22b8f0;color:#06263a;font:700 20px/1.45 system-ui,'Segoe UI',Arial,sans-serif;padding:max(48px,9vh) 28px 40px;position:relative;overflow-x:hidden}
 body:before{content:"";position:fixed;left:-10%;right:-10%;top:56%;height:70%;background:#06263a;transform:rotate(-5deg)}
@@ -20,6 +20,12 @@ p{margin-bottom:34px}a{display:block;background:#fff;color:#06263a;text-decorati
   var utm='utm_source='+r+'&utm_medium=cpc&utm_campaign='+r,$=function(i){return document.getElementById(i)};
   $('android').href+='&referrer='+encodeURIComponent(utm);$('chrome').href+='?'+utm;
   var to=/Android/i.test(u)?'android':/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Chrome\//.test(u)?'chrome':'';
-  if(to)setTimeout(function(){location.replace($(to).href)},400);   // 방문 세기가 나갈 틈. 안 넘어가면 단추를 누르면 된다
+  function tap(i){try{   // 스토어로 넘어간 수: 홈의 설치 단추 세기와 같은 규칙(브라우저마다 하루에 스토어 하나당 한 번)
+    var b={android:'play',ios:'ios',chrome:'cws'}[i],d=new Date(Date.now()+324e5).toISOString().slice(0,10),k='aw_t_'+b;
+    if(navigator.webdriver||localStorage.getItem('aw_me')==='1'||localStorage.getItem(k)===d)return;
+    localStorage.setItem(k,d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/tap?b='+b+'&ref='+encodeURIComponent(new URLSearchParams(location.search).get('ref')||''));
+  }catch(e){}}
+  ['android','ios','chrome'].forEach(function(i){$(i).addEventListener('click',function(){tap(i)})});
+  if(to)setTimeout(function(){tap(to);location.replace($(to).href)},400);   // 방문 세기가 나갈 틈. 안 넘어가면 단추를 누르면 된다
 })();
 </script></body></html>
