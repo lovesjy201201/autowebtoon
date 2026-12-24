@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>/* 옛 주소 → 새 주소. 옮기면 들어온 곳이 지워지므로 _f로 들고 간다(방문자 세기가 읽고 주소에서 지움) */if(location.hostname==='lovesjy201201.github.io')(function(){var s=location.search;var f='';try{f=new URL(document.referrer).hostname}catch(e){}if(f&&f!==location.hostname&&!/[?&]_f=/.test(s))s+=(s?'&':'?')+'_f='+encodeURIComponent(f);location.replace('https://autowebtoon.com'+location.pathname.replace(/^\/autowebtoon/,'')+s+location.hash)})()</script>
+<link rel="canonical" href="https://autowebtoon.com/webtoon-auto-scroll-tw.html">
+<script>/* remember an ad/influencer tag (?ref=) for 30 days so the purchase records it */try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[a-z0-9_-]{1,24}$/i.test(r))localStorage.setItem('aw_ref',JSON.stringify({r:r.toLowerCase(),t:Date.now()}))}catch(e){}</script>
+<script>/* 방문자 세기(사장님만 봄): 브라우저마다 하루 한 번. 들어온 곳(리퍼러) 같이 보냄. 자동 브라우저(webdriver)·?me=1로 표시한 우리 브라우저는 me=1로 보내 서버가 그 주소를 우리 주소로 기억·안 셈 */try{var q=new URLSearchParams(location.search),awFrom=q.get('_f');if(awFrom!==null){q.delete('_f');history.replaceState(history.state,'',location.pathname+(String(q)?'?'+q:'')+location.hash)}if(q.get('me')==='1')localStorage.setItem('aw_me','1');var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var me=localStorage.getItem('aw_me')==='1';if(!navigator.webdriver&&(q.get('me')==='1'||localStorage.getItem('aw_v')!==d)){var f='';try{f=awFrom||new URL(document.referrer).hostname;if(f===location.hostname||f==='lovesjy201201.github.io')f=''}catch(e){}localStorage.setItem('aw_v',d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/visit?p=en&ref='+encodeURIComponent(q.get('ref')||'')+'&from='+encodeURIComponent(f)+(me?'&me=1':''))}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEBTOON 自動滑、自動播放的方法：Android、iPhone、電腦</title>
+<meta name="description" content="不用一直滑手機看 WEBTOON 的方法：語音指令、滑鼠滾輪，以及每一格自動停下的自動捲動。">
+<meta property="og:title" content="WEBTOON 自動滑、自動播放的方法：Android、iPhone、電腦">
+<meta property="og:description" content="不用一直滑手機看 WEBTOON 的方法：語音指令、滑鼠滾輪，以及每一格自動停下的自動捲動。">
+<meta property="og:image" content="https://autowebtoon.com/pc_real_en.webp">
+<meta property="og:type" content="article">
+<link rel="icon" href="icon-128.png?v=26">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --bg:#fff; --soft:#f4f4f6; --line:#e8e8ec; --ink:#191f28; --sub:#4e5968; --muted:#8b95a1; --accent:#3B3FC4; --accent-ink:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101013; --soft:#1a1a1f; --line:#2a2a31; --ink:#f2f3f5; --sub:#b0b8c1; --muted:#8b95a1; --accent:#7f83f2; --accent-ink:#0f1020; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+    font:400 18px/1.75 "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
+  a { color:var(--accent); }
+  ol li { margin:0 0 8px; }
+  img { display:block; max-width:100%; height:auto; border-radius:14px; border:1px solid var(--line); margin:8px auto 32px; }
+  header { border-bottom:1px solid var(--line); }
+  header .in { max-width:760px; margin:0 auto; padding:14px 16px; display:flex; align-items:center; gap:10px; }
+  header img { width:30px; height:30px; margin:0; border:0; border-radius:8px; }
+  header a { color:var(--ink); text-decoration:none; font-weight:700; }
+  main { max-width:760px; margin:0 auto; padding:36px 16px 80px; }
+  h1 { font-size:34px; line-height:1.3; margin:0 0 18px; letter-spacing:-.02em; }
+  .lead { font-size:20px; color:var(--sub); margin:0 0 28px; }
+  h2 { font-size:26px; line-height:1.35; margin:64px 0 18px; letter-spacing:-.01em; }
+  h3 { font-size:21px; margin:40px 0 12px; }
+  p { margin:0 0 20px; }
+  ul { padding-left:22px; margin:0 0 24px; } li { margin:0 0 8px; }
+  ol { padding-left:24px; margin:0 0 20px; } ol li { margin:0 0 12px; }
+  .box { background:var(--soft); border-radius:16px; padding:22px 22px 6px; margin:0 0 24px; }
+  .go { margin-right:8px !important; } .go { display:inline-block; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:700;
+    padding:12px 20px; border-radius:12px; margin:4px 0 20px; }
+  .note { color:var(--sub); font-size:16px; }
+  .phone { max-width:330px; }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; }
+  footer .in { max-width:760px; margin:0 auto; padding:24px 16px 40px; }
+  @media (max-width:600px) { h1 { font-size:28px; } h2 { font-size:23px; } body { font-size:17px; } }
+  header .in { justify-content:flex-start; }
+  header nav { margin-left:auto; display:flex; gap:18px; font-size:15px; }
+  header nav a { font-weight:500; color:var(--sub); }
+  .date { color:var(--muted); font-size:15px; margin:0 0 8px; }
+  .card { display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin:0 0 24px; }
+  .card:hover { border-color:var(--accent); }
+  .card img { margin:0; border:0; border-radius:0; width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .card div { padding:18px 22px 6px; }
+  .card h2 { font-size:22px; margin:0 0 8px; }
+  .card p { color:var(--sub); font-size:16px; }
+  video { display:block; max-width:330px; width:100%; margin:8px auto 32px; border-radius:14px; border:1px solid var(--line); }
+  .cta { background:var(--soft); border-radius:18px; padding:24px; margin:48px 0 0; }
+  .yt { display:block; width:100%; max-width:330px; aspect-ratio:9/16; margin:8px auto 32px; border:0; border-radius:14px; }
+  .vs { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 32px; }
+  .vs figure { margin:0; background:var(--soft); border-radius:18px; padding:20px 16px 18px; text-align:center; }
+  .vs svg { display:block; width:100%; max-width:230px; height:auto; margin:0 auto 14px; }
+  .vs b { display:block; font-size:19px; line-height:1.4; } .vs span { display:block; color:var(--sub); font-size:16px; line-height:1.5; margin-top:4px; }
+  .s { fill:none; stroke:var(--ink); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; } .f { fill:var(--bg); } .c { fill:var(--line); } .a { fill:var(--accent); } .al { fill:none; stroke:var(--accent); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+  .roll { animation:roll 6s ease-in-out infinite; } @keyframes roll { 0%,28% { transform:translateY(0) } 36%,62% { transform:translateY(-74px) } 70%,94% { transform:translateY(-148px) } 100% { transform:translateY(0) } }
+  .press { animation:press 6s ease-in-out infinite; transform-origin:52px 136px; } @keyframes press { 0%,26%,40%,60%,74%,100% { transform:scale(1) } 31%,65% { transform:scale(.8) } }
+  .flow { animation:flow 7s linear infinite; } @keyframes flow { to { transform:translateY(-148px) } }
+  @media (prefers-reduced-motion:reduce) { .flow,.roll,.press { animation:none; } }
+  .cmp { width:100%; border-collapse:collapse; margin:0 0 28px; font-size:16.5px; line-height:1.55; table-layout:fixed; word-break:normal; }
+  .cmp th,.cmp td { padding:14px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .cmp thead th { border-bottom:2px solid var(--ink); } .cmp th:first-child { width:24%; color:var(--sub); font-weight:600; } .cmp .us { background:var(--soft); }
+  @media (max-width:600px) { .vs { gap:10px; } .vs figure { padding:16px 10px 14px; } .vs b { font-size:17px; } .vs span { font-size:15px; } .cmp { font-size:14px; } .cmp th,.cmp td { padding:12px 5px; } .cmp th:first-child { width:17%; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "WEBTOON App 有自動滑功能嗎？", "acceptedAnswer": {"@type": "Answer", "text": "我們在 2026 年 12 月 24 日查看 WEBTOON 英文說明頁面，沒有找到自動捲動的設定。WEBTOON 也曾在 2018 年 5 月公告，英文版 App 移除了點一下就捲動的功能。"}}, {"@type": "Question", "name": "AutoWebtoon 可以用在 WEBTOON 中文版嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。打開 webtoons.com/zh-hant 的一話。Android 用 AutoWebtoon App，iPhone 用 Safari，電腦用 Chrome。"}}, {"@type": "Question", "name": "AutoWebtoon 是 WEBTOON 官方推出的嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不是。AutoWebtoon 是位於首爾的獨立服務，與 WEBTOON 沒有關係。"}}]}</script>
+</head>
+<body>
+<header><div class="in"><img src="icon-128.png?v=26" alt=""><a href="index-tw.html">AutoWebtoon</a><nav><a href="blog-en.html">部落格</a><a href="index-tw.html#install">安裝</a></nav></div></header>
+<main>
+  <p class="date">2026 年 12 月 25 日 · AutoWebtoon 部落格</p>
+  <h1>WEBTOON 自動滑的方法</h1>
+  <p class="lead">看 WEBTOON 時手一直滑很累嗎？有幾種方法可以讓畫面自動往下。以下整理 Android、iPhone 和電腦的步驟。</p>
+
+  <div class="vs">
+    <figure><svg viewBox="0 0 230 200" role="img" aria-label="漫畫以同一個速度一直往下滑"><clipPath id="p1"><rect x="69" y="14" width="92" height="172" rx="12"/></clipPath><rect class="f" x="69" y="14" width="92" height="172" rx="12"/><g clip-path="url(#p1)"><g class="flow"><rect class="c" x="79" y="28" width="72" height="64" rx="5"/><rect class="c" x="79" y="102" width="72" height="64" rx="5"/><rect class="c" x="79" y="176" width="72" height="64" rx="5"/><rect class="c" x="79" y="250" width="72" height="64" rx="5"/><rect class="c" x="79" y="324" width="72" height="64" rx="5"/><ellipse class="f" cx="127" cy="46" rx="18" ry="10"/><ellipse class="f" cx="103" cy="122" rx="18" ry="10"/><ellipse class="f" cx="127" cy="194" rx="18" ry="10"/><ellipse class="f" cx="103" cy="270" rx="18" ry="10"/></g></g><rect class="s" x="69" y="14" width="92" height="172" rx="12"/></svg><b>一般自動捲動</b><span>速度固定，不會停</span></figure>
+    <figure><svg viewBox="0 0 230 200" role="img" aria-label="漫畫在每一格停下後再往下"><clipPath id="p2"><rect x="69" y="14" width="92" height="172" rx="12"/></clipPath><rect class="f" x="69" y="14" width="92" height="172" rx="12"/><g clip-path="url(#p2)"><g class="roll"><rect class="c" x="79" y="28" width="72" height="64" rx="5"/><rect class="c" x="79" y="102" width="72" height="64" rx="5"/><rect class="c" x="79" y="176" width="72" height="64" rx="5"/><rect class="c" x="79" y="250" width="72" height="64" rx="5"/><rect class="c" x="79" y="324" width="72" height="64" rx="5"/><ellipse class="f" cx="127" cy="46" rx="18" ry="10"/><ellipse class="f" cx="103" cy="122" rx="18" ry="10"/><ellipse class="f" cx="127" cy="194" rx="18" ry="10"/><ellipse class="f" cx="103" cy="270" rx="18" ry="10"/></g></g><rect class="s" x="69" y="14" width="92" height="172" rx="12"/></svg><b>一格一格</b><span>停下來讓你看完</span></figure>
+  </div>
+
+  <h2>WEBTOON App 有自動滑功能嗎？</h2>
+  <p>我們在 2026 年 12 月 24 日查看 WEBTOON 英文說明頁面，沒有找到自動捲動的設定。WEBTOON 也曾在 2018 年 5 月<a href="https://www.webtoons.com/en/notice/detail?noticeNo=739" target="_blank" rel="noopener">公告</a>，英文版 App 移除了點一下就捲動的功能。 所以下面的方法都是在 WEBTOON App 以外使用。</p>
+
+  <h2>快速比較</h2>
+  <table class="cmp">
+    <thead><tr><th scope="col"></th><th scope="col">語音指令</th><th scope="col">一般自動捲動</th><th scope="col" class="us">Auto<wbr>Webtoon</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">手</th><td>不用手，但每次都要說話</td><td>只有開始和停止時</td><td class="us">點一下開始，再點一下暫停</td></tr>
+      <tr><th scope="row">節奏</th><td>由你決定</td><td>同一個速度</td><td class="us">每一格都停，對話多就停久一點</td></tr>
+      <tr><th scope="row">設定</th><td>在設定中開啟</td><td>擴充功能、App，或 Windows 的滑鼠滾輪</td><td class="us">App 或擴充功能，登入一次</td></tr>
+      <tr><th scope="row">其他網站</th><td>可以</td><td>大多可以</td><td class="us">網漫網站</td></tr>
+    </tbody>
+  </table>
+  <p class="note">AutoWebtoon 是我們自己的服務，看這一欄時請一併考慮。</p>
+
+  <h2>用 AutoWebtoon 每一格自動停下</h2>
+  <p>AutoWebtoon 會把每一格放在螢幕中央，等你看完再移到下一格。字越多，停得越久。看完一話後會接著開啟下一話，這個功能也可以關閉。</p>
+  <img src="pc_real_en.webp" alt="AutoWebtoon 在 webtoons.com 停在一格畫面上" loading="lazy">
+
+  <h3>Android</h3>
+  <ol>
+    <li>安裝 <a href="https://play.google.com/store/apps/details?id=com.autowebtoon.app" target="_blank" rel="noopener">Google Play 上的 AutoWebtoon</a>。</li>
+    <li>用瀏覽器打開 webtoons.com/zh-hant 的一話，選擇 <b>分享</b> → <b>AutoWebtoon</b>。</li>
+    <li>點一下漫畫開始，再點一下暫停。</li>
+  </ol>
+  <h3>iPhone</h3>
+  <ol>
+    <li>安裝 <a href="https://apps.apple.com/app/id6838214464" target="_blank" rel="noopener">App Store 上的 AutoWebtoon</a>。</li>
+    <li>用 Safari 打開 webtoons.com/zh-hant 的一話，點網址列左邊的 <b>≡</b>。</li>
+    <li>點 <b>管理延伸功能</b>，開啟 <b>AutoWebtoon</b>，再點 <b>✓</b>。</li>
+  </ol>
+  <h3>電腦</h3>
+  <ol>
+    <li>加入 <a href="https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp" target="_blank" rel="noopener">Chrome 線上應用程式商店的 AutoWebtoon</a>。</li>
+    <li>打開 webtoons.com/zh-hant 的一話，點一下漫畫。</li>
+  </ol>
+
+  <h2>太快或太慢？</h2>
+  <p>點一下暫停，就會出現控制列。圖片和文字的停留時間可以分開調整。如果對話還沒看完，先把文字時間調長。</p>
+
+  <h2>用手機的語音指令</h2>
+  <ul>
+    <li><b>iPhone</b>：設定 → 輔助使用 → 語音控制，然後開啟。支援的指令和語言請看 <a href="https://support.apple.com/zh-tw/111778" target="_blank" rel="noopener">Apple 說明</a>。</li>
+    <li><b>Android</b>：使用 Google 的 Voice Access。請看 <a href="https://support.google.com/accessibility/android/answer/6151854?hl=zh-Hant" target="_blank" rel="noopener">Google 說明</a>。</li>
+  </ul>
+  <p>手不方便時短暫使用很適合。看完整一話的話，要說很多次。</p>
+
+  <h2>按下滑鼠滾輪（Windows 電腦）</h2>
+  <p>在 Chrome 打開一話，把滑鼠滾輪像按鈕一樣按下去，再把游標稍微往下移。畫面會一直往下捲，直到你再按一次。不用安裝任何東西，但不管是大圖還是長對話，速度都一樣。</p>
+
+  <h2>常見問題</h2>
+  <h3>AutoWebtoon 可以用在 WEBTOON 中文版嗎？</h3>
+  <p>可以。打開 webtoons.com/zh-hant 的一話。Android 用 AutoWebtoon App，iPhone 用 Safari，電腦用 Chrome。</p>
+  <h3>AutoWebtoon 是 WEBTOON 官方推出的嗎？</h3>
+  <p>不是。AutoWebtoon 是位於首爾的獨立服務，與 WEBTOON 沒有關係。</p>
+
+  <div class="cta">
+    <p><b>從你下一話要看的網漫開始試試。</b></p>
+    <a class="go" href="https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp" target="_blank" rel="noopener">Chrome</a>
+    <a class="go" href="https://play.google.com/store/apps/details?id=com.autowebtoon.app" target="_blank" rel="noopener">Google Play</a>
+    <a class="go" href="https://apps.apple.com/app/id6838214464" target="_blank" rel="noopener">App Store</a>
+  </div>
+</main>
+<footer><div class="in">AutoWebtoon · <a href="blog-en.html">部落格</a> · <a href="terms-en.html">條款（英文）</a> · <a href="privacy.html#en">隱私權（英文）</a> · <a href="board.html?lang=en">留言板（英文）</a></div></footer>
+<script>/* 설치 단추 누른 수 세기(사장님만 봄): 브라우저마다 하루에 단추 하나당 한 번. 자동 브라우저·?me=1 사장님 브라우저는 안 셈 */
+document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,b='';
+if(/chromewebstore\.google\.com/.test(h))b='cws';else if(/addons\.mozilla\.org/.test(h))b='amo';else if(/^intent:/.test(h))b='fxopen';else if(/play\.google\.com\/.*org\.mozilla\.firefox/.test(h))b='fxget';else if(/apps\.apple\.com/.test(h))b='ios';else if(/play\.google\.com\/.*com\.autowebtoon\.app/.test(h))b='play';
+/* 어느 홍보·어느 글에서 설치했는지 스토어 통계에 보이게 꼬리표를 붙인다(12-25). 앱스토어는 이런 꼬리표를 안 받아 그대로 */
+if((b==='play'||b==='cws')&&!/[?&](referrer|utm_source)=/.test(h)){var z='site';try{var w=JSON.parse(localStorage.getItem('aw_ref')||'null');if(w&&Date.now()-w.t<2592e6)z=w.r}catch(_){}
+var m='utm_source='+encodeURIComponent(z)+'&utm_medium=site&utm_campaign='+(location.pathname.replace(/^.*\//,'').replace(/\.html$/,'')||'index');a.href=h+(h.indexOf('?')<0?'?':'&')+(b==='play'?'referrer='+encodeURIComponent(m):m)}
+if(!b||navigator.webdriver||localStorage.getItem('aw_me')==='1')return;var d=new Date(Date.now()+324e5).toISOString().slice(0,10),k='aw_t_'+b;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);
+var r='';try{var x=JSON.parse(localStorage.getItem('aw_ref')||'null');if(x&&Date.now()-x.t<2592e6)r=x.r}catch(_){}
+navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/tap?b='+b+'&ref='+encodeURIComponent(r))}catch(_){}},true);</script>
+</body>
+</html>

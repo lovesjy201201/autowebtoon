@@ -24,6 +24,8 @@
 - [Why it stops on every panel](https://autowebtoon.com/blog-en-panel-by-panel.html): How it differs from a regular auto scroll, by the developer
 - [Does WEBTOON have auto scroll?](https://autowebtoon.com/webtoon-app-auto-scroll-en.html): Voice commands, mouse wheel click and panel-by-panel scrolling compared
 - [Cara auto scroll WEBTOON (Indonesian)](https://autowebtoon.com/cara-auto-scroll-webtoon.html): Voice commands, mouse wheel click and panel-by-panel scrolling, in Indonesian
+- [WEBTOON auto scroll guide (Traditional Chinese)](https://autowebtoon.com/webtoon-auto-scroll-tw.html): Voice commands, mouse wheel click and panel-by-panel scrolling
+- [WEBTOON auto scroll guide (Thai)](https://autowebtoon.com/webtoon-auto-scroll-th.html): Voice commands, mouse wheel click and panel-by-panel scrolling
 - [Blog](https://autowebtoon.com/blog-en.html): Notes on reading webtoons hands-free
 
 ## Install
