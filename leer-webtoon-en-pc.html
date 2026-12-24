@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>/* 옛 주소 → 새 주소. 옮기면 들어온 곳이 지워지므로 _f로 들고 간다(방문자 세기가 읽고 주소에서 지움) */if(location.hostname==='lovesjy201201.github.io')(function(){var s=location.search;var f='';try{f=new URL(document.referrer).hostname}catch(e){}if(f&&f!==location.hostname&&!/[?&]_f=/.test(s))s+=(s?'&':'?')+'_f='+encodeURIComponent(f);location.replace('https://autowebtoon.com'+location.pathname.replace(/^\/autowebtoon/,'')+s+location.hash)})()</script>
+<link rel="canonical" href="https://autowebtoon.com/leer-webtoon-en-pc.html">
+<script>/* remember an ad/influencer tag (?ref=) for 30 days so the purchase records it */try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[a-z0-9_-]{1,24}$/i.test(r))localStorage.setItem('aw_ref',JSON.stringify({r:r.toLowerCase(),t:Date.now()}))}catch(e){}</script>
+<script>/* 방문자 세기(사장님만 봄): 브라우저마다 하루 한 번. 들어온 곳(리퍼러) 같이 보냄. 자동 브라우저(webdriver)·?me=1로 표시한 우리 브라우저는 me=1로 보내 서버가 그 주소를 우리 주소로 기억·안 셈 */try{var q=new URLSearchParams(location.search),awFrom=q.get('_f');if(awFrom!==null){q.delete('_f');history.replaceState(history.state,'',location.pathname+(String(q)?'?'+q:'')+location.hash)}if(q.get('me')==='1')localStorage.setItem('aw_me','1');var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var me=localStorage.getItem('aw_me')==='1';if(!navigator.webdriver&&(q.get('me')==='1'||localStorage.getItem('aw_v')!==d)){var f='';try{f=awFrom||new URL(document.referrer).hostname;if(f===location.hostname||f==='lovesjy201201.github.io')f=''}catch(e){}localStorage.setItem('aw_v',d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/visit?p=en&ref='+encodeURIComponent(q.get('ref')||'')+'&from='+encodeURIComponent(f)+(me?'&me=1':''))}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo leer WEBTOON en PC sin emulador ni descargas</title>
+<meta name="description" content="WEBTOON se puede leer en PC desde el navegador. Cómo abrirlo, tenerlo en su propia ventana, usar pantalla completa, ajustar el tamaño, el modo oscuro y el auto scroll.">
+<meta property="og:title" content="Cómo leer WEBTOON en PC sin emulador ni descargas">
+<meta property="og:description" content="WEBTOON se puede leer en PC desde el navegador. Cómo abrirlo, tenerlo en su propia ventana, usar pantalla completa, ajustar el tamaño, el modo oscuro y el auto scroll.">
+<meta property="og:image" content="https://autowebtoon.com/pc_real_en.webp">
+<meta property="og:type" content="article">
+<link rel="icon" href="icon-128.png?v=26">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --bg:#fff; --soft:#f4f4f6; --line:#e8e8ec; --ink:#191f28; --sub:#4e5968; --muted:#8b95a1; --accent:#3B3FC4; --accent-ink:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101013; --soft:#1a1a1f; --line:#2a2a31; --ink:#f2f3f5; --sub:#b0b8c1; --muted:#8b95a1; --accent:#7f83f2; --accent-ink:#0f1020; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+    font:400 18px/1.75 "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
+  a { color:var(--accent); }
+  ol li { margin:0 0 8px; }
+  img { display:block; max-width:100%; height:auto; border-radius:14px; border:1px solid var(--line); margin:8px auto 32px; }
+  header { border-bottom:1px solid var(--line); }
+  header .in { max-width:760px; margin:0 auto; padding:14px 16px; display:flex; align-items:center; gap:10px; }
+  header img { width:30px; height:30px; margin:0; border:0; border-radius:8px; }
+  header a { color:var(--ink); text-decoration:none; font-weight:700; }
+  main { max-width:760px; margin:0 auto; padding:36px 16px 80px; }
+  h1 { font-size:34px; line-height:1.3; margin:0 0 18px; letter-spacing:-.02em; }
+  .lead { font-size:20px; color:var(--sub); margin:0 0 28px; }
+  h2 { font-size:26px; line-height:1.35; margin:64px 0 18px; letter-spacing:-.01em; }
+  h3 { font-size:21px; margin:40px 0 12px; }
+  p { margin:0 0 20px; }
+  ul { padding-left:22px; margin:0 0 24px; } li { margin:0 0 8px; }
+  ol { padding-left:24px; margin:0 0 20px; } ol li { margin:0 0 12px; }
+  .box { background:var(--soft); border-radius:16px; padding:22px 22px 6px; margin:0 0 24px; }
+  .go { margin-right:8px !important; } .go { display:inline-block; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:700;
+    padding:12px 20px; border-radius:12px; margin:4px 0 20px; }
+  .note { color:var(--sub); font-size:16px; }
+  .phone { max-width:330px; }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; }
+  footer .in { max-width:760px; margin:0 auto; padding:24px 16px 40px; }
+  @media (max-width:600px) { h1 { font-size:28px; } h2 { font-size:23px; } body { font-size:17px; } }
+  header .in { justify-content:flex-start; }
+  header nav { margin-left:auto; display:flex; gap:18px; font-size:15px; }
+  header nav a { font-weight:500; color:var(--sub); }
+  .date { color:var(--muted); font-size:15px; margin:0 0 8px; }
+  .card { display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin:0 0 24px; }
+  .card:hover { border-color:var(--accent); }
+  .card img { margin:0; border:0; border-radius:0; width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .card div { padding:18px 22px 6px; }
+  .card h2 { font-size:22px; margin:0 0 8px; }
+  .card p { color:var(--sub); font-size:16px; }
+  video { display:block; max-width:330px; width:100%; margin:8px auto 32px; border-radius:14px; border:1px solid var(--line); }
+  .cta { background:var(--soft); border-radius:18px; padding:24px; margin:48px 0 0; }
+  .yt { display:block; width:100%; max-width:330px; aspect-ratio:9/16; margin:8px auto 32px; border:0; border-radius:14px; }
+  .vs { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 32px; }
+  .vs figure { margin:0; background:var(--soft); border-radius:18px; padding:20px 16px 18px; text-align:center; }
+  .vs svg { display:block; width:100%; max-width:230px; height:auto; margin:0 auto 14px; }
+  .vs b { display:block; font-size:19px; line-height:1.4; } .vs span { display:block; color:var(--sub); font-size:16px; line-height:1.5; margin-top:4px; }
+  .s { fill:none; stroke:var(--ink); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; } .f { fill:var(--bg); } .c { fill:var(--line); } .a { fill:var(--accent); } .al { fill:none; stroke:var(--accent); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+  .roll { animation:roll 6s ease-in-out infinite; } @keyframes roll { 0%,28% { transform:translateY(0) } 36%,62% { transform:translateY(-74px) } 70%,94% { transform:translateY(-148px) } 100% { transform:translateY(0) } }
+  .press { animation:press 6s ease-in-out infinite; transform-origin:52px 136px; } @keyframes press { 0%,26%,40%,60%,74%,100% { transform:scale(1) } 31%,65% { transform:scale(.8) } }
+  .flow { animation:flow 7s linear infinite; } @keyframes flow { to { transform:translateY(-148px) } }
+  @media (prefers-reduced-motion:reduce) { .flow,.roll,.press { animation:none; } }
+  .cmp { width:100%; border-collapse:collapse; margin:0 0 28px; font-size:16.5px; line-height:1.55; table-layout:fixed; word-break:keep-all; }
+  .cmp th,.cmp td { padding:14px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .cmp thead th { border-bottom:2px solid var(--ink); } .cmp th:first-child { width:24%; color:var(--sub); font-weight:600; } .cmp .us { background:var(--soft); }
+  @media (max-width:600px) { .vs { gap:10px; } .vs figure { padding:16px 10px 14px; } .vs b { font-size:17px; } .vs span { font-size:15px; } .cmp { font-size:14px; } .cmp th,.cmp td { padding:12px 5px; } .cmp th:first-child { width:17%; } }
+  .time { background:var(--soft); border-radius:18px; padding:22px 20px 16px; margin:0 0 32px; }
+  .time svg { display:block; width:100%; height:auto; } .time text { fill:var(--sub); font:500 15px "Pretendard Variable",Pretendard,-apple-system,sans-serif; } .time .h { fill:var(--ink); font-weight:700; font-size:17px; }
+  .time .r { fill:var(--muted); } @media (max-width:600px) { .time { padding:18px 6px 14px; } .time text { font-size:21px; } .time .h { font-size:24px; } .time figcaption { padding:0 14px; } }
+  .time figcaption { color:var(--muted); font-size:15px; margin-top:10px; }
+  .keys { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 32px; }
+  .keys div { background:var(--soft); border-radius:16px; padding:20px 18px 18px; }
+  .keys p { margin:12px 0 0; color:var(--sub); font-size:16px; line-height:1.5; }
+  kbd { display:inline-block; min-width:40px; padding:5px 11px; text-align:center; font:600 16px/1.5 "Pretendard Variable",Pretendard,-apple-system,sans-serif; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-bottom-width:4px; border-radius:9px; white-space:nowrap; }
+  .fit svg text { fill:var(--sub); font:500 15px "Pretendard Variable",Pretendard,-apple-system,sans-serif; }
+  @media (max-width:600px) { .keys { gap:10px; } .keys div { padding:16px 12px 14px; } .keys p { font-size:15px; } kbd { min-width:32px; padding:4px 7px; font-size:14px; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se puede leer WEBTOON en PC?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Abre webtoons.com/es en un navegador como Chrome, elige una serie y haz clic en un episodio."}}, {"@type": "Question", "name": "¿Se puede descargar WEBTOON para PC sin emulador?", "acceptedAnswer": {"@type": "Answer", "text": "En webtoons.com/es solo encontramos enlaces a la app para móvil, ninguna descarga para Windows o Mac (consultado el 25 de diciembre de 2026). En PC se lee en el navegador, y desde Chrome puedes instalar la página como app, sin emulador."}}, {"@type": "Question", "name": "¿WEBTOON tiene auto scroll en PC?", "acceptedAnswer": {"@type": "Answer", "text": "Con ayuda del navegador, sí. En Windows, un clic con la rueda del ratón hace bajar la página despacio. La extensión AutoWebtoon para Chrome se detiene en cada viñeta."}}]}</script>
+</head>
+<body>
+<header><div class="in"><img src="icon-128.png?v=26" alt=""><a href="index-en.html">AutoWebtoon</a><nav><a href="blog-en.html">Blog</a><a href="index-en.html#install">Instalar</a></nav></div></header>
+<main>
+  <p class="date">25 de diciembre de 2026 · Blog de AutoWebtoon</p>
+  <h1>Cómo leer WEBTOON en PC</h1>
+  <p class="lead">No hace falta un emulador ni descargar un programa. WEBTOON se abre en el navegador, y con unas pocas teclas se lee bien en una pantalla ancha.</p>
+  <img src="pc_real_en.webp" alt="Un episodio de webtoons.com en Chrome en un PC, con una viñeta en el centro de la pantalla">
+  <h2>Abre un episodio en el navegador</h2>
+  <ol><li>Entra en <b>webtoons.com/es</b>.</li><li>Busca la serie que quieres leer y ábrela.</li><li>Haz clic en un episodio. Las flechas de arriba llevan al episodio anterior o al siguiente.</li></ol>
+  <h2>Ten WEBTOON en su propia ventana</h2>
+  <p>Chrome puede abrir el sitio como si fuera una app, con su icono y sin pestañas.</p>
+  <ol><li>Abre webtoons.com/es en Chrome.</li><li>Haz clic en <b>⋮</b>, arriba a la derecha, y luego en <b>Transmitir, guardar y compartir</b> (en España, <b>Enviar, guardar y compartir</b>).</li><li>Haz clic en <b>Instalar página como app</b> (en España, <b>Instalar página como aplicación</b>).</li></ol>
+  <h2>Teclas útiles</h2>
+  <div class="keys"><div><kbd>F11</kbd><p>Pantalla completa. Pulsa otra vez para salir.</p></div><div><kbd>Ctrl</kbd> <kbd>−</kbd><p>Más pequeño, para que quepan las viñetas altas</p></div><div><kbd>Ctrl</kbd> <kbd>+</kbd><p>Más grande, para el texto pequeño</p></div><div><kbd>Ctrl</kbd> <kbd>0</kbd><p>Volver al tamaño normal</p></div><div><kbd>Space</kbd><p>Bajar una pantalla</p></div><div><kbd>Shift</kbd> <kbd>Space</kbd><p>Subir una pantalla</p></div></div>
+  <p>En algunos portátiles es <b>Fn + F11</b>. En Mac, usa <b>command</b> en lugar de Ctrl, y <b>control + command + F</b> para la pantalla completa.</p>
+  <h2>¿Se cortan las viñetas? Reduce el tamaño</h2>
+  <p>Los episodios están pensados para la pantalla alta de un móvil, y la de un PC es ancha y baja. A tamaño normal, la parte de abajo de una viñeta puede quedar fuera. Reduce uno o dos pasos hasta que la mayoría se vea entera.</p>
+  <div class="vs"><figure><svg viewBox="0 0 230 170" role="img" aria-label="A tamaño normal la viñeta es más alta que la pantalla"><clipPath id="m130"><rect x="21" y="14" width="188" height="116" rx="8"/></clipPath><rect class="f" x="21" y="14" width="188" height="116" rx="8"/><g clip-path="url(#m130)"><rect class="a" x="63" y="26" width="104" height="130" rx="4"/><rect class="c" x="63" y="164" width="104" height="130" rx="4"/></g><rect class="s" x="21" y="14" width="188" height="116" rx="8"/><path class="s" d="M115 130v20M85 152h60"/></svg><b>Tamaño normal</b><span>La parte de abajo queda fuera</span></figure><figure><svg viewBox="0 0 230 170" role="img" aria-label="Al reducir, la viñeta entera cabe en la pantalla"><clipPath id="m90"><rect x="21" y="14" width="188" height="116" rx="8"/></clipPath><rect class="f" x="21" y="14" width="188" height="116" rx="8"/><g clip-path="url(#m90)"><rect class="a" x="79" y="26" width="72" height="90" rx="4"/><rect class="c" x="79" y="124" width="72" height="90" rx="4"/></g><rect class="s" x="21" y="14" width="188" height="116" rx="8"/><path class="s" d="M115 130v20M85 152h60"/></svg><b>Reducido</b><span>Se ve la viñeta entera</span></figure></div>
+  <h2>Modo oscuro</h2>
+  <p>No encontramos un botón de modo oscuro en webtoons.com/es. De noche ayudan estas dos cosas:</p>
+  <ul><li><b>La luz nocturna de Windows.</b> Está en Configuración, Sistema, Pantalla. Toda la pantalla se vuelve más cálida, también los dibujos.</li><li><b>Una extensión de modo oscuro.</b> Elige una que no cambie las imágenes, para que el cómic conserve sus colores.</li></ul>
+  <h2>Leer sin mover la rueda todo el rato</h2>
+  <h3>Clic con la rueda del ratón (Windows)</h3>
+  <p>Haz clic con la rueda en una zona vacía de la página y mueve el ratón un poco hacia abajo. La página baja sola. Haz clic para parar. No hay que instalar nada, pero la velocidad es la misma para un dibujo que para un diálogo largo.</p>
+  <h3>Viñeta a viñeta</h3>
+  <p>AutoWebtoon es nuestra extensión para Chrome. Coloca la viñeta en el centro de la pantalla, espera más cuando hay más texto y pasa a la siguiente. Al terminar, abre el siguiente episodio. Añade la extensión, abre un episodio y haz clic una vez en el cómic.</p>
+  <video src="pc_demo_en.mp4" poster="pc_demo_en.jpg" muted loop playsinline controls preload="none" width="1280" height="720" style="max-width:100%;height:auto" aria-label="AutoWebtoon avanza viñeta a viñeta en Chrome en un PC"></video>
+  <a class="go" href="https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp" target="_blank" rel="noopener">Añadir a Chrome</a>
+  <h2>Preguntas</h2>
+  <h3>¿Se puede leer WEBTOON en PC?</h3><p>Sí. Abre webtoons.com/es en un navegador como Chrome, elige una serie y haz clic en un episodio.</p><h3>¿Se puede descargar WEBTOON para PC sin emulador?</h3><p>En webtoons.com/es solo encontramos enlaces a la app para móvil, ninguna descarga para Windows o Mac (consultado el 25 de diciembre de 2026). En PC se lee en el navegador, y desde Chrome puedes instalar la página como app, sin emulador.</p><h3>¿WEBTOON tiene auto scroll en PC?</h3><p>Con ayuda del navegador, sí. En Windows, un clic con la rueda del ratón hace bajar la página despacio. La extensión AutoWebtoon para Chrome se detiene en cada viñeta.</p>
+  <h2>Sigue leyendo</h2>
+  <ul><li><a href="manhwa-auto-scroll.html">Auto scroll para manhwa (en inglés)</a></li></ul>
+  <div class="cta">
+    <p><b>Pruébalo con el próximo episodio que leas.</b></p>
+    <a class="go" href="https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp" target="_blank" rel="noopener">Chrome</a>
+    <a class="go" href="https://play.google.com/store/apps/details?id=com.autowebtoon.app" target="_blank" rel="noopener">Google Play</a>
+    <a class="go" href="https://apps.apple.com/app/id6838214464" target="_blank" rel="noopener">App Store</a>
+  </div>
+  <p class="note" style="margin-top:24px">AutoWebtoon no tiene relación con WEBTOON.</p>
+</main>
+<footer><div class="in">AutoWebtoon · <a href="blog-en.html">Blog</a> · <a href="terms-en.html">Términos</a> · <a href="privacy.html#en">Privacidad</a> · <a href="board.html?lang=en">Tablón</a></div></footer>
+<script>/* 설치 단추 누른 수 세기(사장님만 봄): 브라우저마다 하루에 단추 하나당 한 번. 자동 브라우저·?me=1 사장님 브라우저는 안 셈 */
+document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,b='';
+if(/chromewebstore\.google\.com/.test(h))b='cws';else if(/addons\.mozilla\.org/.test(h))b='amo';else if(/^intent:/.test(h))b='fxopen';else if(/play\.google\.com\/.*org\.mozilla\.firefox/.test(h))b='fxget';else if(/apps\.apple\.com/.test(h))b='ios';else if(/play\.google\.com\/.*com\.autowebtoon\.app/.test(h))b='play';
+/* 어느 홍보·어느 글에서 설치했는지 스토어 통계에 보이게 꼬리표를 붙인다(12-25). 앱스토어는 이런 꼬리표를 안 받아 그대로 */
+if((b==='play'||b==='cws')&&!/[?&](referrer|utm_source)=/.test(h)){var z='site';try{var w=JSON.parse(localStorage.getItem('aw_ref')||'null');if(w&&Date.now()-w.t<2592e6)z=w.r}catch(_){}
+var m='utm_source='+encodeURIComponent(z)+'&utm_medium=site&utm_campaign='+(location.pathname.replace(/^.*\//,'').replace(/\.html$/,'')||'index');a.href=h+(h.indexOf('?')<0?'?':'&')+(b==='play'?'referrer='+encodeURIComponent(m):m)}
+if(!b||navigator.webdriver||localStorage.getItem('aw_me')==='1')return;var d=new Date(Date.now()+324e5).toISOString().slice(0,10),k='aw_t_'+b;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);
+var r='';try{var x=JSON.parse(localStorage.getItem('aw_ref')||'null');if(x&&Date.now()-x.t<2592e6)r=x.r}catch(_){}
+navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/tap?b='+b+'&ref='+encodeURIComponent(r))}catch(_){}},true);</script>
+</body>
+</html>
