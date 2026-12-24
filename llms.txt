@@ -21,6 +21,7 @@
 
 - [AutoWebtoon home](https://autowebtoon.com/index-en.html): How it works, install steps for each device, FAQ
 - [Why it stops on every panel](https://autowebtoon.com/blog-en-panel-by-panel.html): How it differs from a regular auto scroll, by the developer
+- [Does WEBTOON have auto scroll?](https://autowebtoon.com/webtoon-app-auto-scroll-en.html): Voice commands, mouse wheel click and panel-by-panel scrolling compared
 - [Blog](https://autowebtoon.com/blog-en.html): Notes on reading webtoons hands-free
 
 ## Install
