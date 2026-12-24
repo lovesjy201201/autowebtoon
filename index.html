@@ -528,7 +528,7 @@
 </footer>
 
 <!-- 설치 단계 창(사장님 2026-11-27 "설치 후 시작하기를 단계별로 창이 뜨면서 바로"): '설치 후 시작하기'를 누르면 기기별로 한 창에 할 일 하나.
-     안드로이드: 단계 창 없이 바로 플레이 스토어(2026-12-23) · 아이폰(i): 1 앱 받기 → 2 사파리에서 켜기 → 3 웹툰 보기 · PC(p): 1 크롬에 추가 → 2 설치됐어요 -->
+     안드로이드: 단계 창 없이 바로 플레이 스토어(2026-12-23) · 아이폰(i): 바로 앱스토어(2026-12-25) → 돌아오면 2 사파리에서 켜기 → 웹툰 보기 · PC(p): 1 크롬에 추가 → 2 설치됐어요 -->
 <style>
   .aflow{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
   .aflow[hidden]{display:none}
@@ -616,19 +616,20 @@
     history.replaceState(null, '', location.pathname);
     location.replace(TOON);
   }
-  // 아이폰: 앱스토어 다녀오면 저절로 2(사파리에서 켜기)
+  // 아이폰: 첫 단추·단계 창 단추로 앱스토어에 다녀오면 저절로 2(사파리에서 켜기)
   if (isIOS) {
     let leftForApp = false;
-    $('iGet').addEventListener('click', () => { leftForApp = true; });
+    [$('iGet'), $('ctaStart')].forEach(a => a && a.addEventListener('click', () => { leftForApp = true; }));
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && leftForApp) { leftForApp = false; aShow(2); } });
   }
   if (CWS_URL) $('pAdd').href = CWS_URL;
 
-  // '설치 후 시작하기'(사장님 2026-11-27): 어느 기기든 누르면 단계 창이 뜬다(옛 이름 '10회차 무료로 시작하기'). 로그인 말고 바로 설치. 안드로이드 → 플레이 스토어(2026-12-23),
-  // 아이폰 → 앱스토어, PC → 크롬 웹 스토어. 로그인은 설치한 뒤 한 번만.
+  // '설치 후 시작하기'(사장님 2026-11-27): PC는 누르면 단계 창이 뜬다(옛 이름 '10회차 무료로 시작하기'). 로그인 말고 바로 설치. 안드로이드 → 플레이 스토어(2026-12-23),
+  // 아이폰 → 바로 앱스토어(사장님 2026-12-25 "바로 열리게 고쳐"), PC → 크롬 웹 스토어. 로그인은 설치한 뒤 한 번만.
   const cta = $('ctaStart');
   if (cta) {
     if (isAndroid) cta.href = PLAY_URL;
+    else if (isIOS) cta.href = $('iGet').href;
     else { cta.href = '#'; cta.addEventListener('click', (e) => { e.preventDefault(); aShow(1); }); }
   }
   // 앱 안에서 크롬으로 넘어왔으면(?start=1) 단계 창 1부터 바로
