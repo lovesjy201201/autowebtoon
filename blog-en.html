@@ -82,6 +82,9 @@
 <script>/* 설치 단추 누른 수 세기(사장님만 봄): 브라우저마다 하루에 단추 하나당 한 번. 자동 브라우저·?me=1 사장님 브라우저는 안 셈 */
 document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,b='';
 if(/chromewebstore\.google\.com/.test(h))b='cws';else if(/addons\.mozilla\.org/.test(h))b='amo';else if(/^intent:/.test(h))b='fxopen';else if(/play\.google\.com\/.*org\.mozilla\.firefox/.test(h))b='fxget';else if(/apps\.apple\.com/.test(h))b='ios';else if(/play\.google\.com\/.*com\.autowebtoon\.app/.test(h))b='play';
+/* 어느 홍보·어느 글에서 설치했는지 스토어 통계에 보이게 꼬리표를 붙인다(12-25). 앱스토어는 이런 꼬리표를 안 받아 그대로 */
+if((b==='play'||b==='cws')&&!/[?&](referrer|utm_source)=/.test(h)){var z='site';try{var w=JSON.parse(localStorage.getItem('aw_ref')||'null');if(w&&Date.now()-w.t<2592e6)z=w.r}catch(_){}
+var m='utm_source='+encodeURIComponent(z)+'&utm_medium=site&utm_campaign='+(location.pathname.replace(/^.*\//,'').replace(/\.html$/,'')||'index');a.href=h+(h.indexOf('?')<0?'?':'&')+(b==='play'?'referrer='+encodeURIComponent(m):m)}
 if(!b||navigator.webdriver||localStorage.getItem('aw_me')==='1')return;var d=new Date(Date.now()+324e5).toISOString().slice(0,10),k='aw_t_'+b;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);
 var r='';try{var x=JSON.parse(localStorage.getItem('aw_ref')||'null');if(x&&Date.now()-x.t<2592e6)r=x.r}catch(_){}
 navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/tap?b='+b+'&ref='+encodeURIComponent(r))}catch(_){}},true);</script>
