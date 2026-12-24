@@ -23,6 +23,7 @@
 - [AutoWebtoon home](https://autowebtoon.com/index-en.html): How it works, install steps for each device, FAQ
 - [Why it stops on every panel](https://autowebtoon.com/blog-en-panel-by-panel.html): How it differs from a regular auto scroll, by the developer
 - [Does WEBTOON have auto scroll?](https://autowebtoon.com/webtoon-app-auto-scroll-en.html): Voice commands, mouse wheel click and panel-by-panel scrolling compared
+- [How to read WEBTOON on PC](https://autowebtoon.com/webtoon-on-pc.html): Browser, app window, full screen, zoom, dark mode, muting music
 - [Manhwa auto scroll: which kind to get](https://autowebtoon.com/manhwa-auto-scroll.html): Constant speed vs panel by panel, what to check, setup for Android, iPhone and PC
 - [Cara auto scroll WEBTOON (Indonesian)](https://autowebtoon.com/cara-auto-scroll-webtoon.html): Voice commands, mouse wheel click and panel-by-panel scrolling, in Indonesian
 - [WEBTOON auto scroll guide (Traditional Chinese)](https://autowebtoon.com/webtoon-auto-scroll-tw.html): Voice commands, mouse wheel click and panel-by-panel scrolling
