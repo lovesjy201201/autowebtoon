@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>/* 옛 주소 → 새 주소. 옮기면 들어온 곳이 지워지므로 _f로 들고 간다(방문자 세기가 읽고 주소에서 지움) */if(location.hostname==='lovesjy201201.github.io')(function(){var s=location.search;var f='';try{f=new URL(document.referrer).hostname}catch(e){}if(f&&f!==location.hostname&&!/[?&]_f=/.test(s))s+=(s?'&':'?')+'_f='+encodeURIComponent(f);location.replace('https://autowebtoon.com'+location.pathname.replace(/^\/autowebtoon/,'')+s+location.hash)})()</script>
+<link rel="canonical" href="https://autowebtoon.com/webtoon-remote-not-working.html">
+<script>/* remember an ad/influencer tag (?ref=) for 30 days so the purchase records it */try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[a-z0-9_-]{1,24}$/i.test(r))localStorage.setItem('aw_ref',JSON.stringify({r:r.toLowerCase(),t:Date.now()}))}catch(e){}</script>
+<script>/* 방문자 세기(사장님만 봄): 브라우저마다 하루 한 번. 들어온 곳(리퍼러) 같이 보냄. 자동 브라우저(webdriver)·?me=1로 표시한 우리 브라우저는 me=1로 보내 서버가 그 주소를 우리 주소로 기억·안 셈 */try{var q=new URLSearchParams(location.search),awFrom=q.get('_f');if(awFrom!==null){q.delete('_f');history.replaceState(history.state,'',location.pathname+(String(q)?'?'+q:'')+location.hash)}if(q.get('me')==='1')localStorage.setItem('aw_me','1');var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var me=localStorage.getItem('aw_me')==='1';if(!navigator.webdriver&&(q.get('me')==='1'||localStorage.getItem('aw_v')!==d)){var f='';try{f=awFrom||new URL(document.referrer).hostname;if(f===location.hostname||f==='lovesjy201201.github.io')f=''}catch(e){}localStorage.setItem('aw_v',d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/visit?p=ko&ref='+encodeURIComponent(q.get('ref')||'')+'&from='+encodeURIComponent(f)+(me?'&me=1':''))}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹툰 리모컨이 안 될 때: 갤럭시 업데이트 뒤 확인할 4가지</title>
+<meta name="description" content="업데이트 뒤 블루투스 리모컨이나 터치 스크롤 앱으로 웹툰이 안 넘어갈 때, 연결·접근성 권한·제한된 설정·배터리 순서로 확인하는 방법이에요.">
+<meta property="og:title" content="웹툰 리모컨이 안 될 때: 갤럭시 업데이트 뒤 확인할 4가지">
+<meta property="og:description" content="업데이트 뒤 블루투스 리모컨이나 터치 스크롤 앱으로 웹툰이 안 넘어갈 때, 연결·접근성 권한·제한된 설정·배터리 순서로 확인하는 방법이에요.">
+<meta property="og:image" content="https://autowebtoon.com/pc_real.webp">
+<meta property="og:type" content="article">
+<link rel="icon" href="icon-128.png?v=26">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --bg:#fff; --soft:#f4f4f6; --line:#e8e8ec; --ink:#191f28; --sub:#4e5968; --muted:#8b95a1; --accent:#3B3FC4; --accent-ink:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101013; --soft:#1a1a1f; --line:#2a2a31; --ink:#f2f3f5; --sub:#b0b8c1; --muted:#8b95a1; --accent:#7f83f2; --accent-ink:#0f1020; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+    font:400 18px/1.75 "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
+  a { color:var(--accent); }
+  ol li { margin:0 0 8px; }
+  img { display:block; max-width:100%; height:auto; border-radius:14px; border:1px solid var(--line); margin:8px auto 32px; }
+  header { border-bottom:1px solid var(--line); }
+  header .in { max-width:760px; margin:0 auto; padding:14px 16px; display:flex; align-items:center; gap:10px; }
+  header img { width:30px; height:30px; margin:0; border:0; border-radius:8px; }
+  header a { color:var(--ink); text-decoration:none; font-weight:700; }
+  main { max-width:760px; margin:0 auto; padding:36px 16px 80px; }
+  h1 { font-size:34px; line-height:1.3; margin:0 0 18px; letter-spacing:-.02em; }
+  .lead { font-size:20px; color:var(--sub); margin:0 0 28px; }
+  h2 { font-size:26px; line-height:1.35; margin:64px 0 18px; letter-spacing:-.01em; }
+  h3 { font-size:21px; margin:40px 0 12px; }
+  p { margin:0 0 20px; }
+  ul { padding-left:22px; margin:0 0 24px; } li { margin:0 0 8px; }
+  ol { padding-left:24px; margin:0 0 20px; } ol li { margin:0 0 12px; }
+  .box { background:var(--soft); border-radius:16px; padding:22px 22px 6px; margin:0 0 24px; }
+  .go { margin-right:8px !important; } .go { display:inline-block; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:700;
+    padding:12px 20px; border-radius:12px; margin:4px 0 20px; }
+  .note { color:var(--sub); font-size:16px; }
+  .phone { max-width:330px; }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; }
+  footer .in { max-width:760px; margin:0 auto; padding:24px 16px 40px; }
+  @media (max-width:600px) { h1 { font-size:28px; } h2 { font-size:23px; } body { font-size:17px; } }
+  header .in { justify-content:flex-start; }
+  header nav { margin-left:auto; display:flex; gap:18px; font-size:15px; }
+  header nav a { font-weight:500; color:var(--sub); }
+  .date { color:var(--muted); font-size:15px; margin:0 0 8px; }
+  .card { display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin:0 0 24px; }
+  .card:hover { border-color:var(--accent); }
+  .card img { margin:0; border:0; border-radius:0; width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .card div { padding:18px 22px 6px; }
+  .card h2 { font-size:22px; margin:0 0 8px; }
+  .card p { color:var(--sub); font-size:16px; }
+  video { display:block; max-width:330px; width:100%; height:auto; margin:8px auto 32px; border-radius:14px; border:1px solid var(--line); }
+  .cta { background:var(--soft); border-radius:18px; padding:24px; margin:48px 0 0; }
+  .yt { display:block; width:100%; max-width:330px; aspect-ratio:9/16; margin:8px auto 32px; border:0; border-radius:14px; }
+  .vs { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 32px; }
+  .vs figure { margin:0; background:var(--soft); border-radius:18px; padding:20px 16px 18px; text-align:center; }
+  .vs svg { display:block; width:100%; max-width:230px; height:auto; margin:0 auto 14px; }
+  .vs b { display:block; font-size:19px; line-height:1.4; } .vs span { display:block; color:var(--sub); font-size:16px; line-height:1.5; margin-top:4px; }
+  .s { fill:none; stroke:var(--ink); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; } .f { fill:var(--bg); } .c { fill:var(--line); } .a { fill:var(--accent); } .al { fill:none; stroke:var(--accent); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+  .roll { animation:roll 6s ease-in-out infinite; } @keyframes roll { 0%,28% { transform:translateY(0) } 36%,62% { transform:translateY(-74px) } 70%,94% { transform:translateY(-148px) } 100% { transform:translateY(0) } }
+  .press { animation:press 6s ease-in-out infinite; transform-origin:52px 136px; } @keyframes press { 0%,26%,40%,60%,74%,100% { transform:scale(1) } 31%,65% { transform:scale(.8) } }
+  @media (prefers-reduced-motion:reduce) { .roll,.press { animation:none; } }
+  .cmp { width:100%; border-collapse:collapse; margin:0 0 28px; font-size:16.5px; line-height:1.55; table-layout:fixed; word-break:keep-all; }
+  .cmp th,.cmp td { padding:14px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .cmp thead th { border-bottom:2px solid var(--ink); } .cmp th:first-child { width:24%; color:var(--sub); font-weight:600; } .cmp .us { background:var(--soft); }
+  @media (max-width:600px) { .vs { gap:10px; } .vs figure { padding:16px 10px 14px; } .vs b { font-size:17px; } .vs span { font-size:15px; } .cmp { font-size:15.5px; } .cmp th,.cmp td { padding:12px 7px; } }
+  .chain { display:block; width:100%; height:auto; background:var(--soft); border-radius:18px; padding:22px 16px 14px; margin:0 0 32px; }
+  .chain .t { font:700 19px "Pretendard Variable",Pretendard,sans-serif; fill:var(--ink); text-anchor:middle; } .chain .u { font:500 15px "Pretendard Variable",Pretendard,sans-serif; fill:var(--sub); text-anchor:middle; } .chain .n { font:700 17px "Pretendard Variable",Pretendard,sans-serif; fill:var(--accent-ink); text-anchor:middle; }
+  @media (max-width:600px) { .chain { padding:16px 6px 10px; } .chain .t { font-size:22px; } .chain .u { font-size:18px; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "업데이트했더니 왜 갑자기 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "까닭은 폰과 앱마다 달라요. 다만 리모컨 앱이 화면을 대신 움직이려면 접근성 권한이 필요한 경우가 많아서, 그 스위치가 꺼졌는지부터 보는 게 빨라요."}}, {"@type": "Question", "name": "제한된 설정이 뭐예요?", "acceptedAnswer": {"@type": "Answer", "text": "스토어 밖에서 받은 앱이 접근성 같은 강한 권한을 쓰지 못하게 안드로이드가 막아 두는 기능이에요. 믿을 수 있는 앱일 때만 허용하세요."}}, {"@type": "Question", "name": "리모컨 없이 네이버웹툰 앱을 내릴 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "안드로이드는 돼요. 오토웹툰의 자동 스크롤을 켜 두면 네이버웹툰 앱에서 화면을 한 번 눌러 쭉 내려 볼 수 있어요. 아이폰은 사파리에서 웹툰을 열어야 해요."}}, {"@type": "Question", "name": "오토웹툰은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "5회차까지 무료예요. 그 뒤에는 2,000원을 한 번만 내면 되고 구독은 없어요."}}]}</script>
+</head>
+<body>
+<header><div class="in"><img src="icon-128.png?v=26" alt=""><a href="./">오토웹툰</a><nav><a href="./#install">설치하기</a><a href="board.html?lang=ko">게시판</a></nav></div></header>
+<main>
+  <p class="date">2026년 12월 25일 · 오토웹툰</p>
+  <h1>웹툰 리모컨이<br>갑자기 안 될 때</h1>
+  <p class="lead">폰을 업데이트한 뒤로 블루투스 리모컨이나 터치 스크롤 앱이 웹툰을 못 넘긴다면, 아래 순서로 확인해 보세요.</p>
+  <svg class="chain" viewBox="0 0 640 210" role="img" aria-label="리모컨에서 웹툰까지 이어지는 네 곳: 리모컨 연결, 접근성 권한, 배터리 제한, 웹툰 앱"><path class="al" d="M136 90h32m-9-9 9 9-9 9M304 90h32m-9-9 9 9-9 9M472 90h32m-9-9 9 9-9 9"/><g transform="translate(2 0)"><rect class="s f" x="0" y="34" width="132" height="112" rx="20"/><rect class="s" x="50" y="66" width="32" height="62" rx="14"/><circle class="a" cx="66" cy="84" r="7"/><path class="s" d="M60 106h12"/><text class="t" x="66" y="176">리모컨</text><text class="u" x="66" y="199">블루투스 연결</text><circle class="a" cx="66" cy="34" r="17"/><text class="n" x="66" y="40">1</text></g><g transform="translate(170 0)"><rect class="s f" x="0" y="34" width="132" height="112" rx="20"/><rect class="s" x="36" y="76" width="60" height="32" rx="16"/><circle class="a" cx="80" cy="92" r="11"/><text class="t" x="66" y="176">리모컨 앱</text><text class="u" x="66" y="199">접근성 권한</text><circle class="a" cx="66" cy="34" r="17"/><text class="n" x="66" y="40">2</text></g><g transform="translate(338 0)"><rect class="s f" x="0" y="34" width="132" height="112" rx="20"/><rect class="s" x="34" y="74" width="58" height="36" rx="7"/><path class="s" d="M98 86v12"/><rect class="a" x="41" y="81" width="24" height="22" rx="3"/><text class="t" x="66" y="176">폰</text><text class="u" x="66" y="199">배터리 제한</text><circle class="a" cx="66" cy="34" r="17"/><text class="n" x="66" y="40">3</text></g><g transform="translate(506 0)"><rect class="s f" x="0" y="34" width="132" height="112" rx="20"/><rect class="s" x="44" y="60" width="44" height="74" rx="9"/><path class="al" d="M66 76v40m-10-11 10 11 10-11"/><text class="t" x="66" y="176">웹툰 앱</text><text class="u" x="66" y="199">화면이 내려감</text><circle class="a" cx="66" cy="34" r="17"/><text class="n" x="66" y="40">4</text></g></svg>
+  <div class="box">
+    <p><b>먼저 답부터</b></p>
+    <ul>
+      <li>리모컨이 <b>연결은 되는데 화면만 안 내려가면</b> 접근성 권한부터 보세요.</li>
+      <li>아예 <b>연결이 안 되면</b> 블루투스에서 지우고 다시 연결하세요.</li>
+      <li>다 해 봐도 안 되면 리모컨 없이 <a href="#auto">자동 스크롤</a>로 볼 수 있어요.</li>
+    </ul>
+  </div>
+  <p class="note">오토웹툰은 웹툰 자동 스크롤 앱을 만드는 회사예요. 리모컨 제품을 하나하나 시험한 글은 아니고, 삼성 안내와 사용자 글을 보고 확인할 순서를 정리했어요. 메뉴 이름은 폰과 버전에 따라 조금 다를 수 있어요.</p>
+
+  <h2>1. 블루투스를 지우고 다시 연결하기</h2>
+  <ol>
+    <li><b>설정 → 연결 → 블루투스</b>에서 리모컨 이름 옆 톱니바퀴를 눌러요.</li>
+    <li><b>등록 해제</b>를 누르고 리모컨을 껐다 켜요.</li>
+    <li>다시 찾아서 연결한 뒤, 웹툰 말고 다른 화면에서도 움직이는지 봐요.</li>
+  </ol>
+  <p>다른 화면에서는 되는데 웹툰에서만 안 되면 연결 문제가 아니에요. 다음으로 넘어가세요.</p>
+
+  <h2>2. 접근성 권한 다시 켜기</h2>
+  <p>전용 앱이 있는 리모컨은 앱이 화면을 대신 눌러 주는 방식이 많아요. 이런 앱은 접근성 권한이 꺼지면 연결돼 있어도 화면이 안 움직여요.</p>
+  <ol>
+    <li><b>설정 → 접근성 → 설치된 앱</b>을 열어요.</li>
+    <li>리모컨 앱이 <b>사용 안 함</b>이면 켜요. 이미 켜져 있으면 껐다가 다시 켜 보세요.</li>
+  </ol>
+  <h3>스위치가 회색이거나 "제한된 설정"이라고 뜨면</h3>
+  <p>스토어 밖에서 받은 앱일 때 이렇게 막힐 수 있어요. <b>설정 → 애플리케이션</b>에서 그 앱을 열고, 오른쪽 위 <b>점 세 개 → 제한된 설정 허용</b>을 누른 다음 접근성으로 돌아가 켜요. 접근성은 화면을 읽고 누를 수 있는 강한 권한이라, 누가 만든 앱인지 아는 경우에만 허용하세요.</p>
+
+  <h2>3. 배터리 제한 풀기</h2>
+  <p>처음엔 되다가 조금 뒤에 멈춘다면 폰이 리모컨 앱을 재웠을 수 있어요. <b>설정 → 애플리케이션 → 리모컨 앱 → 배터리</b>에서 <b>제한 없음</b>을 골라 보세요.</p>
+
+  <h2>4. 리모컨 앱 업데이트하고 물어보기</h2>
+  <p>스토어에서 리모컨 앱의 새 버전이 있는지 보세요. 새 버전에서도 안 되면 산 곳이나 만든 곳에 <b>폰 이름</b>과 <b>업데이트한 버전</b>을 알려 주는 게 빨라요. 버전은 <b>설정 → 휴대전화 정보 → 소프트웨어 정보</b>에 있어요.</p>
+
+  <h2 id="auto">고칠 때까지 리모컨 없이 보는 법</h2>
+  <p>안드로이드라면 <b>오토웹툰</b>의 자동 스크롤로 보던 앱을 그대로 내릴 수 있어요. 리모컨이나 블루투스 연결이 필요 없어요.</p>
+  <ol>
+    <li>플레이 스토어에서 <a href="https://play.google.com/store/apps/details?id=com.autowebtoon.app" target="_blank" rel="noopener">오토웹툰</a>을 받아요.</li>
+    <li>앱에서 <b>자동 스크롤</b>을 누르고, 안내대로 휴대폰 설정에서 한 번 켜요.</li>
+    <li>네이버웹툰 앱으로 가서 화면을 한 번 누르면 쭉 내려가요. 다시 누르면 멈춰요.</li>
+    <li>속도는 동그란 <b>AUTO</b> 아이콘을 눌러 1부터 10까지 골라요.</li>
+  </ol>
+  <p>오토웹툰 앱 안에서 웹툰을 열면 <b>컷마다 멈춰요</b>. 대사가 길면 더 기다렸다가 다음 컷으로 가요. 아래 영상이 그 모습이에요.</p>
+  <video src="phone_demo1.mp4" poster="phone_demo1.jpg" muted loop playsinline controls preload="none" width="540" height="960" aria-label="폰에서 오토웹툰이 웹툰을 넘기는 모습"></video>
+  <p><b>미리 알아 두세요.</b> 오토웹툰의 자동 스크롤도 접근성 권한을 써요. 네이버웹툰 앱에서 되는 것은 샤오미 폰으로 확인했고, 갤럭시 최신 업데이트에서는 아직 확인하지 못했어요. 5회차까지 무료이니 내 폰에서 되는지 먼저 써 보세요.</p>
+
+  <h2>자주 묻는 것</h2>
+  <h3>업데이트했더니 왜 갑자기 안 되나요?</h3>
+  <p>까닭은 폰과 앱마다 달라요. 다만 리모컨 앱이 화면을 대신 움직이려면 접근성 권한이 필요한 경우가 많아서, 그 스위치가 꺼졌는지부터 보는 게 빨라요.</p>
+  <h3>제한된 설정이 뭐예요?</h3>
+  <p>스토어 밖에서 받은 앱이 접근성 같은 강한 권한을 쓰지 못하게 안드로이드가 막아 두는 기능이에요. 믿을 수 있는 앱일 때만 허용하세요.</p>
+  <h3>리모컨 없이 네이버웹툰 앱을 내릴 수 있나요?</h3>
+  <p>안드로이드는 돼요. 오토웹툰의 자동 스크롤을 켜 두면 네이버웹툰 앱에서 화면을 한 번 눌러 쭉 내려 볼 수 있어요. 아이폰은 사파리에서 웹툰을 열어야 해요.</p>
+  <h3>오토웹툰은 얼마인가요?</h3>
+  <p>5회차까지 무료예요. 그 뒤에는 2,000원을 한 번만 내면 되고 구독은 없어요.</p>
+
+  <h2>같이 읽어 보세요</h2>
+  <ul>
+    <li><a href="webtoon-remote.html">웹툰 리모컨 vs 자동 스크롤, 뭐가 맞을까</a></li>
+    <li><a href="phone-auto-scroll.html">아이폰·갤럭시 자동 스크롤 방법</a></li>
+    <li><a href="webtoon-auto-scroll.html">웹툰 자동 스크롤 하는 법 (네이버웹툰)</a></li>
+  </ul>
+
+  <div class="cta">
+    <p><b>다음에 볼 회차에서 바로 써 보세요.</b> 처음 5회차는 무료예요.</p>
+    <a class="go" href="https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp" target="_blank" rel="noopener">PC 크롬</a>
+    <a class="go" href="https://addons.mozilla.org/firefox/addon/autowebtoon/" target="_blank" rel="noopener">PC 파이어폭스</a>
+    <a class="go" href="https://play.google.com/store/apps/details?id=com.autowebtoon.app" target="_blank" rel="noopener">안드로이드</a>
+    <a class="go" href="https://apps.apple.com/kr/app/id6838214464" target="_blank" rel="noopener">아이폰</a>
+  </div>
+</main>
+<footer><div class="in">오토웹툰 · <a href="./">홈</a> · <a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보 처리방침</a> · <a href="board.html?lang=ko">게시판</a><br><span style="font-size:12px">상호 리듬히어로 · 대표 신진용 · 사업자등록번호 780-66-00795 · 통신판매업 신고 제2026-서울서대문-1196호 · 주소 서울특별시 서대문구 거북골로18길 60-5 (북가좌동) 지하1층 B03호 · 전화 0507-1439-7995</span></div></footer>
+<script>/* 설치 단추 누른 수 세기(사장님만 봄): 브라우저마다 하루에 단추 하나당 한 번. 자동 브라우저·?me=1 사장님 브라우저는 안 셈 */
+document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,b='';
+if(/chromewebstore\.google\.com/.test(h))b='cws';else if(/addons\.mozilla\.org/.test(h))b='amo';else if(/^intent:/.test(h))b='fxopen';else if(/play\.google\.com\/.*org\.mozilla\.firefox/.test(h))b='fxget';else if(/apps\.apple\.com/.test(h))b='ios';else if(/play\.google\.com\/.*com\.autowebtoon\.app/.test(h))b='play';
+/* 어느 홍보·어느 글에서 설치했는지 스토어 통계에 보이게 꼬리표를 붙인다(12-25). 앱스토어는 이런 꼬리표를 안 받아 그대로 */
+if((b==='play'||b==='cws')&&!/[?&](referrer|utm_source)=/.test(h)){var z='site';try{var w=JSON.parse(localStorage.getItem('aw_ref')||'null');if(w&&Date.now()-w.t<2592e6)z=w.r}catch(_){}
+var m='utm_source='+encodeURIComponent(z)+'&utm_medium=site&utm_campaign='+(location.pathname.replace(/^.*\//,'').replace(/\.html$/,'')||'index');a.href=h+(h.indexOf('?')<0?'?':'&')+(b==='play'?'referrer='+encodeURIComponent(m):m)}
+if(!b||navigator.webdriver||localStorage.getItem('aw_me')==='1')return;var d=new Date(Date.now()+324e5).toISOString().slice(0,10),k='aw_t_'+b;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);
+var r='';try{var x=JSON.parse(localStorage.getItem('aw_ref')||'null');if(x&&Date.now()-x.t<2592e6)r=x.r}catch(_){}
+navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/tap?b='+b+'&ref='+encodeURIComponent(r))}catch(_){}},true);</script>
+</body>
+</html>
