@@ -37,6 +37,7 @@
   .lang a:hover { color:var(--ink); text-decoration:underline; }
   .pill { display:inline-flex; align-items:center; height:36px; padding:0 16px; border-radius:10px; background:var(--soft); font-size:14px; font-weight:600; white-space:nowrap; }
   .pill:hover { background:var(--line); }
+  #hlogin { border:0; color:inherit; margin-left:8px; }
   @media (max-width:899px) {
     header nav { display:none; }
     .boardlink { margin-left:auto; padding-left:12px; margin-right:10px; font-size:13px; }
@@ -46,8 +47,15 @@
   @media (max-width:420px) {
     header .wrap { padding:0 16px; }
     .logo { font-size:17px; gap:6px; }
-    .pill { padding:0 12px; }
+    .pill { padding:0 10px; }
+    #hlogin { margin-left:6px; }
   }
+  /* 좁은 폰: 윗줄에 로그인 단추가 들어갈 자리. 자유게시판 링크는 지금 이 쪽이라 뺀다 */
+  @media (max-width:480px) {
+    .boardlink { display:none; }
+    .lang { margin-left:auto; }
+  }
+  @media (max-width:340px) { #brand { display:none; } }
   main { max-width:860px; margin:0 auto; padding:24px 16px 80px; }
 
   .top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 0 14px; border-bottom:2px solid var(--ink); }
@@ -78,6 +86,7 @@
   .search { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
   .search select, .search input { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:9px 12px; }
   .search input { width:260px; max-width:100%; }
+  .search .go { display:flex; gap:8px; }
 
   .post h2 { font-size:22px; margin:18px 0 6px; line-height:1.4; overflow-wrap:anywhere; }
   .post .meta { color:var(--muted); font-size:14px; padding-bottom:14px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
@@ -115,6 +124,7 @@
     .row .stat { width:100%; padding-left:0; font-size:13px; }
     .row .ti { white-space:normal; }
     .top h1 { font-size:20px; }
+    .search input { flex:1 1 160px; width:auto; min-width:0; }
   }
 </style>
 </head>
@@ -125,6 +135,7 @@
   <a class="boardlink" id="hboard"></a>
   <span class="lang" id="hlang"></span>
   <a class="pill" id="hinstall"></a>
+  <button class="pill" id="hlogin" type="button"></button>
 </div></header>
 <main id="app"><p class="empty" id="loading">불러오는 중…</p></main>
 <footer><div class="in"><span id="foot"></span> · <a id="priv" href="privacy.html"></a></div></footer>
@@ -197,7 +208,8 @@
   const BUB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>';
 
   // ---- 로그인(구글·우리 회원). 게시판 토큰은 이 브라우저에 30일 ----
-  function tok(v) { try { if (v === undefined) { const x = JSON.parse(localStorage.getItem('aw_btok') || 'null'); return x && Date.now() - x.t < 29 * 864e5 ? x.k : ''; } if (v) localStorage.setItem('aw_btok', JSON.stringify({ k: v, t: Date.now() })); else { localStorage.removeItem('aw_btok'); localStorage.removeItem('aw_bnick'); } } catch (e) { return ''; } return v; }
+  function tok(v) { try { if (v === undefined) { const x = JSON.parse(localStorage.getItem('aw_btok') || 'null'); return x && Date.now() - x.t < 29 * 864e5 ? x.k : ''; } if (v) localStorage.setItem('aw_btok', JSON.stringify({ k: v, t: Date.now() })); else { localStorage.removeItem('aw_btok'); localStorage.removeItem('aw_bnick'); } } catch (e) { return ''; } authLabel(); return v; }
+  const authLabel = () => { $('hlogin').textContent = tok() ? T.out : T.lin; };
   const nick = (v) => { try { if (v === undefined) return localStorage.getItem('aw_bnick') || ''; v ? localStorage.setItem('aw_bnick', v) : localStorage.removeItem('aw_bnick'); } catch (e) { return ''; } };
   let suggest = '';
   const sget = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
@@ -283,11 +295,7 @@
     const gone = delList(), ok = !!(d && d.ok);
     const fresh = ok && d.page === 1 && !q ? newList().filter((n) => n.lang === L && !gone.includes(n.id) && !d.posts.some((x) => x.id === n.id)) : [];
     if (ok) h.append(el('small', '', '(' + (d.total + d.notices.length + fresh.length).toLocaleString() + ')'));
-    const w = el('a', 'btn', '✎ ' + T.write); w.href = link({ write: '1' });
-    // 목록에서도 바로 로그인(사장님 12-23 "로그인이 없네"). 누르면 바로 아래에 로그인 칸이 열린다
-    const lg = el('button', 'btn ghost', tok() ? T.out : T.lin); lg.type = 'button'; let lb = null;
-    lg.onclick = () => { if (tok()) { tok(null); route(); } else if (lb) { lb.remove(); lb = null; } else { lb = loginBox(); top.after(lb); } };
-    const act = el('span'); act.append(lg, ' ', w); top.append(h, act); app.append(top);
+    top.append(h); app.append(top);
     if (!ok) { app.append(el('p', 'empty', T.loadfail)); return; }
     const last = Math.max(0, ...[...d.notices, ...d.posts].map((x) => x.no || 0));
     const added = fresh.map((n, i) => ({ ...n, no: last + fresh.length - i, views: 0, cc: 0 }));
@@ -318,7 +326,9 @@
     for (const [v, t] of [['t', T.fTitle], ['a', T.fAll]]) { const o = el('option', '', t); o.value = v; if (v === f) o.selected = true; sel.append(o); }
     const inp = el('input'); inp.name = 'q'; inp.value = q; inp.placeholder = T.searchPh; inp.maxLength = 40;
     const b = el('button', 'btn ghost', T.search);
-    fm.append(sel, inp, b);
+    // 글쓰기는 찾기 옆(사장님 12-27)
+    const w = el('a', 'btn', '✎ ' + T.write); w.href = link({ write: '1' });
+    const go = el('div', 'go'); go.append(b, w); fm.append(sel, inp, go);
     fm.onsubmit = (e) => { e.preventDefault(); location.href = link(inp.value.trim() ? { q: inp.value.trim(), f: sel.value } : {}); };
     app.append(fm);
   }
@@ -410,7 +420,17 @@
     app.append(fm); ti.focus();
   }
 
+  // 윗줄 로그인·로그아웃(사장님 12-27, 설치하기 옆). 누르면 제목 줄 바로 아래에 로그인 칸이 열리고, 이미 있으면 그리로 간다
+  let hbox = null;
+  $('hlogin').onclick = () => {
+    if (tok()) { tok(null); return route(); }
+    if (hbox && hbox.isConnected) { hbox.remove(); hbox = null; return; }
+    const old = app.querySelector('.login'), top = app.querySelector('.top');
+    if (old) old.scrollIntoView({ block: 'center' }); else if (top) top.after(hbox = loginBox());
+  };
+
   function route() {
+    authLabel();
     if (Q.get('id')) return showPost(Q.get('id'));
     if (Q.get('write')) return showWrite();
     return showList();
