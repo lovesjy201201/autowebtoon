@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if(location.hostname==='lovesjy201201.github.io')location.replace('https://autowebtoon.com'+location.pathname.replace(/^\/autowebtoon/,'')+location.search+location.hash)</script>
 <link rel="canonical" href="https://autowebtoon.com/board.html">
-<script src="lang.js"></script>
+<script src="lang.js" data-more="board"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오토웹툰 자유게시판</title>
 <meta name="description" content="오토웹툰 자유게시판 — 잘 안 되는 작품, 고쳤으면 하는 것, 궁금한 것을 남겨 주세요.">
@@ -18,6 +18,8 @@
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; word-break:keep-all;
     font:400 16px/1.6 "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  /* 띄어쓰기가 없는 말은 글자 사이에서 줄을 바꾼다 */
+  html:lang(ja) body, html:lang(zh) body, html:lang(th) body { word-break:normal; overflow-wrap:anywhere; }
   a { color:inherit; text-decoration:none; }
   button { font:inherit; cursor:pointer; }
   [hidden] { display:none !important; }
@@ -56,6 +58,9 @@
     .lang { margin-left:auto; }
   }
   @media (max-width:340px) { #brand { display:none; } }
+  /* 로그인·로그아웃 글자가 긴 나라 말은 좁은 폰에서 로고 그림만 */
+  @media (max-width:420px) { html:not(:lang(ko)):not(:lang(en)) #brand { display:none; } }
+  .top .btn { flex:none; white-space:nowrap; }
   main { max-width:860px; margin:0 auto; padding:24px 16px 80px; }
 
   .top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 0 14px; border-bottom:2px solid var(--ink); }
@@ -107,6 +112,7 @@
   .f input.big { font-size:18px; font-weight:700; padding:11px 12px; }
   .fl { display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; }
   .fl .fll { flex:0 0 40px; padding-top:12px; font-size:15px; font-weight:700; color:var(--sub); }
+  html:not(:lang(ko)):not(:lang(en)) .fl .fll { flex-basis:56px; }
   .fl input, .fl textarea { flex:1; min-width:0; }
   .bar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; flex-wrap:wrap; }
   .count { color:var(--muted); font-size:13px; }
@@ -158,8 +164,9 @@
   const API = 'https://autowebtoon-key.lovesjy201.workers.dev';
   const Q = new URLSearchParams(location.search);
   const en = AW_EN;
-  const L = en ? 'en' : 'ko';
-  const T = en ? {
+  const L = AW_LANG, DB = en ? 'en' : 'ko';   // DB: 글이 쌓이는 게시판은 한국어·영어 둘. 다른 나라 말 화면은 영어 게시판을 같이 쓴다
+  const T = en ? awText({
+    how: 'How it works', install: 'Install', faq: 'FAQ',
     title: 'AutoWebtoon board', board: 'Board', home: 'AutoWebtoon', write: 'Write', notice: 'Notice', admin: 'Admin', guest: 'Guest',
     empty: 'No posts yet. Be the first to write one.', nores: 'No posts found.', loading: 'Loading…', loadfail: 'Could not load the board.',
     fTitle: 'Title', fAll: 'Title + text', search: 'Search', searchPh: 'Search words',
@@ -169,7 +176,7 @@
     short: 'Please write a little more.', link: 'Posts with links (http, www, .com…) cannot be posted.', limit: 'Please try again later.', row: 'No posting twice in a row. You can write again after someone else does.',
     login: 'Please sign in again.', gone: 'This post was deleted.', notmine: 'You can only delete your own posts.', fail: 'Something went wrong. Please try again.',
     foot: 'Posts with links are blocked. Posts that hurt others may be removed.', priv: 'Privacy'
-  } : {
+  }, 'board') : {
     title: '오토웹툰 자유게시판', board: '자유게시판', home: '오토웹툰', write: '글쓰기', notice: '공지', admin: '운영자', guest: '손님',
     empty: '아직 글이 없어요. 처음으로 남겨 주세요.', nores: '찾는 글이 없어요.', loading: '불러오는 중…', loadfail: '게시판을 불러오지 못했어요.',
     fTitle: '제목', fAll: '제목+내용', search: '찾기', searchPh: '찾을 말을 넣어 주세요',
@@ -182,28 +189,30 @@
   };
   const $ = (id) => document.getElementById(id);
   const app = $('app');
-  document.documentElement.lang = L; document.title = T.title;
+  document.documentElement.lang = AW_HTML; document.title = T.title;
   // 윗줄: 홈페이지 메뉴 그대로. 언어를 바꾸면 그 언어 게시판으로
-  const HOME = en ? 'index-en.html' : 'index.html';
+  const HOME = en ? 'index-' + L + '.html' : 'index.html';
   $('brand').textContent = T.home; $('home').href = HOME;
-  for (const [t, h] of en ? [['How it works', '#how'], ['Install', '#install'], ['FAQ', '#faq']]
+  for (const [t, h] of en ? [[T.how, '#how'], [T.install, '#install'], [T.faq, '#faq']]
       : [['사용법', 'https://www.youtube.com/@autowebtoon/shorts'], ['작동 방식', '#how'], ['설치', '#install'], ['자주 묻는 질문', '#faq']]) {
     const a = document.createElement('a'); a.textContent = t; a.href = h[0] === '#' ? HOME + h : h;
     if (h[0] !== '#') { a.target = '_blank'; a.rel = 'noopener'; }
     $('nav').append(a);
   }
-  $('hboard').textContent = en ? 'Board' : '자유게시판'; $('hboard').href = 'board.html?lang=' + L;
-  $('hlang').innerHTML = en ? '<a href="board.html?lang=ko" lang="ko">한국어</a><span aria-hidden="true">·</span><b>English</b>'
+  $('hboard').textContent = T.board; $('hboard').href = 'board.html?lang=' + L;
+  const NAME = { id: 'Indonesia', tw: '繁體中文', th: 'ไทย', es: 'Español', fr: 'Français', de: 'Deutsch', pt: 'Português', ja: '日本語' }[L];
+  $('hlang').innerHTML = NAME ? '<a href="board.html?lang=en" lang="en">English</a><span aria-hidden="true">·</span><b>' + NAME + '</b>'
+    : en ? '<a href="board.html?lang=ko" lang="ko">한국어</a><span aria-hidden="true">·</span><b>English</b>'
     : '<b>한국어</b><span aria-hidden="true">·</span><a href="board.html?lang=en" lang="en">English</a>';
-  $('hinstall').textContent = en ? 'Install' : '설치하기'; $('hinstall').href = HOME + '#install';
+  $('hinstall').textContent = en ? T.install : '설치하기'; $('hinstall').href = HOME + '#install';
   $('foot').textContent = T.foot; $('priv').textContent = T.priv;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const link = (params) => { const u = new URLSearchParams({ lang: L, ...params }); return 'board.html?' + u; };
   // 운영자 공지 본문의 https 주소만 눌리게(11-29 테스터 모집 공지). 손님 글은 그대로 글자로만 — 광고 링크 막기
   const linked = (cls, text) => { const d = el('div', cls); String(text).split(/(https:\/\/[^\s<>"]+)/).forEach((s, i) => { if (i % 2) { const a = el('a', null, s); a.href = s; a.target = '_blank'; a.rel = 'noopener'; d.append(a); } else d.append(s); }); return d; };
   const day = (t) => { const d = new Date(t), now = new Date(); return d.toDateString() === now.toDateString()
-      ? d.toLocaleTimeString(en ? 'en-US' : 'ko-KR', { hour: '2-digit', minute: '2-digit' })
-      : d.toLocaleDateString(en ? 'en-US' : 'ko-KR', { year: 'numeric', month: 'numeric', day: 'numeric' }); };
+      ? d.toLocaleTimeString(AW_LOC, { hour: '2-digit', minute: '2-digit' })
+      : d.toLocaleDateString(AW_LOC, { year: 'numeric', month: 'numeric', day: 'numeric' }); };
   const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   const BUB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>';
 
@@ -230,7 +239,7 @@
     box.querySelector('.lmsg1').textContent = T.signin;
     const f = box.querySelector('.mform'), id = f.querySelector('.mid'), pw = f.querySelector('.mpw'), jn = f.querySelector('.mjoin');
     f.noValidate = true; getCfg().then((c) => { f.hidden = !c.join; }); f.querySelector('.mor').textContent = T.mor; id.placeholder = T.mid; pw.placeholder = T.mpw; f.querySelector('.mgo').textContent = T.mgo;
-    jn.textContent = T.mjoin; jn.href = 'login.html?ext=0&from=board&lang=' + L; jn.target = '_blank'; jn.rel = 'noopener';
+    jn.textContent = T.mjoin; jn.href = 'login.html?ext=0&from=board&lx=1&lang=' + L; jn.target = '_blank'; jn.rel = 'noopener';
     f.onsubmit = async (e) => {
       e.preventDefault(); const b = f.querySelector('.mgo'), u = id.value.trim().toLowerCase(); b.disabled = true;
       // login.html의 pwHash와 같은 셈이어야 한다
@@ -242,7 +251,7 @@
       if (c.clientId) {
         const draw = () => {
           google.accounts.id.initialize({ client_id: c.clientId, callback: (res) => signin('/board/google', { credential: res.credential }, box), ux_mode: 'popup', auto_select: true });
-          google.accounts.id.renderButton(box.querySelector('.gbtn'), { theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', locale: L, width: 300 });
+          google.accounts.id.renderButton(box.querySelector('.gbtn'), { theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', locale: AW_GLOC, width: 300 });
           // 브라우저에 구글 계정이 로그인돼 있으면 단추 없이 그 계정으로 저절로(사장님 2026-11-29 "로그인돼 있는 사람은 또 묻지 마"). 한 화면에 한 번만.
           if (!window.awPrompted) { window.awPrompted = true; google.accounts.id.prompt(); }
         };
@@ -288,12 +297,12 @@
   async function showList() {
     const p = Q.get('p') || '1', q = Q.get('q') || '', f = Q.get('f') === 'a' ? 'a' : 't';
     let d;
-    try { d = await (await fetch(API + '/board?' + new URLSearchParams({ p, q, f, lang: L }), { cache: 'no-store' })).json(); } catch (e) { d = null; }
+    try { d = await (await fetch(API + '/board?' + new URLSearchParams({ p, q, f, lang: DB }), { cache: 'no-store' })).json(); } catch (e) { d = null; }
     app.textContent = '';
     const top = el('div', 'top'); const h = el('h1', '', T.board);
     // 저장소 목록은 1분쯤 늦게 바뀐다 → 방금 지운 글은 빼고, 방금 올린 글은 첫 쪽에 끼워서 보여 준다
     const gone = delList(), ok = !!(d && d.ok);
-    const fresh = ok && d.page === 1 && !q ? newList().filter((n) => n.lang === L && !gone.includes(n.id) && !d.posts.some((x) => x.id === n.id)) : [];
+    const fresh = ok && d.page === 1 && !q ? newList().filter((n) => n.lang === DB && !gone.includes(n.id) && !d.posts.some((x) => x.id === n.id)) : [];
     if (ok) h.append(el('small', '', '(' + (d.total + d.notices.length + fresh.length).toLocaleString() + ')'));
     top.append(h); app.append(top);
     if (!ok) { app.append(el('p', 'empty', T.loadfail)); return; }
@@ -411,10 +420,10 @@
     fm.append(line(T.tTitle, ti), line(T.tText, tx), hp, bar, msg, asLine());
     fm.onsubmit = async (e) => {
       e.preventDefault(); sb.disabled = true; msg.textContent = '';
-      const r = await send('/board', { title: ti.value, text: tx.value, website: hpi.value, lang: L });
+      const r = await send('/board', { title: ti.value, text: tx.value, website: hpi.value, lang: DB });
       sb.disabled = false;
       // 올리면 바로 목록으로. 뒤로 가기를 눌러도 쓰던 칸으로 안 돌아오게 replace
-      if (r.ok) { if (r.id) markNew({ id: r.id, title: ti.value.replace(/\s+/g, ' ').trim(), name: nick(), t: Date.now(), lang: L }); location.replace(link({})); }
+      if (r.ok) { if (r.id) markNew({ id: r.id, title: ti.value.replace(/\s+/g, ' ').trim(), name: nick(), t: Date.now(), lang: DB }); location.replace(link({})); }
       else { msg.textContent = T[r.reason] || T.fail; if (r.reason === 'login' || r.reason === 'nonick') showWrite(); }
     };
     app.append(fm); ti.focus();
