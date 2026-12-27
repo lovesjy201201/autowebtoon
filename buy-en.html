@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.hostname==='lovesjy201201.github.io')location.replace('https://autowebtoon.com'+location.pathname.replace(/^\/autowebtoon/,'')+location.search+location.hash)</script>
+<script src="lang.js?v=2" data-more="pay"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoWebtoon Checkout</title>
 <meta name="description" content="AutoWebtoon license. One key for your phone (iPhone or Android) and PC, $1.49. Pay once with PayPal.">
@@ -72,6 +73,27 @@
   const KEY_SERVER = 'https://autowebtoon-key.lovesjy201.workers.dev';   // PayPal order + key server
   const $ = (id) => document.getElementById(id);
   const q = new URLSearchParams(location.search);
+  // Other languages: lang/pay-<code>.js (picked by lang.js). Missing texts, or a file that did not load, stay English. Price, order and key server calls are the same in every language
+  const T = Object.assign({
+    sale: (d) => 'Launch sale' + (d ? ' until ' + d : ''),
+    has: 'This account already has a license, so there is no need to buy again.', has1: ' Sign in with the same account on the device you want to use.', has2: ' Enter your order ID below to see it again.',
+    auto: 'Pay once, use it forever. No subscription. Your license is saved to the account you signed in with and turns on by itself after payment.',
+    finishing: 'Finishing your payment…', declined: 'Your payment method was declined. Please try another one.',
+    pending: (o) => 'PayPal is still reviewing this payment. Your key will be ready once PayPal completes it — please contact us with your PayPal receipt (order ' + o + ').',
+    failed: 'The payment did not go through. If you were charged, contact us with your PayPal receipt.', canceled: 'Payment canceled.',
+    wrong: 'Something went wrong. Please try again in a moment.', load: 'Could not load checkout. Please reopen this page in a moment.'
+  }, window.AW_T && AW_T.buy);
+  const L = T.h1 ? AW_LANG : 'en';   // T.h1 exists only when a translation loaded
+  if (L !== 'en') {
+    const plan = document.querySelector('.plan'), form = document.querySelector('form.again'), set = (e, k) => { e.textContent = T[k]; };
+    document.documentElement.lang = AW_HTML; document.title = T.title;
+    set(document.querySelector('h1'), 'h1'); set($('lead'), 'lead'); set(plan.firstElementChild, 'p1'); set(plan.lastElementChild, 'p2'); set(document.querySelector('.tip'), 'tip'); set($('again'), 'again'); set(form.querySelector('button'), 'get');
+    document.querySelector('.plans').setAttribute('aria-label', T.group); form.orderId.placeholder = T.ph; form.orderId.setAttribute('aria-label', T.order);
+    const en = new URLSearchParams(q); en.set('lang', 'en');
+    document.querySelector('.fine').innerHTML = T.fine.replace('terms-en.html', 'terms-en.html?lang=' + L) + ' · <a id="toen" lang="en">English</a>';
+    $('toen').href = 'buy-en.html?' + en;
+    document.querySelector('.logo').href = 'index-' + L + '.html';
+  }
   const BACK = q.get('back') || '';   // the webtoon episode the purchase started from (passed by the extension)
   // ad/influencer tag the visitor arrived with (?ref=, kept 30 days); the key server stores it with the order
   const REF = (() => { try { const r = q.get('ref'); if (r && /^[a-z0-9_-]{1,24}$/i.test(r)) return r.toLowerCase(); const o = JSON.parse(localStorage.getItem('aw_ref') || 'null'); return o && Date.now() - o.t < 30 * 864e5 ? o.r : ''; } catch (e) { return ''; } })();
@@ -86,8 +108,8 @@
   } catch (e) {}
   if (TOK) fetch(KEY_SERVER + '/free/use', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: TOK }) }).then((r) => r.json()).then((r) => {
     if (r.reason === 'token') { TOK = ''; return; }
-    if (r.lic) $('lead').textContent = 'This account already has a license, so there is no need to buy again.' + (AUTO ? ' Sign in with the same account on the device you want to use.' : ' Enter your order ID below to see it again.');
-    else if (AUTO) $('lead').textContent = 'Pay once, use it forever. No subscription. Your license is saved to the account you signed in with and turns on by itself after payment.';
+    if (r.lic) $('lead').textContent = T.has + (AUTO ? T.has1 : T.has2);
+    else if (AUTO) $('lead').textContent = T.auto;
   }).catch(() => {});
   const PHONE_READY = true;   // set true when the phone (AMO) version is out, together with AMO_URL in index-en.html
   const OPEN = ['a'];
@@ -100,7 +122,7 @@
       const k = b.dataset.plan, now = pr.usd && pr.usd[k], reg = pr.regularUsd && pr.regularUsd[k];
       if (now) b.querySelector('b').innerHTML = pr.saleUsd && reg ? '<s style="opacity:.5;font-weight:400">$' + reg + '</s> $' + now : '$' + now;
     });
-    if (pr.saleUsd) { $('sale').hidden = false; $('sale').textContent = 'Launch sale' + (pr.end ? ' until ' + new Date(pr.end).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : ''); }
+    if (pr.saleUsd) { $('sale').hidden = false; $('sale').textContent = T.sale(pr.end ? new Date(pr.end).toLocaleDateString(L === 'en' ? 'en-US' : AW_LOC, { month: 'long', day: 'numeric' }) : ''); }
   }).catch(() => {});
 
   function pick(p) {
@@ -120,13 +142,15 @@
       // The PayPal client ID lives on the key server, so the page never needs editing when keys change.
       const cfg = await (await fetch(KEY_SERVER + '/paypal/config')).json();
       if (!cfg.clientId) throw new Error('no client id');
-      await new Promise((ok, bad) => {
+      const sdk = (loc) => new Promise((ok, bad) => {
         const s = document.createElement('script');
-        s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=USD&intent=capture&components=buttons&locale=en_US';
+        s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=USD&intent=capture&components=buttons&locale=' + loc;
         s.setAttribute('data-namespace', 'paypalSdk');   // without a namespace the SDK crashed on load (venmo check, startsWith of undefined)
         s.onload = ok; s.onerror = bad;
         document.head.appendChild(s);
       });
+      // PayPal answers 400 to a locale it does not know (es_XC did, 2026-12-27) and no button shows, so fall back to English
+      await sdk({ es: 'es_ES', fr: 'fr_FR', de: 'de_DE', pt: 'pt_BR', id: 'id_ID', tw: 'zh_TW', th: 'th_TH', ja: 'ja_JP' }[L] || 'en_US').catch(() => sdk('en_US'));
       paypalSdk.Buttons({
         style: { layout: 'vertical', shape: 'rect', label: 'pay' },
         createOrder: async () => {
@@ -136,20 +160,20 @@
           return o.id;
         },
         onApprove: async (data) => {
-          $('msg').textContent = 'Finishing your payment…';
+          $('msg').textContent = T.finishing;
           const r = await post('/paypal/capture', { id: data.orderID });
           if (r.orderId) { location.href = KEY_SERVER + '/key?lang=en&orderId=' + encodeURIComponent(r.orderId) + (BACK ? '&back=' + encodeURIComponent(BACK) : ''); return; }
           $('msg').textContent = r.error === 'capture' && r.detail === 'INSTRUMENT_DECLINED'
-            ? 'Your payment method was declined. Please try another one.'
+            ? T.declined
             : r.error === 'pending'
-            ? 'PayPal is still reviewing this payment. Your key will be ready once PayPal completes it — please contact us with your PayPal receipt (order ' + data.orderID + ').'
-            : 'The payment did not go through. If you were charged, contact us with your PayPal receipt.';
+            ? T.pending(data.orderID)
+            : T.failed;
         },
-        onCancel: () => { $('msg').textContent = 'Payment canceled.'; },
-        onError: () => { $('msg').textContent = 'Something went wrong. Please try again in a moment.'; },
+        onCancel: () => { $('msg').textContent = T.canceled; },
+        onError: () => { $('msg').textContent = T.wrong; },
       }).render('#paypal');
     } catch (e) {
-      $('msg').textContent = 'Could not load checkout. Please reopen this page in a moment.';
+      $('msg').textContent = T.load;
     }
   })();
 </script>

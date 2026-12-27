@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script>if(location.hostname==='lovesjy201201.github.io')location.replace('https://autowebtoon.com'+location.pathname.replace(/^\/autowebtoon/,'')+location.search+location.hash)</script>
 <link rel="canonical" href="https://autowebtoon.com/terms-en.html">
+<script src="lang.js?v=2" data-more="pay"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoWebtoon Terms of Use</title>
 <meta name="description" content="AutoWebtoon terms of use and refund policy">
@@ -84,5 +85,17 @@
 
   <p class="date">Effective date: December 1, 2026 (mobile phone billing refunds added December 16) · <a href="index-en.html">Home</a></p>
 </main>
+<script>
+  // Other languages: lang/pay-<code>.js holds the same 30 texts in the same order as this page. If anything is missing, the English above stays
+  (() => {
+    const t = window.AW_T && AW_T.terms, L = window.AW_LANG, els = document.querySelectorAll('main > h1, main > .lead, section h2, section p, section li, main > .date');
+    if (!t || t.length !== els.length) return;
+    els.forEach((e, i) => { e.innerHTML = t[i]; });
+    document.documentElement.lang = AW_HTML; document.title = t[0];
+    document.querySelector('.lang').innerHTML = '<a href="terms.html?lang=ko" lang="ko" hreflang="ko">한국어</a> · <a href="terms-en.html?lang=en" lang="en" hreflang="en">English</a> · <b>' + { es: 'Español', fr: 'Français', de: 'Deutsch', pt: 'Português', id: 'Bahasa Indonesia', tw: '繁體中文', th: 'ไทย', ja: '日本語' }[L] + '</b>';
+    document.querySelectorAll('a[href^="buy-en.html"]').forEach((a) => { a.setAttribute('href', a.getAttribute('href').replace('buy-en.html', 'buy-en.html?lang=' + L)); });
+    document.querySelectorAll('a[href="index-en.html"]').forEach((a) => { a.setAttribute('href', 'index-' + L + '.html'); });
+  })();
+</script>
 </body>
 </html>

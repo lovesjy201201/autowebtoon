@@ -9,13 +9,13 @@ window.AW_EN = (function () {
   var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   return !(tz === 'Asia/Seoul' || /^ko/i.test(navigator.language || ''));
 })();
-/* 게시판·로그인은 나라별 언어로(사장님 2026-12-27): <script src="lang.js" data-more="board|login">
+/* 게시판·로그인은 나라별 언어로(사장님 2026-12-27): <script src="lang.js" data-more="board|login|pay">
    AW_LANG = ko·en·id·tw·th·es·fr·de·pt·ja, 글은 lang/<말>.js 의 AW_T. ①주소의 ?lang= ②홈에서 고른 것(aw_local) ③브라우저 말, 영어 브라우저면 시간대(영어 홈 index-en.html 맨 위와 같은 규칙).
    앱·확장·메일은 한국어가 아니면 다 ?lang=en 으로 여니, 로그인에서는 en 이어도 ②③을 본다. 게시판이 넘긴 것(lx=1)은 그대로 쓴다. */
 (function () {
   var more = document.currentScript.dataset.more, s = location.search;
   if (!more) return;
-  var m = /[?&]lang=(en|ko|id|tw|th|es|fr|de|pt|ja)(&|$)/.exec(s), p = window.AW_EN ? (m && m[1]) || '' : 'ko';
+  var m = /[?&]lang=(en|ko|id|tw|th|es|fr|de|pt|ja)(&|$)/.exec(s), pay = more === 'pay', p = pay ? (m && m[1] !== 'ko' && m[1]) || '' : window.AW_EN ? (m && m[1]) || '' : 'ko';   // pay = 달러 결제(buy-en)·영어 약관(terms-en): 한국 손님이 일부러 열어도 영어
   if (p === 'en' && more === 'login' && !/[?&]lx=1(&|$)/.test(s)) p = '';
   if (!p) try { p = localStorage.getItem('aw_local') || ''; } catch (e) {}
   if (!p && !/bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|kakaotalk-scrap|yeti/i.test(navigator.userAgent)) {
@@ -23,7 +23,7 @@ window.AW_EN = (function () {
     p=/^(id|in)\b/.test(l)?'id':/^zh/.test(l)?'tw':/^th\b/.test(l)?'th':(/^(es|fr|de|pt|ja)\b/.exec(l)||[])[1]||(/^en/.test(l)?({'Asia/Jakarta':'id','Asia/Pontianak':'id','Asia/Makassar':'id','Asia/Jayapura':'id','Asia/Taipei':'tw','Asia/Bangkok':'th','Asia/Tokyo':'ja','Europe/Paris':'fr','Europe/Berlin':'de','Europe/Vienna':'de','Europe/Madrid':'es','Atlantic/Canary':'es','Europe/Lisbon':'pt','Atlantic/Madeira':'pt','Atlantic/Azores':'pt'})[tz]||(/^America\/(Argentina\/.*|Buenos_Aires|Cordoba|Mexico_City|Monterrey|Merida|Cancun|Tijuana|Chihuahua|Hermosillo|Mazatlan|Bogota|Lima|Santiago|Caracas|Guayaquil|Montevideo|Asuncion|La_Paz|Panama|Costa_Rica|Guatemala|El_Salvador|Tegucigalpa|Managua|Santo_Domingo|Havana)$/.test(tz)?'es':/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Rio_Branco|Boa_Vista|Maceio|Araguaina|Santarem|Noronha)$/.test(tz)?'pt':''):'');
   }
   window.AW_LANG = /^(ko|id|tw|th|es|fr|de|pt|ja)$/.test(p) ? p : 'en';
-  if (p !== 'ko' && window.AW_LANG !== 'en') document.write('<script src="lang/' + window.AW_LANG + '.js?v=1"><\/script>');
+  if (p !== 'ko' && window.AW_LANG !== 'en') document.write('<script src="lang/' + (pay ? 'pay-' : '') + window.AW_LANG + '.js?v=1"><\/script>');
 })();
 // 화면에 쓸 글: 영어 위에 그 나라 말을 덮는다(빠진 글은 영어)
 window.awText = function (en, k) { return Object.assign({}, en, window.AW_T && window.AW_T[k]); };
