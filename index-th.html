@@ -635,5 +635,7 @@ navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/tap?b='+b+'
   </div>
 </div>
 <script>if(!window.__awGo&&location.hostname!=='lovesjy201201.github.io'&&new URLSearchParams(location.search).get('installed')==='1'){history.replaceState(null,'',location.pathname);location.replace('https://www.webtoons.com/th/originals')}</script>
+<script>/* 세일 값: 키 서버 /price를 읽어 가격 칸에 보인다. 세일이 끝나거나 못 읽으면 적힌 정가 그대로(12-27) */
+fetch('https://autowebtoon-key.lovesjy201.workers.dev/price',{cache:'no-store'}).then(function(r){return r.json()}).then(function(p){var b=document.querySelector('.pprice');if(b&&p.saleUsd&&+p.usd.a<+p.regularUsd.a)b.innerHTML='<s style="opacity:.45;font-weight:400;font-size:.55em;margin-right:.3em">'+'$'+p.regularUsd.a+'</s>'+'$'+p.usd.a}).catch(function(){});</script>
 </body>
 </html>
