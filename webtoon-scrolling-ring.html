@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* 옛 주소 → 새 주소. 옮기면 들어온 곳이 지워지므로 _f로 들고 간다(방문자 세기가 읽고 주소에서 지움) */if(location.hostname==='lovesjy201201.github.io')(function(){var s=location.search;var f='';try{f=new URL(document.referrer).hostname}catch(e){}if(f&&f!==location.hostname&&!/[?&]_f=/.test(s))s+=(s?'&':'?')+'_f='+encodeURIComponent(f);location.replace('https://autowebtoon.com'+location.pathname.replace(/^\/autowebtoon/,'')+s+location.hash)})()</script>
+<link rel="canonical" href="https://autowebtoon.com/webtoon-scrolling-ring.html">
+<script>/* remember an ad/influencer tag (?ref=) for 30 days so the purchase records it */try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[a-z0-9_-]{1,24}$/i.test(r))localStorage.setItem('aw_ref',JSON.stringify({r:r.toLowerCase(),t:Date.now()}))}catch(e){}</script>
+<script>/* 방문자 세기(사장님만 봄): 브라우저마다 하루 한 번. 들어온 곳(리퍼러) 같이 보냄. 자동 브라우저(webdriver)·?me=1로 표시한 우리 브라우저는 me=1로 보내 서버가 그 주소를 우리 주소로 기억·안 셈 */try{var q=new URLSearchParams(location.search),awFrom=q.get('_f');if(awFrom!==null){q.delete('_f');history.replaceState(history.state,'',location.pathname+(String(q)?'?'+q:'')+location.hash)}if(q.get('me')==='1')localStorage.setItem('aw_me','1');var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var me=localStorage.getItem('aw_me')==='1';if(!navigator.webdriver&&(q.get('me')==='1'||localStorage.getItem('aw_v')!==d)){var f='';try{f=awFrom||new URL(document.referrer).hostname;if(f===location.hostname||f==='lovesjy201201.github.io')f=''}catch(e){}localStorage.setItem('aw_v',d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/visit?p=en&ref='+encodeURIComponent(q.get('ref')||'')+'&from='+encodeURIComponent(f)+(me?'&me=1':''))}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webtoon scrolling ring or auto scroll: which should you get?</title>
+<meta name="description" content="Thinking about a Bluetooth scrolling ring for webtoons? Check how far one click moves, whether it works in your app, and when auto scroll is the easier choice.">
+<meta property="og:title" content="Webtoon scrolling ring or auto scroll: which should you get?">
+<meta property="og:description" content="Thinking about a Bluetooth scrolling ring for webtoons? Check how far one click moves, whether it works in your app, and when auto scroll is the easier choice.">
+<meta property="og:image" content="https://autowebtoon.com/pc_real_en.webp">
+<meta property="og:type" content="article">
+<link rel="icon" href="icon-128.png?v=26">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --bg:#fff; --soft:#f4f4f6; --line:#e8e8ec; --ink:#191f28; --sub:#4e5968; --muted:#8b95a1; --accent:#3B3FC4; --accent-ink:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101013; --soft:#1a1a1f; --line:#2a2a31; --ink:#f2f3f5; --sub:#b0b8c1; --muted:#8b95a1; --accent:#7f83f2; --accent-ink:#0f1020; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+    font:400 18px/1.75 "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
+  a { color:var(--accent); }
+  ol li { margin:0 0 8px; }
+  img { display:block; max-width:100%; height:auto; border-radius:14px; border:1px solid var(--line); margin:8px auto 32px; }
+  header { border-bottom:1px solid var(--line); }
+  header .in { max-width:760px; margin:0 auto; padding:14px 16px; display:flex; align-items:center; gap:10px; }
+  header img { width:30px; height:30px; margin:0; border:0; border-radius:8px; }
+  header a { color:var(--ink); text-decoration:none; font-weight:700; }
+  main { max-width:760px; margin:0 auto; padding:36px 16px 80px; }
+  h1 { font-size:34px; line-height:1.3; margin:0 0 18px; letter-spacing:-.02em; }
+  .lead { font-size:20px; color:var(--sub); margin:0 0 28px; }
+  h2 { font-size:26px; line-height:1.35; margin:64px 0 18px; letter-spacing:-.01em; }
+  h3 { font-size:21px; margin:40px 0 12px; }
+  p { margin:0 0 20px; }
+  ul { padding-left:22px; margin:0 0 24px; } li { margin:0 0 8px; }
+  ol { padding-left:24px; margin:0 0 20px; } ol li { margin:0 0 12px; }
+  .box { background:var(--soft); border-radius:16px; padding:22px 22px 6px; margin:0 0 24px; }
+  .go { margin-right:8px !important; } .go { display:inline-block; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:700;
+    padding:12px 20px; border-radius:12px; margin:4px 0 20px; }
+  .note { color:var(--sub); font-size:16px; }
+  .phone { max-width:330px; }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; }
+  footer .in { max-width:760px; margin:0 auto; padding:24px 16px 40px; }
+  @media (max-width:600px) { h1 { font-size:28px; } h2 { font-size:23px; } body { font-size:17px; } }
+  header .in { justify-content:flex-start; }
+  header nav { margin-left:auto; display:flex; gap:18px; font-size:15px; }
+  header nav a { font-weight:500; color:var(--sub); }
+  .date { color:var(--muted); font-size:15px; margin:0 0 8px; }
+  .card { display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin:0 0 24px; }
+  .card:hover { border-color:var(--accent); }
+  .card img { margin:0; border:0; border-radius:0; width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .card div { padding:18px 22px 6px; }
+  .card h2 { font-size:22px; margin:0 0 8px; }
+  .card p { color:var(--sub); font-size:16px; }
+  video { display:block; max-width:330px; width:100%; margin:8px auto 32px; border-radius:14px; border:1px solid var(--line); }
+  .cta { background:var(--soft); border-radius:18px; padding:24px; margin:48px 0 0; }
+  .yt { display:block; width:100%; max-width:330px; aspect-ratio:9/16; margin:8px auto 32px; border:0; border-radius:14px; }
+  .vs { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 32px; }
+  .vs figure { margin:0; background:var(--soft); border-radius:18px; padding:20px 16px 18px; text-align:center; }
+  .vs svg { display:block; width:100%; max-width:230px; height:auto; margin:0 auto 14px; }
+  .vs b { display:block; font-size:19px; line-height:1.4; } .vs span { display:block; color:var(--sub); font-size:16px; line-height:1.5; margin-top:4px; }
+  .s { fill:none; stroke:var(--ink); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; } .f { fill:var(--bg); } .c { fill:var(--line); } .a { fill:var(--accent); } .al { fill:none; stroke:var(--accent); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+  .roll { animation:roll 6s ease-in-out infinite; } @keyframes roll { 0%,28% { transform:translateY(0) } 36%,62% { transform:translateY(-74px) } 70%,94% { transform:translateY(-148px) } 100% { transform:translateY(0) } }
+  .press { animation:press 6s ease-in-out infinite; transform-origin:52px 136px; } @keyframes press { 0%,26%,40%,60%,74%,100% { transform:scale(1) } 31%,65% { transform:scale(.8) } }
+  .flow { animation:flow 7s linear infinite; } @keyframes flow { to { transform:translateY(-148px) } }
+  @media (prefers-reduced-motion:reduce) { .flow,.roll,.press { animation:none; } }
+  .cmp { width:100%; border-collapse:collapse; margin:0 0 28px; font-size:16.5px; line-height:1.55; table-layout:fixed; word-break:keep-all; }
+  .cmp th,.cmp td { padding:14px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .cmp thead th { border-bottom:2px solid var(--ink); } .cmp th:first-child { width:24%; color:var(--sub); font-weight:600; } .cmp .us { background:var(--soft); }
+  @media (max-width:600px) { .vs { gap:10px; } .vs figure { padding:16px 10px 14px; } .vs b { font-size:17px; } .vs span { font-size:15px; } .cmp { font-size:14px; } .cmp th,.cmp td { padding:12px 5px; } .cmp th:first-child { width:17%; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will a scrolling ring work in the WEBTOON app?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the ring and on your phone. Look for a review from someone with the same phone who used it in the app you read in."}}, {"@type": "Question", "name": "Why does my ring skip panels?", "acceptedAnswer": {"@type": "Answer", "text": "Many rings are made for short videos, so one click sends one long swipe. On a webtoon that can carry you past a panel or two. A scroll wheel, or a setting for smaller steps, helps."}}, {"@type": "Question", "name": "Can I read webtoons hands-free without a ring?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. AutoWebtoon stops on each panel and then moves to the next one. You tap once to start and once to pause."}}, {"@type": "Question", "name": "Is AutoWebtoon free?", "acceptedAnswer": {"@type": "Answer", "text": "The first 5 episodes are free. After that it is a one-time payment, not a subscription."}}]}</script>
+</head>
+<body>
+<header><div class="in"><img src="icon-128.png?v=26" alt=""><a href="index-en.html">AutoWebtoon</a><nav><a href="blog-en.html">Blog</a><a href="index-en.html#install">Install</a></nav></div></header>
+<main>
+  <p class="date">December 28, 2026 · AutoWebtoon Blog</p>
+  <h1>Webtoon scrolling ring or auto scroll?</h1>
+  <p class="lead">A ring lets you keep your phone on a stand and scroll with your thumb. Auto scroll moves the comic for you. Here is how to tell which one fits the way you read.</p>
+
+  <div class="vs">
+    <figure><svg viewBox="0 0 230 200" role="img" aria-label="A remote button moving a comic down one press at a time"><clipPath id="p1"><rect x="124" y="14" width="92" height="172" rx="12"/></clipPath><rect class="f" x="124" y="14" width="92" height="172" rx="12"/><g clip-path="url(#p1)"><g class="roll"><rect class="c" x="134" y="28" width="72" height="64" rx="5"/><rect class="c" x="134" y="102" width="72" height="64" rx="5"/><rect class="c" x="134" y="176" width="72" height="64" rx="5"/><rect class="c" x="134" y="250" width="72" height="64" rx="5"/><ellipse class="f" cx="182" cy="46" rx="18" ry="10"/><ellipse class="f" cx="158" cy="122" rx="18" ry="10"/><ellipse class="f" cx="182" cy="196" rx="18" ry="10"/></g></g><rect class="s" x="124" y="14" width="92" height="172" rx="12"/><rect class="f" x="30" y="66" width="44" height="112" rx="22"/><rect class="s" x="30" y="66" width="44" height="112" rx="22"/><path class="s" d="M46 88v14M52 86v18M58 88v14"/><circle class="a press" cx="52" cy="136" r="12"/><path class="al" d="M88 96q8 10 0 20M98 88q14 18 0 36"/></svg><b>Scrolling ring</b><span>Moves when you press</span></figure>
+    <figure><svg viewBox="0 0 230 200" role="img" aria-label="A comic stopping on each panel before it moves on"><clipPath id="p2"><rect x="69" y="14" width="92" height="172" rx="12"/></clipPath><rect class="f" x="69" y="14" width="92" height="172" rx="12"/><g clip-path="url(#p2)"><g class="roll"><rect class="c" x="79" y="28" width="72" height="64" rx="5"/><rect class="c" x="79" y="102" width="72" height="64" rx="5"/><rect class="c" x="79" y="176" width="72" height="64" rx="5"/><rect class="c" x="79" y="250" width="72" height="64" rx="5"/><rect class="c" x="79" y="324" width="72" height="64" rx="5"/><ellipse class="f" cx="127" cy="46" rx="18" ry="10"/><ellipse class="f" cx="103" cy="122" rx="18" ry="10"/><ellipse class="f" cx="127" cy="194" rx="18" ry="10"/><ellipse class="f" cx="103" cy="270" rx="18" ry="10"/></g></g><rect class="s" x="69" y="14" width="92" height="172" rx="12"/></svg><b>Auto scroll</b><span>Moves on its own</span></figure>
+  </div>
+
+  <div class="box">
+    <p><b>The short answer</b></p>
+    <ul>
+      <li><b>Get a ring</b> if you like deciding when each panel moves, or you also want it for ebooks and videos.</li>
+      <li><b>Use auto scroll</b> if you'd rather not press anything, like when you're eating or your thumb hurts.</li>
+      <li>Not sure? Try auto scroll on a few episodes before you buy a ring.</li>
+    </ul>
+  </div>
+  <p class="note">We make AutoWebtoon, an auto scroll app for webtoons. We haven't tested scrolling rings ourselves, so this page doesn't recommend a model.</p>
+
+  <h2>Side by side</h2>
+  <table class="cmp">
+    <thead><tr><th scope="col"></th><th scope="col">Scrolling ring</th><th scope="col" class="us">Auto scroll (Auto<wbr>Webtoon)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Your hands</th><td>One press or wheel turn per move</td><td class="us">One tap to start, one to pause</td></tr>
+      <tr><th scope="row">Pace</th><td>Whenever you press</td><td class="us">Stops on each panel, longer when there's more to read</td></tr>
+      <tr><th scope="row">Works in</th><td>Depends on the ring, the phone and the app</td><td class="us">The AutoWebtoon app on Android, Safari on iPhone, Chrome and Firefox on PC</td></tr>
+      <tr><th scope="row">Other uses</th><td>Often ebooks and short videos too</td><td class="us">Panel stops are for webtoons only. The Android app also has regular auto scroll for other apps</td></tr>
+      <tr><th scope="row">Upkeep</th><td>Charging and Bluetooth pairing</td><td class="us">Install once and sign in once</td></tr>
+      <tr><th scope="row">Cost</th><td>Varies by product</td><td class="us">First 5 episodes free, then one payment</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Before you buy a scrolling ring</h2>
+  <ul>
+    <li><b>How far does one click move?</b> This matters most. A ring made for short videos sends one long swipe, which can jump past panels in a webtoon. Look for a scroll wheel, or a listing that mentions small steps.</li>
+    <li><b>Does it work with your phone?</b> The same ring can behave differently on iPhone and Android.</li>
+    <li><b>Has anyone used it in your app?</b> Search the reviews for the app you read in.</li>
+    <li><b>Does it fall asleep?</b> Some remotes take a few seconds to wake up after a pause.</li>
+    <li><b>Can you return it?</b> You won't know how it feels on long episodes until you try it.</li>
+  </ul>
+
+  <h2>When auto scroll is easier</h2>
+  <p>With a ring you still press once for every move. Auto scroll takes that away, but regular auto scroll has its own problem: it runs at one speed, so long dialogue slides off before you finish.</p>
+  <p>AutoWebtoon stops on each panel instead. It waits longer when there's a lot of text, then moves to the next one. The video below shows both.</p>
+  <video src="cmp_demo_en.mp4" poster="cmp_demo_en.jpg" muted loop playsinline controls preload="none" width="540" height="960" aria-label="Regular auto scroll next to AutoWebtoon"></video>
+
+  <h2>Try it before you buy a ring</h2>
+  <h3>Android</h3>
+  <ol>
+    <li>Get <a href="https://play.google.com/store/apps/details?id=com.autowebtoon.app" target="_blank" rel="noopener">AutoWebtoon on Google Play</a>.</li>
+    <li>Open an episode in the AutoWebtoon app.</li>
+    <li>Tap the comic once to start. Tap again to pause.</li>
+  </ol>
+  <h3>iPhone</h3>
+  <ol>
+    <li>Get <a href="https://apps.apple.com/app/id6838214464" target="_blank" rel="noopener">AutoWebtoon on the App Store</a>.</li>
+    <li>Open the app, tap <b>Open Safari settings</b> and turn on the switch.</li>
+    <li>Open an episode on webtoons.com in Safari.</li>
+  </ol>
+  <p>Reading in another Android app? The Android app also has <a href="webtoon-app-auto-scroll-en.html">regular auto scroll</a> that runs at a steady speed.</p>
+
+  <h2>Questions</h2>
+  <h3>Will a scrolling ring work in the WEBTOON app?</h3>
+  <p>It depends on the ring and on your phone. Look for a review from someone with the same phone who used it in the app you read in.</p>
+  <h3>Why does my ring skip panels?</h3>
+  <p>Many rings are made for short videos, so one click sends one long swipe. On a webtoon that can carry you past a panel or two. A scroll wheel, or a setting for smaller steps, helps.</p>
+  <h3>Can I read webtoons hands-free without a ring?</h3>
+  <p>Yes. AutoWebtoon stops on each panel and then moves to the next one. You tap once to start and once to pause.</p>
+  <h3>Is AutoWebtoon free?</h3>
+  <p>The first 5 episodes are free. After that it is a one-time payment, not a subscription.</p>
+
+  <div class="cta">
+    <p><b>Try it on the next episode you read.</b></p>
+    <a class="go" href="https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp" target="_blank" rel="noopener">Chrome</a>
+    <a class="go" href="https://addons.mozilla.org/firefox/addon/autowebtoon/" target="_blank" rel="noopener">Firefox</a>
+    <a class="go" href="https://play.google.com/store/apps/details?id=com.autowebtoon.app" target="_blank" rel="noopener">Google Play</a>
+    <a class="go" href="https://apps.apple.com/app/id6838214464" target="_blank" rel="noopener">App Store</a>
+  </div>
+</main>
+<footer><div class="in">AutoWebtoon · <a href="blog-en.html">Blog</a> · <a href="terms-en.html">Terms</a> · <a href="privacy.html#en">Privacy</a> · <a href="board.html?lang=en">Board</a></div></footer>
+<script>/* 설치 단추 누른 수 세기(사장님만 봄): 브라우저마다 하루에 단추 하나당 한 번. 자동 브라우저·?me=1 사장님 브라우저는 안 셈 */
+document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,b='';
+if(/chromewebstore\.google\.com/.test(h))b='cws';else if(/addons\.mozilla\.org/.test(h))b='amo';else if(/^intent:/.test(h))b='fxopen';else if(/play\.google\.com\/.*org\.mozilla\.firefox/.test(h))b='fxget';else if(/apps\.apple\.com/.test(h))b='ios';else if(/play\.google\.com\/.*com\.autowebtoon\.app/.test(h))b='play';
+/* 어느 홍보·어느 글에서 설치했는지 스토어 통계에 보이게 꼬리표를 붙인다(12-25). 앱스토어는 이런 꼬리표를 안 받아 그대로 */
+if((b==='play'||b==='cws')&&!/[?&](referrer|utm_source)=/.test(h)){var z='site';try{var w=JSON.parse(localStorage.getItem('aw_ref')||'null');if(w&&Date.now()-w.t<2592e6)z=w.r}catch(_){}
+var m='utm_source='+encodeURIComponent(z)+'&utm_medium=site&utm_campaign='+(location.pathname.replace(/^.*\//,'').replace(/\.html$/,'')||'index');a.href=h+(h.indexOf('?')<0?'?':'&')+(b==='play'?'referrer='+encodeURIComponent(m):m)}
+if(!b||navigator.webdriver||localStorage.getItem('aw_me')==='1')return;var d=new Date(Date.now()+324e5).toISOString().slice(0,10),k='aw_t_'+b;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);
+var r='';try{var x=JSON.parse(localStorage.getItem('aw_ref')||'null');if(x&&Date.now()-x.t<2592e6)r=x.r}catch(_){}
+navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/tap?b='+b+'&ref='+encodeURIComponent(r))}catch(_){}},true);</script>
+</body>
+</html>
