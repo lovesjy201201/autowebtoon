@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* 옛 주소 → 새 주소. 옮기면 들어온 곳이 지워지므로 _f로 들고 간다(방문자 세기가 읽고 주소에서 지움) */if(location.hostname==='lovesjy201201.github.io')(function(){var s=location.search;var f='';try{f=new URL(document.referrer).hostname}catch(e){}if(f&&f!==location.hostname&&!/[?&]_f=/.test(s))s+=(s?'&':'?')+'_f='+encodeURIComponent(f);location.replace('https://autowebtoon.com'+location.pathname.replace(/^\/autowebtoon/,'')+s+location.hash)})()</script>
+<link rel="canonical" href="https://autowebtoon.com/iphone-auto-scroll-en.html">
+<script>/* remember an ad/influencer tag (?ref=) for 30 days so the purchase records it */try{var r=new URLSearchParams(location.search).get('ref');if(r&&/^[a-z0-9_-]{1,24}$/i.test(r))localStorage.setItem('aw_ref',JSON.stringify({r:r.toLowerCase(),t:Date.now()}))}catch(e){}</script>
+<script>/* 방문자 세기(사장님만 봄): 브라우저마다 하루 한 번. 들어온 곳(리퍼러) 같이 보냄. 자동 브라우저(webdriver)·?me=1로 표시한 우리 브라우저는 me=1로 보내 서버가 그 주소를 우리 주소로 기억·안 셈 */try{var q=new URLSearchParams(location.search),awFrom=q.get('_f');if(awFrom!==null){q.delete('_f');history.replaceState(history.state,'',location.pathname+(String(q)?'?'+q:'')+location.hash)}if(q.get('me')==='1')localStorage.setItem('aw_me','1');var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var me=localStorage.getItem('aw_me')==='1';if(!navigator.webdriver&&(q.get('me')==='1'||localStorage.getItem('aw_v')!==d)){var f='';try{f=awFrom||new URL(document.referrer).hostname;if(f===location.hostname||f==='lovesjy201201.github.io')f=''}catch(e){}localStorage.setItem('aw_v',d);navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/visit?p=en&ref='+encodeURIComponent(q.get('ref')||'')+'&from='+encodeURIComponent(f)+(me?'&me=1':''))}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to auto scroll on iPhone: Safari, voice and webtoons</title>
+<meta name="description" content="iPhone has no simple auto scroll switch that we could find. Here is what works: Voice Control, Head Tracking on iOS 26, Safari extensions, and a way to read webtoons hands-free.">
+<meta property="og:title" content="How to auto scroll on iPhone: Safari, voice and webtoons">
+<meta property="og:description" content="iPhone has no simple auto scroll switch that we could find. Here is what works: Voice Control, Head Tracking on iOS 26, Safari extensions, and a way to read webtoons hands-free.">
+<meta property="og:image" content="https://autowebtoon.com/pc_real_en.webp">
+<meta property="og:type" content="article">
+<link rel="icon" href="icon-128.png?v=26">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --bg:#fff; --soft:#f4f4f6; --line:#e8e8ec; --ink:#191f28; --sub:#4e5968; --muted:#8b95a1; --accent:#3B3FC4; --accent-ink:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101013; --soft:#1a1a1f; --line:#2a2a31; --ink:#f2f3f5; --sub:#b0b8c1; --muted:#8b95a1; --accent:#7f83f2; --accent-ink:#0f1020; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+    font:400 18px/1.75 "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
+  a { color:var(--accent); }
+  ol li { margin:0 0 8px; }
+  img { display:block; max-width:100%; height:auto; border-radius:14px; border:1px solid var(--line); margin:8px auto 32px; }
+  header { border-bottom:1px solid var(--line); }
+  header .in { max-width:760px; margin:0 auto; padding:14px 16px; display:flex; align-items:center; gap:10px; }
+  header img { width:30px; height:30px; margin:0; border:0; border-radius:8px; }
+  header a { color:var(--ink); text-decoration:none; font-weight:700; }
+  main { max-width:760px; margin:0 auto; padding:36px 16px 80px; }
+  h1 { font-size:34px; line-height:1.3; margin:0 0 18px; letter-spacing:-.02em; }
+  .lead { font-size:20px; color:var(--sub); margin:0 0 28px; }
+  h2 { font-size:26px; line-height:1.35; margin:64px 0 18px; letter-spacing:-.01em; }
+  h3 { font-size:21px; margin:40px 0 12px; }
+  p { margin:0 0 20px; }
+  ul { padding-left:22px; margin:0 0 24px; } li { margin:0 0 8px; }
+  ol { padding-left:24px; margin:0 0 20px; } ol li { margin:0 0 12px; }
+  .box { background:var(--soft); border-radius:16px; padding:22px 22px 6px; margin:0 0 24px; }
+  .go { margin-right:8px !important; } .go { display:inline-block; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:700;
+    padding:12px 20px; border-radius:12px; margin:4px 0 20px; }
+  .note { color:var(--sub); font-size:16px; }
+  .phone { max-width:330px; }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:15px; }
+  footer .in { max-width:760px; margin:0 auto; padding:24px 16px 40px; }
+  @media (max-width:600px) { h1 { font-size:28px; } h2 { font-size:23px; } body { font-size:17px; } }
+  header .in { justify-content:flex-start; }
+  header nav { margin-left:auto; display:flex; gap:18px; font-size:15px; }
+  header nav a { font-weight:500; color:var(--sub); }
+  .date { color:var(--muted); font-size:15px; margin:0 0 8px; }
+  .card { display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin:0 0 24px; }
+  .card:hover { border-color:var(--accent); }
+  .card img { margin:0; border:0; border-radius:0; width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .card div { padding:18px 22px 6px; }
+  .card h2 { font-size:22px; margin:0 0 8px; }
+  .card p { color:var(--sub); font-size:16px; }
+  video { display:block; max-width:330px; width:100%; margin:8px auto 32px; border-radius:14px; border:1px solid var(--line); }
+  .cta { background:var(--soft); border-radius:18px; padding:24px; margin:48px 0 0; }
+  .yt { display:block; width:100%; max-width:330px; aspect-ratio:9/16; margin:8px auto 32px; border:0; border-radius:14px; }
+  .vs { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 32px; }
+  .vs figure { margin:0; background:var(--soft); border-radius:18px; padding:20px 16px 18px; text-align:center; }
+  .vs svg { display:block; width:100%; max-width:230px; height:auto; margin:0 auto 14px; }
+  .vs b { display:block; font-size:19px; line-height:1.4; } .vs span { display:block; color:var(--sub); font-size:16px; line-height:1.5; margin-top:4px; }
+  .s { fill:none; stroke:var(--ink); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; } .f { fill:var(--bg); } .c { fill:var(--line); } .a { fill:var(--accent); } .al { fill:none; stroke:var(--accent); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+  .roll { animation:roll 6s ease-in-out infinite; } @keyframes roll { 0%,28% { transform:translateY(0) } 36%,62% { transform:translateY(-74px) } 70%,94% { transform:translateY(-148px) } 100% { transform:translateY(0) } }
+  .press { animation:press 6s ease-in-out infinite; transform-origin:52px 136px; } @keyframes press { 0%,26%,40%,60%,74%,100% { transform:scale(1) } 31%,65% { transform:scale(.8) } }
+  .flow { animation:flow 7s linear infinite; } @keyframes flow { to { transform:translateY(-148px) } }
+  @media (prefers-reduced-motion:reduce) { .flow,.roll,.press { animation:none; } }
+  .cmp { width:100%; border-collapse:collapse; margin:0 0 28px; font-size:16.5px; line-height:1.55; table-layout:fixed; word-break:keep-all; }
+  .cmp th,.cmp td { padding:14px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .cmp thead th { border-bottom:2px solid var(--ink); } .cmp th:first-child { width:24%; color:var(--sub); font-weight:600; } .cmp .us { background:var(--soft); }
+  @media (max-width:600px) { .vs { gap:10px; } .vs figure { padding:16px 10px 14px; } .vs b { font-size:17px; } .vs span { font-size:15px; } .cmp { font-size:14px; } .cmp th,.cmp td { padding:12px 5px; } .cmp th:first-child { width:17%; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does iPhone have a built-in auto scroll?", "acceptedAnswer": {"@type": "Answer", "text": "We found no setting that keeps a page moving by itself. Voice Control and Head Tracking can scroll for you, one move at a time."}}, {"@type": "Question", "name": "Can an app auto scroll other iPhone apps?", "acceptedAnswer": {"@type": "Answer", "text": "An iPhone app cannot take over the screen of another app and scroll it. That is why auto scroll tools for iPhone work in Safari or inside their own app."}}, {"@type": "Question", "name": "Why does the WEBTOON app open instead of Safari?", "acceptedAnswer": {"@type": "Answer", "text": "Links to webtoons.com can open the app if you have it installed. Type webtoons.com into the Safari address bar instead of tapping a link."}}, {"@type": "Question", "name": "Does AutoWebtoon scroll TikTok or Reels?", "acceptedAnswer": {"@type": "Answer", "text": "Not on iPhone. It works on webtoon sites in Safari. For short videos, try saying \"Swipe up\" with Voice Control."}}, {"@type": "Question", "name": "Is AutoWebtoon free on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "The first 5 episodes are free. After that it is a one-time payment, not a subscription."}}]}</script>
+</head>
+<body>
+<header><div class="in"><img src="icon-128.png?v=26" alt=""><a href="index-en.html">AutoWebtoon</a><nav><a href="blog-en.html">Blog</a><a href="index-en.html#install">Install</a></nav></div></header>
+<main>
+  <p class="date">December 29, 2026 · AutoWebtoon Blog</p>
+  <h1>How to auto scroll on iPhone</h1>
+  <p class="lead">There's no single switch for it that we could find. What works depends on whether you're in Safari or inside an app, so start there.</p>
+
+  <div class="vs">
+    <figure><svg viewBox="0 0 220 180" aria-hidden="true"><rect class="s f" x="58" y="6" width="104" height="168" rx="16"/><path class="s" d="M98 18h24"/><rect class="c" x="72" y="32" width="76" height="54" rx="5"/><rect class="c" x="72" y="94" width="76" height="54" rx="5"/><circle class="a" cx="162" cy="126" r="27"/><rect x="155" y="109" width="14" height="22" rx="7" fill="var(--accent-ink)"/><path d="M149 125a13 13 0 0 0 26 0M162 138v6" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/><path class="s" d="M18 104q8 22 0 44M32 112q5 14 0 28"/></svg><b>Inside an app</b><span>One move each time you ask</span></figure>
+    <figure><svg viewBox="0 0 220 180" aria-hidden="true"><defs><clipPath id="ip"><rect x="66" y="26" width="88" height="126" rx="4"/></clipPath></defs><rect class="s f" x="58" y="6" width="104" height="168" rx="16"/><path class="s" d="M98 18h24"/><g clip-path="url(#ip)"><g class="roll"><rect class="c" x="72" y="32" width="76" height="66" rx="5"/><circle cx="96" cy="58" r="11" fill="var(--bg)"/><rect x="112" y="50" width="28" height="16" rx="8" fill="var(--bg)"/><rect class="c" x="72" y="106" width="76" height="66" rx="5"/><circle cx="96" cy="132" r="11" fill="var(--bg)"/><rect x="112" y="124" width="28" height="16" rx="8" fill="var(--bg)"/><rect class="c" x="72" y="180" width="76" height="66" rx="5"/><circle cx="96" cy="206" r="11" fill="var(--bg)"/><rect x="112" y="198" width="28" height="16" rx="8" fill="var(--bg)"/><rect class="c" x="72" y="254" width="76" height="66" rx="5"/><circle cx="96" cy="280" r="11" fill="var(--bg)"/><rect x="112" y="272" width="28" height="16" rx="8" fill="var(--bg)"/></g></g><path class="al" d="M186 56v64m-13-14 13 14 13-14"/></svg><b>In Safari</b><span>Keeps going by itself</span></figure>
+  </div>
+
+  <div class="box">
+    <p><b>The short answer</b></p>
+    <ul>
+      <li><b>Webtoons</b>: open them in Safari with an extension that stops on each panel. <a href="#webtoon">Steps</a></li>
+      <li><b>Articles and long pages</b>: use a Safari extension made for steady scrolling.</li>
+      <li><b>Any other app</b>: use Voice Control or Head Tracking, one scroll at a time.</li>
+    </ul>
+  </div>
+  <p class="note">We make AutoWebtoon, one of the options below, so we've also said where it won't help.</p>
+
+  <h2>Side by side</h2>
+  <table class="cmp">
+    <thead><tr><th scope="col"></th><th scope="col">Voice Control</th><th scope="col">Safari auto scroll</th><th scope="col" class="us">Auto<wbr>Webtoon</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Works in</th><td>Apps and Safari</td><td>Safari</td><td class="us">Webtoon sites in Safari</td></tr>
+      <tr><th scope="row">Pace</th><td>One move per command</td><td>One steady speed</td><td class="us">Stops on each panel, longer when there's more to read</td></tr>
+      <tr><th scope="row">Setup</th><td>Once, in Settings</td><td>An app from the App Store</td><td class="us">An app, one switch, and a sign-in the first time</td></tr>
+      <tr><th scope="row">Good for</th><td>Messy hands, a quick look</td><td>Articles, recipes, lyrics</td><td class="us">Several webtoon episodes in a row</td></tr>
+    </tbody>
+  </table>
+
+  <h2>1. Voice Control: scroll any app by speaking</h2>
+  <ol>
+    <li>Go to <b>Settings → Accessibility → Voice Control</b> and tap <b>Set Up Voice Control</b>. A short download runs first.</li>
+    <li>Say "Swipe up" to move down the page.</li>
+    <li>Say "Repeat that three times" to go further.</li>
+  </ol>
+  <p>It works in most apps, including ones no scrolling tool can reach. The full command list is in <a href="https://support.apple.com/en-us/111778" target="_blank" rel="noopener">Apple's guide</a>.</p>
+
+  <h2>2. Head Tracking: scroll with your face (iOS 26 and later)</h2>
+  <p>Head Tracking uses the front camera. You can tie an action to a small movement such as raising your eyebrows, and scrolling down is one of the actions.</p>
+  <ol>
+    <li>Go to <b>Settings → Accessibility → Head Tracking</b> and turn it on.</li>
+    <li>Pick a movement, then choose <b>Scroll Down</b> as its action.</li>
+  </ol>
+  <p>A pointer also follows your head while it's on, which takes some getting used to. We haven't used it for long reading ourselves. <a href="https://www.slashgear.com/2005017/ios-26-lets-you-scroll-with-your-tongue-how-do-it" target="_blank" rel="noopener">SlashGear's walkthrough</a> covers the settings.</p>
+
+  <h2>3. Safari extensions: steady scrolling for articles</h2>
+  <p>Search the App Store for "auto scroll Safari" and you'll find several. They move the page at a speed you set. Before you install one, check three things:</p>
+  <ul>
+    <li><b>The price after the trial.</b> Some charge once, others by the week or year.</li>
+    <li><b>Which sites it can read.</b> Safari asks for permission per site. Allow only the ones you need.</li>
+    <li><b>Recent reviews.</b> Safari updates can break older extensions.</li>
+  </ul>
+
+  <h2 id="webtoon">4. Webtoons: stop on each panel</h2>
+  <p>A steady speed is awkward for comics. It rushes the dialogue and crawls through the gaps. <b>AutoWebtoon</b> stops on each panel, waits longer when there's more text, then moves to the next one. This is a real iPhone recording in Safari:</p>
+  <video src="iphone_demo_en.mp4" poster="iphone_demo_en.jpg" muted loop playsinline controls preload="none" width="540" height="1104" aria-label="AutoWebtoon moving through a webtoon panel by panel in Safari on iPhone"></video>
+  <ol>
+    <li>Get <a href="https://apps.apple.com/app/id6838214464" target="_blank" rel="noopener">AutoWebtoon on the App Store</a>.</li>
+    <li>Open the app, tap <b>Open Safari settings</b> and turn on the switch. No button? In Safari, tap <b>≡</b> on the left of the address bar → <b>Manage Extensions</b>.</li>
+    <li>Open an episode on webtoons.com in Safari.</li>
+    <li>Tap the comic once to start and again to pause.</li>
+  </ol>
+  <p>When you pause, a control bar appears. <b>Art</b> sets the time per picture and <b>Text</b> sets the time for dialogue. If lines slip by before you finish, raise Text first.</p>
+
+  <h2>Questions</h2>
+  <h3>Does iPhone have a built-in auto scroll?</h3>
+  <p>We found no setting that keeps a page moving by itself. Voice Control and Head Tracking can scroll for you, one move at a time.</p>
+  <h3>Can an app auto scroll other iPhone apps?</h3>
+  <p>An iPhone app cannot take over the screen of another app and scroll it. That is why auto scroll tools for iPhone work in Safari or inside their own app.</p>
+  <h3>Why does the WEBTOON app open instead of Safari?</h3>
+  <p>Links to webtoons.com can open the app if you have it installed. Type webtoons.com into the Safari address bar instead of tapping a link.</p>
+  <h3>Does AutoWebtoon scroll TikTok or Reels?</h3>
+  <p>Not on iPhone. It works on webtoon sites in Safari. For short videos, try saying "Swipe up" with Voice Control.</p>
+  <h3>Is AutoWebtoon free on iPhone?</h3>
+  <p>The first 5 episodes are free. After that it is a one-time payment, not a subscription.</p>
+
+  <h2>Read next</h2>
+  <ul>
+    <li><a href="webtoon-app-auto-scroll-en.html">Does WEBTOON have auto scroll?</a></li>
+    <li><a href="webtoon-scrolling-ring.html">Webtoon scrolling ring or auto scroll?</a></li>
+    <li><a href="webtoon-on-pc.html">How to read WEBTOON on PC</a></li>
+  </ul>
+
+  <div class="cta">
+    <p><b>Try it on the next episode you read.</b></p>
+    <a class="go" href="https://chromewebstore.google.com/detail/ablmhcbfaihfaddjblphaomffanfolkp" target="_blank" rel="noopener">Chrome</a>
+    <a class="go" href="https://addons.mozilla.org/firefox/addon/autowebtoon/" target="_blank" rel="noopener">Firefox</a>
+    <a class="go" href="https://play.google.com/store/apps/details?id=com.autowebtoon.app" target="_blank" rel="noopener">Google Play</a>
+    <a class="go" href="https://apps.apple.com/app/id6838214464" target="_blank" rel="noopener">App Store</a>
+  </div>
+</main>
+<footer><div class="in">AutoWebtoon · <a href="blog-en.html">Blog</a> · <a href="terms-en.html">Terms</a> · <a href="privacy.html#en">Privacy</a> · <a href="board.html?lang=en">Board</a></div></footer>
+<script>/* 설치 단추 누른 수 세기(사장님만 봄): 브라우저마다 하루에 단추 하나당 한 번. 자동 브라우저·?me=1 사장님 브라우저는 안 셈 */
+document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,b='';
+if(/chromewebstore\.google\.com/.test(h))b='cws';else if(/addons\.mozilla\.org/.test(h))b='amo';else if(/^intent:/.test(h))b='fxopen';else if(/play\.google\.com\/.*org\.mozilla\.firefox/.test(h))b='fxget';else if(/apps\.apple\.com/.test(h))b='ios';else if(/play\.google\.com\/.*com\.autowebtoon\.app/.test(h))b='play';
+/* 어느 홍보·어느 글에서 설치했는지 스토어 통계에 보이게 꼬리표를 붙인다(12-25). 앱스토어는 이런 꼬리표를 안 받아 그대로 */
+if((b==='play'||b==='cws')&&!/[?&](referrer|utm_source)=/.test(h)){var z='site';try{var w=JSON.parse(localStorage.getItem('aw_ref')||'null');if(w&&Date.now()-w.t<2592e6)z=w.r}catch(_){}
+var m='utm_source='+encodeURIComponent(z)+'&utm_medium=site&utm_campaign='+(location.pathname.replace(/^.*\//,'').replace(/\.html$/,'')||'index');a.href=h+(h.indexOf('?')<0?'?':'&')+(b==='play'?'referrer='+encodeURIComponent(m):m)}
+if(!b||navigator.webdriver||localStorage.getItem('aw_me')==='1')return;var d=new Date(Date.now()+324e5).toISOString().slice(0,10),k='aw_t_'+b;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);
+var r='';try{var x=JSON.parse(localStorage.getItem('aw_ref')||'null');if(x&&Date.now()-x.t<2592e6)r=x.r}catch(_){}
+navigator.sendBeacon('https://autowebtoon-key.lovesjy201.workers.dev/tap?b='+b+'&ref='+encodeURIComponent(r))}catch(_){}},true);</script>
+</body>
+</html>
